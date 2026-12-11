@@ -490,6 +490,45 @@
   .cform .search { margin: 0; max-width: none; flex: 1; min-width: 0; }
   .cform .btn { padding: 0.5rem 0.9rem; }
   @media (max-width: 520px) { .acctbtn { max-width: 6rem; padding: 0.4rem 0.5rem; } }
+
+  /* sorteo */
+  .sr-ctl { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin-bottom: 1.5rem; }
+  .sr-ctl select { font: inherit; color: var(--fg); background: var(--surface2); border: 1px solid var(--line); padding: 0.6rem 0.8rem; min-width: 14rem; display: block; margin-top: 0.4rem; }
+  .sr-modes { display: flex; gap: 0.4rem; }
+  .sr-stage { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .sr-wheel { position: relative; width: 100%; max-width: 28rem; aspect-ratio: 1; margin: 0 auto; }
+  .sr-wheel[hidden], .sr-race[hidden] { display: none; }
+  .sr-wheel canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 4px var(--gold), 0 0 40px var(--glow); transition: transform 5.2s cubic-bezier(0.12, 0.7, 0.1, 1); }
+  .sr-ptr { position: absolute; top: -10px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--gold); z-index: 2; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
+  .sr-race { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 0.8rem; display: grid; gap: 0.35rem; }
+  .sr-lane { position: relative; height: 2.1rem; background: var(--surface2); overflow: hidden; }
+  .sr-lane::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(0deg, var(--fg) 0 4px, var(--bg) 4px 8px); }
+  .sr-car { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 0.6rem; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); color: var(--accent-ink); font-weight: 800; font-size: 0.8125rem; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .sr-lane.win .sr-car { background: linear-gradient(90deg, #a97f12, var(--gold)); }
+  .sr-res { font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem; overflow-wrap: anywhere; }
+  .sr-res b { color: var(--gold); font-size: 1.8rem; display: block; font-style: italic; text-transform: uppercase; }
+  .sr-hist { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: 0.25rem; }
+  .sr-ctl[hidden], #srBtns[hidden], .sr-zone[hidden], #srViewNote[hidden] { display: none; }
+  .sr-zone { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.4rem; align-content: start; }
+  .sr-chip { text-align: center; padding: 0.6rem 0.3rem; font-weight: 800; font-size: 0.8125rem; background: var(--surface2); border: 1px solid var(--accent); overflow-wrap: anywhere; transition: opacity 0.4s, transform 0.4s, border-color 0.4s; }
+  .sr-chip.out { opacity: 0.18; transform: scale(0.88); text-decoration: line-through; border-color: var(--line); }
+  .sr-chip.win { background: var(--gold); color: #1a1300; border-color: var(--gold); transform: scale(1.08); }
+  @media (prefers-reduced-motion: reduce) { .sr-chip { transition: none; } }
+  .sr-logh { margin: 2.2rem 0 0.2rem; font-size: 1.3rem; font-weight: 800; font-style: italic; text-transform: uppercase; }
+  .sr-log { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+  .sr-log li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold); padding: 0.5rem 0.8rem; font-size: 0.875rem; }
+  .sr-log b { color: var(--gold); font-size: 1rem; }
+  .sr-log .m { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  @media (max-width: 760px) { .sr-stage { grid-template-columns: minmax(0, 1fr); } }
+
+  /* playlists */
+  .plys { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+  .ply { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+  .ply h3 { margin: 0; font-size: 1.2rem; font-weight: 800; font-style: italic; text-transform: uppercase; overflow-wrap: anywhere; }
+  .ply-box { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--surface2), var(--accent-deep)); display: grid; place-items: center; overflow: hidden; }
+  .ply-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ply-play { font: inherit; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border: 0; padding: 0.8rem 1.3rem; cursor: pointer; }
+  .ply a.btn { align-self: flex-start; padding: 0.5rem 1rem; font-size: 0.8125rem; }
 </style>
 </head>
 <body>
@@ -514,10 +553,12 @@
     <nav class="main" aria-label="Secciones">
       <a href="#juegos">Juegos</a>
       <a href="#multimedia">Multimedia</a>
+      <a href="#playlists">Playlists</a>
       <a href="#plantel">Plantel</a>
       <a href="#challenge">ARX Challenge</a>
       <a href="#otros">Otros torneos</a>
       <a href="#inscripcion">Inscripción</a>
+      <a href="#sorteo">Sorteo</a>
       <a href="#redes">Redes</a>
     </nav>
     <button class="acctbtn" id="acctBtn" type="button" aria-haspopup="dialog">Entrar</button>
@@ -556,6 +597,14 @@
       <div class="chips" id="mediaFilters" role="group" aria-label="Filtrar multimedia"></div>
     </div>
     <div class="media" id="media"></div>
+  </section>
+
+  <section class="block" id="playlists">
+    <div class="head">
+      <div><span class="label">Mira y revive</span><h2>Playlists</h2></div>
+      <p>Listas de videos de YouTube con nuestras partidas y torneos.</p>
+    </div>
+    <div class="plys" id="plys"></div>
   </section>
 
   <section class="block" id="plantel">
@@ -690,8 +739,14 @@
           <select id="admInsSel"></select>
           <label class="label" for="admInsNick">Nick del inscrito</label>
           <input class="search" id="admInsNick" type="text" maxlength="30" autocomplete="off">
+          <label class="label" for="admInsChamp">Al terminar: campeón (opcional)</label>
+          <input class="search" id="admInsChamp" type="text" maxlength="40" autocomplete="off">
+          <label class="label" for="admInsRunner">Al terminar: subcampeón (opcional)</label>
+          <input class="search" id="admInsRunner" type="text" maxlength="40" autocomplete="off">
+          <p class="legend">En el ARX Challenge, si los dejas vacíos se toman de la tabla de clasificación. El torneo terminado cierra la inscripción y pasa a Otros torneos.</p>
           <div class="cta">
             <button class="btn primary" type="submit" id="admInsPlayer">Agregar inscrito</button>
+            <button class="btn ghost" type="button" id="admInsEnd">Terminar torneo</button>
             <button class="btn ghost" type="button" id="admInsToggle">Cerrar inscripción</button>
             <button class="btn ghost" type="button" id="admInsDel">Eliminar torneo</button>
           </div>
@@ -709,6 +764,15 @@
           <input class="search" id="admTorRunner" type="text" maxlength="40" placeholder="Ej: Tombarri" autocomplete="off">
           <div class="cta"><button class="btn primary" type="submit" id="admTorAdd">Agregar torneo</button></div>
           <ul class="soclist" id="admTorList"></ul>
+        </form>
+        <form class="adm" id="admPlyForm">
+          <p class="legend" style="margin:0 0 0.8rem">Playlists: pega el enlace de una lista de reproducción de YouTube.</p>
+          <label class="label" for="admPlyTitle">Título</label>
+          <input class="search" id="admPlyTitle" type="text" maxlength="80" placeholder="Ej: Fórmula 1" autocomplete="off">
+          <label class="label" for="admPlyUrl">Enlace de la playlist</label>
+          <input class="search" id="admPlyUrl" type="url" maxlength="300" placeholder="https://youtube.com/playlist?list=..." autocomplete="off">
+          <div class="cta"><button class="btn primary" type="submit" id="admPlyAdd">Agregar playlist</button></div>
+          <ul class="soclist" id="admPlyList"></ul>
         </form>
         <p class="legend" id="admMsg" role="status"></p>
       </div>
@@ -748,6 +812,38 @@
       <p class="legend" id="inMsg" role="status"></p>
       <textarea class="insc-text" id="inText" readonly rows="5" hidden></textarea>
     </form>
+  </section>
+
+  <section class="block" id="sorteo">
+    <div class="head">
+      <div><span class="label">Suerte de campeón</span><h2>Sorteo</h2></div>
+      <p>Sorteo entre los inscritos de un torneo, con ruleta, carrera o zona de eliminación. Lo decide el azar y solo el administrador da la largada.</p>
+    </div>
+    <p class="legend" id="srViewNote" hidden>Solo el administrador da la largada y reinicia. Tú ves el sorteo en vivo en esta pantalla.</p>
+    <div class="sr-ctl" id="srCtl">
+      <div><label class="label" for="srT">Torneo</label><select id="srT"></select></div>
+      <div class="sr-modes" role="group" aria-label="Tipo de sorteo">
+        <button type="button" class="chip" id="srMW" aria-pressed="true">Ruleta</button>
+        <button type="button" class="chip" id="srMR" aria-pressed="false">Carrera ARX</button>
+        <button type="button" class="chip" id="srMB" aria-pressed="false">Zona</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="srNoRep" checked> No repetir ganadores</label>
+    </div>
+    <div class="sr-stage">
+      <div class="sr-wheel" id="srWheel"><div class="sr-ptr" aria-hidden="true"></div><canvas id="srCv" width="480" height="480" aria-label="Ruleta de inscritos"></canvas></div>
+      <div class="sr-race" id="srRace" hidden></div>
+      <div class="sr-zone" id="srZone" hidden></div>
+      <div class="sr-side">
+        <p class="legend" id="srInfo"></p>
+        <p class="sr-res" id="srRes" role="status">Elige un torneo con al menos 2 inscritos.</p>
+        <div class="cta" id="srBtns"><button class="btn primary" type="button" id="srGo">Girar la ruleta</button><button class="btn ghost" type="button" id="srReset">Reiniciar</button></div>
+        <h4 class="sub">Ganadores</h4>
+        <ol class="sr-hist" id="srHist"></ol>
+      </div>
+    </div>
+    <h3 class="sr-logh">Todos los sorteos</h3>
+    <p class="legend">Historial público de los sorteos de todos los torneos.</p>
+    <ol class="sr-log" id="srLog"></ol>
   </section>
 
   <section class="block" id="redes">
@@ -894,7 +990,7 @@
   var FIREBASE = { apiKey: "AIzaSyADBDau-ojnRT_mBrLzKIYoK3-v2CbB0JM", projectId: "arxteam-5ff15" };
   var FB = { on: !!(FIREBASE.apiKey && FIREBASE.projectId) };
   var USER_DOMAIN = "users.arxteam.app", ADMIN_EMAIL = "admin@arxteam.app", SES_KEY = "arx_ses";
-  var SES = null, REGS = [];
+  var SES = null, REGS = [], CH_ROWS = [];
   function allPlayers() { return PLAYERS.concat(EXTRA.map(function (x) { return { n: x.n, games: x.games }; })); }
   function syncPlayers() { var t = INS.filter(function (x) { return x.id === "arx"; })[0]; CHALLENGE.players = t ? effPlayers(t) : []; }
 
@@ -1083,6 +1179,7 @@
       if (g.free && tb[g.free]) { tb[g.free].free++; tb[g.free].pts += 1; }
     });
     var rows = C.players.map(function (n) { return tb[n]; }).sort(cmp);
+    CH_ROWS = rows.filter(function (r) { return r.pts > 0; });
     $("leaders").innerHTML = rows.length && rows[0].pts > 0 ? rows.slice(0, 3).map(function (r, i) {
       return '<div class="lead-c r' + (i + 1) + '"><span class="n">' + (i + 1) + '°</span><b>' + esc(r.n) + '</b><span class="p">' + r.pts + ' pts</span></div>';
     }).join("") : "";
@@ -1092,6 +1189,8 @@
       }).join("") + (rows.length ? '' : '<tr><td colspan="7">Aún no hay inscritos en el ARX Challenge. Crea tu cuenta e inscríbete en la sección Inscripción.</td></tr>') + '</tbody>';
     $("legendPos").textContent = "Cada prueba otorga " + PTS[0] + " puntos al 1° lugar, " + PTS[1] + " al 2° y " + PTS[2] + " al 3°. El resto suma 0. Cada prueba tiene además un punto libre (+1) que puede quedar sin asignar." +
       (done === 0 ? " Todavía no se juega ninguna prueba." : "");
+    var ax = (INS || []).filter(function (x) { return x.id === "arx"; })[0];
+    if (ax && ax.ended) $("legendPos").textContent += " ARX Challenge finalizado" + (ax.champion ? ". Campeón: " + ax.champion + (ax.runner ? " · Subcampeón: " + ax.runner : "") : "") + ".";
 
     /* Línea de tiempo: quién gana cada prueba y quién lidera después de ella */
     var run = {};
@@ -1156,7 +1255,7 @@
     /* si el archivo no existe se queda lo que ya hay en pantalla */
     return p.then(cb).catch(function () {});
   }
-  function renderAll() { syncPlayers(); renderStats(); renderGames(); renderRoster(); renderChallenge(); renderSocials(); renderTor(); renderIns(); fillAdmin(); }
+  function renderAll() { syncPlayers(); renderStats(); renderGames(); renderRoster(); renderChallenge(); renderSocials(); renderTor(); renderPly(); renderIns(); renderSorteo(); fillAdmin(); }
   function applyData(j) {
     if (!j || typeof j !== "object") return;
     if ("plantel" in j) EXTRA = cleanExtra(j.plantel);
@@ -1165,6 +1264,7 @@
     if ("socials" in j) SOC = cleanSocials(j.socials);
     if ("torneos" in j) TOR = cleanTor(j.torneos);
     if ("juegos" in j) REC = cleanRec(j.juegos);
+    if ("playlists" in j) PLY = cleanPly(j.playlists);
     renderAll();
   }
   function loadAll() {
@@ -1184,7 +1284,9 @@
     return out;
   }
   function renderTor() {
-    $("tors").innerHTML = TOR.length ? TOR.map(function (t) {
+    var ended = (INS || []).filter(function (x) { return x.ended; }).map(function (x) { return { name: x.name, game: x.game, champion: x.champion, runner: x.runner }; });
+    var list = TOR.concat(ended);
+    $("tors").innerHTML = list.length ? list.map(function (t) {
       return '<article class="tor"><span class="trophy">' + TROPHY + '</span>' + (t.game ? '<span class="pill">' + esc(t.game) + '</span>' : '') +
         '<h3>' + esc(t.name) + '</h3><div class="champ"><span class="label">Campeón</span>' +
         (t.champion ? '<b>' + esc(t.champion) + '</b>' : '<b class="none">Por definir</b>') +
@@ -1192,6 +1294,38 @@
     }).join("") : '<p class="legend">Todavía no hay torneos registrados.</p>';
   }
   renderTor();
+
+  /* ======== Playlists ======== */
+  var PLY = [{ title: "Fórmula 1", id: "PLboMNsdYG5-NcKufVY5NJGIcPilQzBWr9" }];
+  function cleanPly(raw) {
+    var out = [], seen = {};
+    (Array.isArray(raw) ? raw : []).slice(0, 30).forEach(function (x) {
+      if (!x || typeof x.id !== "string" || !/^[\w-]{10,64}$/.test(x.id) || seen[x.id]) return;
+      seen[x.id] = 1; out.push({ title: String(x.title || "Playlist").trim().slice(0, 80) || "Playlist", id: x.id });
+    });
+    return out;
+  }
+  function plyId(raw) {
+    var u; try { u = new URL(raw); } catch (e) { return ""; }
+    if (u.protocol !== "https:" || !/^(www\.|m\.|music\.)?(youtube\.com|youtu\.be)$/i.test(u.hostname)) return "";
+    var id = u.searchParams.get("list") || "";
+    return /^[\w-]{10,64}$/.test(id) ? id : "";
+  }
+  function renderPly() {
+    $("plys").innerHTML = PLY.length ? PLY.map(function (x, i) {
+      return '<article class="ply"><h3>' + esc(x.title) + '</h3><div class="ply-box" data-i="' + i + '"><button class="ply-play" type="button" data-play="' + i + '">&#9654; Reproducir aquí</button></div>' +
+        '<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=' + encodeURIComponent(x.id) + '">Abrir en YouTube</a></article>';
+    }).join("") : '<p class="legend">Todavía no hay playlists.</p>';
+  }
+  renderPly();
+  $("plys").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-play]"); if (!b) return;
+    var x = PLY[+b.getAttribute("data-play")]; if (!x) return;
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(x.id);
+    f.title = x.title; f.allow = "accelerometer; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+    b.parentNode.replaceChild(f, b);
+  });
 
   /* ======== Redes ======== */
   var SOC = { links: [{ type: "youtube", name: "BenjvTK", url: "https://www.youtube.com/@BenjvTK" }, { type: "otro", name: "Discord de ARXteam", url: "https://discord.gg/mTZ3R99rx" }], contact: "t3am.arx@gmail.com" };
@@ -1252,13 +1386,14 @@
         n = String(n).trim().slice(0, 30); if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; pl.push(n); }
       });
       var sl = Math.floor(+t.slots); if (!(sl >= 0 && sl <= 999)) sl = 0;
-      out.push({ id: t.id, name: t.name.trim().slice(0, 80), game: String(t.game || "").slice(0, 40), date: String(t.date || "").slice(0, 40), slots: sl, open: t.open !== false, players: pl });
+      out.push({ id: t.id, name: t.name.trim().slice(0, 80), game: String(t.game || "").slice(0, 40), date: String(t.date || "").slice(0, 40), slots: sl, open: t.open !== false, players: pl, ended: !!t.ended, champion: String(t.champion || "").slice(0, 40), runner: String(t.runner || "").slice(0, 40) });
     });
+    if (!ids.sorteo) out.unshift({ id: "sorteo", name: "Sorteo ARX", game: "Sorteos y premios", date: "", slots: 0, open: true, players: [] });
     if (!ids.arx) out.unshift({ id: "arx", name: "ARX Challenge", game: "Torneo propio de ARXteam", date: "", slots: 0, open: true, players: [] });
     return out;
   }
-  function insState(t) { return !t.open ? "closed" : (t.slots > 0 && effPlayers(t).length >= t.slots ? "full" : "open"); }
-  var INS_LABEL = { open: "Abierto", closed: "Cerrado", full: "Lleno" };
+  function insState(t) { return t.ended ? "ended" : !t.open ? "closed" : (t.slots > 0 && effPlayers(t).length >= t.slots ? "full" : "open"); }
+  var INS_LABEL = { open: "Abierto", closed: "Cerrado", full: "Lleno", ended: "Finalizado" };
   function mailOf() { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SOC.contact || "") ? SOC.contact : ""; }
   function discordOf() {
     var l = SOC.links.filter(function (x) { return /discord\./i.test(x.url); })[0]; return l ? l.url : "";
@@ -1270,6 +1405,7 @@
         : '<button class="btn primary" type="button" data-ins="' + esc(t.id) + '"' + (st === "open" ? '' : ' disabled') + '>' + (st === "open" ? (FB.on && !SES ? "Entrar para inscribirme" : "Inscribirme") : INS_LABEL[st]) + '</button>';
       return '<article class="insc' + (st === "open" ? '' : ' off') + '"><div class="row"><span class="pill' + (st === "open" ? ' live' : '') + '">' + INS_LABEL[st] + '</span>' + (t.game ? '<span class="pill">' + esc(t.game) + '</span>' : '') + (mine ? '<span class="pill live">Inscrito</span>' : '') + '</div>' +
         '<h3>' + esc(t.name) + '</h3>' + (t.date ? '<div class="when">' + esc(t.date) + '</div>' : '') +
+        (t.ended ? '<div class="count">Campeón: <b>' + esc(t.champion || "por definir") + '</b>' + (t.runner ? ' · Subcampeón: <b>' + esc(t.runner) + '</b>' : '') + '</div>' : '') +
         (t.slots > 0 ? '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' : '') +
         '<div class="count">' + (t.slots > 0 ? 'Cupos: ' + pl.length + ' de ' + t.slots : pl.length + (pl.length === 1 ? ' inscrito' : ' inscritos')) + '</div>' +
         (pl.length ? '<div class="pgs">' + pl.map(function (n) { return '<span class="pg">' + esc(n) + '</span>'; }).join("") + '</div>' : '') + btn + '</article>';
@@ -1339,6 +1475,10 @@
     if (is && INS.some(function (t) { return t.id === is; })) $("admInsSel").value = is;
     var it = INS.filter(function (t) { return t.id === $("admInsSel").value; })[0];
     $("admInsToggle").textContent = it && !it.open ? "Abrir inscripción" : "Cerrar inscripción";
+    $("admInsEnd").textContent = it && it.ended ? "Reabrir torneo" : "Terminar torneo";
+    $("admPlyList").innerHTML = PLY.map(function (x, i) {
+      return '<li><span>' + esc(x.title) + '</span><button type="button" data-rmy="' + i + '" aria-label="Quitar ' + esc(x.title) + '">Quitar</button></li>';
+    }).join("");
     $("admInsList").innerHTML = it ? it.players.map(function (n, i) {
       return '<li><span>' + esc(n) + ' · manual</span><button type="button" data-rmi="' + i + '" aria-label="Quitar ' + esc(n) + '">Quitar</button></li>';
     }).join("") + REGS.filter(function (r) { return r.t === it.id; }).map(function (r) {
@@ -1380,7 +1520,7 @@
       body: body ? JSON.stringify(body) : undefined
     });
   }
-  function DB() { return { results: results, socials: SOC, torneos: TOR, juegos: REC, plantel: EXTRA, inscripciones: INS }; }
+  function DB() { return { results: results, socials: SOC, torneos: TOR, juegos: REC, plantel: EXTRA, inscripciones: INS, playlists: PLY }; }
   function fromB64(t) { return decodeURIComponent(escape(atob(t.replace(/\s/g, "")))); }
   /* Lee datos.json del repositorio, cambia solo la parte editada y lo vuelve a guardar */
   function ghMerge(key, val, tries) {
@@ -1424,9 +1564,9 @@
   function commit(mutate, okMsg, which) {
     var snap = JSON.stringify(DB());
     mutate();
-    var K = { res: ["results", results], soc: ["socials", SOC], tor: ["torneos", TOR], rec: ["juegos", REC], pl: ["plantel", EXTRA], ins: ["inscripciones", INS] }[which || "res"];
+    var K = { res: ["results", results], soc: ["socials", SOC], tor: ["torneos", TOR], rec: ["juegos", REC], pl: ["plantel", EXTRA], ins: ["inscripciones", INS], ply: ["playlists", PLY] }[which || "res"];
     return persist(okMsg, K[0], K[1]).then(function (ok) {
-      if (!ok) { var o = JSON.parse(snap); results = o.results; SOC = o.socials; TOR = o.torneos; REC = o.juegos; EXTRA = o.plantel; INS = o.inscripciones; syncPlayers(); renderAll(); }
+      if (!ok) { var o = JSON.parse(snap); results = o.results; SOC = o.socials; TOR = o.torneos; REC = o.juegos; EXTRA = o.plantel; INS = o.inscripciones; PLY = o.playlists; syncPlayers(); renderAll(); }
       return ok;
     });
   }
@@ -1502,13 +1642,40 @@
     say("Quitando…"); busy(true);
     unreg(b.getAttribute("data-rmr")).then(function () { say("Inscrito quitado."); }, function () { say("No se pudo quitar. Intenta de nuevo."); }).then(function () { busy(false); });
   });
+  var endArm = 0;
+  $("admInsEnd").addEventListener("click", function () {
+    var t = curIns(); if (!t) { say("Primero crea un torneo."); return; }
+    if (t.ended) { commit(function () { t.ended = false; }, "Torneo reabierto. La inscripción sigue cerrada hasta que la abras.", "ins"); return; }
+    var b = $("admInsEnd");
+    if (Date.now() - endArm > 4000) { endArm = Date.now(); b.textContent = "¿Seguro? Toca otra vez"; setTimeout(function () { if (!t.ended) b.textContent = "Terminar torneo"; }, 4000); return; }
+    endArm = 0;
+    var ch = $("admInsChamp").value.trim().slice(0, 40), ru = $("admInsRunner").value.trim().slice(0, 40);
+    if (!ch && t.id === "arx" && CH_ROWS[0]) { ch = CH_ROWS[0].n; if (!ru && CH_ROWS[1]) ru = CH_ROWS[1].n; }
+    commit(function () { t.ended = true; t.open = false; t.champion = ch; t.runner = ru; }, "Torneo terminado" + (ch ? ". Campeón: " + ch : "") + ".", "ins").then(function (ok) {
+      if (ok) { $("admInsChamp").value = ""; $("admInsRunner").value = ""; }
+    });
+  });
+  $("admPlyForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = $("admPlyTitle").value.trim(), id = plyId($("admPlyUrl").value.trim());
+    if (!id) { say("Pega un enlace de playlist de YouTube (debe tener list=...)."); return; }
+    if (PLY.some(function (x) { return x.id === id; })) { say("Esa playlist ya está agregada."); return; }
+    if (PLY.length >= 30) { say("Puedes guardar hasta 30 playlists."); return; }
+    commit(function () { PLY.push({ title: (title || "Playlist").slice(0, 80), id: id }); }, "Playlist agregada.", "ply").then(function (ok) {
+      if (ok) { $("admPlyTitle").value = ""; $("admPlyUrl").value = ""; }
+    });
+  });
+  $("admPlyList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rmy]"); if (!b) return;
+    var i = +b.getAttribute("data-rmy"); commit(function () { PLY.splice(i, 1); }, "Playlist quitada.", "ply");
+  });
   $("admInsToggle").addEventListener("click", function () {
     var t = curIns(); if (!t) { say("Primero crea un torneo."); return; }
     commit(function () { t.open = !t.open; }, t.open ? "Inscripción cerrada." : "Inscripción abierta.", "ins");
   });
   $("admInsDel").addEventListener("click", function () {
     var t = curIns(); if (!t) { say("Primero crea un torneo."); return; }
-    if (t.id === "arx") { say("El ARX Challenge no se puede eliminar."); return; }
+    if (t.id === "arx" || t.id === "sorteo") { say("Esta inscripción es fija y no se puede eliminar."); return; }
     var b = $("admInsDel");
     if (Date.now() - delArm > 4000) { delArm = Date.now(); b.textContent = "¿Seguro? Toca otra vez"; setTimeout(function () { b.textContent = "Eliminar torneo"; }, 4000); return; }
     delArm = 0; b.textContent = "Eliminar torneo";
@@ -1999,12 +2166,12 @@
   function enterAdmin() {
     adm.fb = true; adm.on = true; showAdminTab(); $("admGhForm").hidden = true;
     Array.prototype.forEach.call(ghForms(), function (f) { f.hidden = false; });
-    fillAdmin();
+    fillAdmin(); srChange();
   }
   function exitAdmin() {
     adm.fb = false; adm.on = false; $("tab-adm").hidden = true;
     Array.prototype.forEach.call(ghForms(), function (f) { f.hidden = true; });
-    selectTab(tabs[0]);
+    selectTab(tabs[0]); srChange();
   }
   $("admPwForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -2020,6 +2187,206 @@
     }).then(function () { $("admPwGo").disabled = false; });
   });
   paintAcct(); restoreSession();
+
+  /* ======== Sorteo (ruleta, carrera y zona) ======== */
+  /* Con Firebase activo, solo el admin puede dar la largada y reiniciar: el sorteo se publica en site/sorteo
+     y todos los visitantes lo ven igual. Sin Firebase, funciona en la pantalla de quien lo use. */
+  var SR = { mode: "w", busy: false, pub: false, cur: null, hist: { t: "", list: [] }, lastN: -1, tm: [], loaded: false, key: "", log: [] };
+  var SRP = { timer: 0, inView: false };
+  var SR_COL = ["#46b8f2", "#176a8f", "#e0b341", "#bfc5c8", "#2a8fc4", "#0e4a66"];
+  var SR_LBL = { w: "Girar la ruleta", r: "¡Largada!", b: "¡Activar la zona!" };
+  function rnd(n) {
+    if (window.crypto && crypto.getRandomValues) { var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+    return Math.floor(Math.random() * n);
+  }
+  function srShuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function srReduce() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function srCan() { return !FB.on || adm.fb; }
+  function srTour() { return INS.filter(function (t) { return t.id === $("srT").value; })[0]; }
+  function srTName(id) { var t = INS.filter(function (x) { return x.id === id; })[0]; return t ? t.name : ""; }
+  function srStop() {
+    SR.tm.forEach(clearTimeout); SR.tm = [];
+    var cv = $("srCv"); if (cv._end) { cv.removeEventListener("transitionend", cv._end); cv._end = null; }
+  }
+  function srTimer(fn, ms) { SR.tm.push(setTimeout(fn, ms)); }
+  function srClean(d) {
+    if (!d || typeof d !== "object" || typeof d.n !== "number" || typeof d.t !== "string") return null;
+    var nm = function (x) { return typeof x === "string" && x && x.length <= 40; };
+    var list = function (a, max) { return Array.isArray(a) && a.length <= max && a.every(nm) ? a.slice() : null; };
+    var o = { n: d.n, t: d.t.slice(0, 40), mode: d.mode === "r" || d.mode === "b" ? d.mode : "w", reset: !!d.reset, hist: list(d.hist || [], 300) || [] };
+    o.log = (Array.isArray(d.log) ? d.log : []).slice(-100).filter(function (x) { return x && typeof x.n === "number" && typeof x.t === "string" && typeof x.w === "string" && x.w.length <= 40 && typeof x.tn === "string"; })
+      .map(function (x) { return { n: x.n, t: x.t.slice(0, 40), tn: x.tn.slice(0, 80), mode: x.mode === "r" || x.mode === "b" ? x.mode : "w", w: x.w }; });
+    if (o.reset) { o.pool = []; return o; }
+    o.pool = list(d.pool, 200); o.winner = d.winner; o.off = Math.max(-0.4, Math.min(0.4, +d.off || 0));
+    if (!o.pool || o.pool.length < 2 || o.pool.indexOf(o.winner) < 0) return null;
+    if (o.mode === "r") {
+      o.lanes = list(d.lanes, 10); if (!o.lanes || o.lanes.indexOf(o.winner) < 0 || !Array.isArray(d.dur) || d.dur.length !== o.lanes.length) return null;
+      o.dur = d.dur.map(function (x) { x = +x; return x >= 1 && x <= 9 ? x : 5; });
+    }
+    if (o.mode === "b") { o.order = list(d.order, 199); if (!o.order || o.order.length !== o.pool.length - 1 || o.order.indexOf(o.winner) >= 0) return null; }
+    return o;
+  }
+  function srDraw(pool) {
+    var cv = $("srCv"), g = cv.getContext("2d"), W = cv.width, R = W / 2, n = pool.length;
+    g.clearRect(0, 0, W, W);
+    if (n < 1) { g.fillStyle = "#101d27"; g.beginPath(); g.arc(R, R, R - 2, 0, 7); g.fill(); g.beginPath(); g.arc(R, R, 26, 0, 7); g.fillStyle = "#05090d"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#e0b341"; g.stroke(); return; }
+    var a = Math.PI * 2 / n;
+    for (var i = 0; i < n; i++) {
+      var c = SR_COL[i % SR_COL.length];
+      if (n > 1 && i === n - 1 && i % SR_COL.length === 0) c = SR_COL[1];
+      g.beginPath(); g.moveTo(R, R); g.arc(R, R, R - 2, -Math.PI / 2 + i * a, -Math.PI / 2 + (i + 1) * a); g.closePath();
+      g.fillStyle = c; g.fill(); g.strokeStyle = "#05090d"; g.lineWidth = 2; g.stroke();
+      g.save(); g.translate(R, R); g.rotate(-Math.PI / 2 + (i + 0.5) * a);
+      g.fillStyle = (c === "#176a8f" || c === "#0e4a66") ? "#fff" : "#03131c";
+      g.font = "800 " + Math.max(11, Math.min(26, Math.floor(R * 2.2 / n + 6))) + "px sans-serif"; g.textAlign = "right"; g.textBaseline = "middle";
+      g.fillText(pool[i].length > 14 ? pool[i].slice(0, 13) + "…" : pool[i], R - 18, 0); g.restore();
+    }
+    g.beginPath(); g.arc(R, R, 26, 0, 7); g.fillStyle = "#05090d"; g.fill(); g.lineWidth = 4; g.strokeStyle = "#e0b341"; g.stroke();
+  }
+  function srLanes(names, dur) {
+    $("srRace").innerHTML = names.map(function (n) { return '<div class="sr-lane" data-n="' + esc(n) + '"><div class="sr-car">' + esc(n) + '</div></div>'; }).join("");
+  }
+  function srChips(names) {
+    $("srZone").innerHTML = names.map(function (n) { return '<span class="sr-chip" data-n="' + esc(n) + '">' + esc(n) + '</span>'; }).join("");
+  }
+  function srStage(mode) {
+    $("srWheel").hidden = mode !== "w"; $("srRace").hidden = mode !== "r"; $("srZone").hidden = mode !== "b";
+    [["srMW", "w"], ["srMR", "r"], ["srMB", "b"]].forEach(function (x) { $(x[0]).setAttribute("aria-pressed", x[1] === mode ? "true" : "false"); });
+  }
+  function srSetCv(rot, anim) {
+    var cv = $("srCv"); cv.style.transition = anim ? "" : "none"; cv.style.transform = "rotate(" + rot + "deg)";
+  }
+  /* Muestra un sorteo ya decidido; animate=false lo deja en su estado final */
+  function srShow(d, animate) {
+    srStop(); SR.cur = d.reset ? null : d; SR.hist = { t: d.t, list: d.hist || [] }; SR.log = d.log || []; SR.mode = d.mode; SR.busy = false;
+    if ($("srT").querySelector('option[value="' + d.t + '"]')) $("srT").value = d.t;
+    srStage(d.mode);
+    if (d.reset) { SR.key = ""; srIdle(); $("srRes").textContent = "Sorteo reiniciado."; srUI(); return; }
+    var anim = animate && !srReduce();
+    var fin = function () { SR.busy = false; $("srRes").innerHTML = "¡Ganó!<b>" + esc(d.winner) + "</b>"; srUI(); };
+    if (animate) { SR.busy = true; $("srRes").textContent = "…"; }
+    srUI();
+    if (d.mode === "w") {
+      var cv = $("srCv"), a = 360 / d.pool.length, rot = 360 * 6 + (360 - (d.pool.indexOf(d.winner) + 0.5) * a + d.off * a);
+      srDraw(d.pool);
+      if (!anim) { srSetCv(rot % 360, false); if (animate) fin(); else { $("srRes").innerHTML = "Último ganador<b>" + esc(d.winner) + "</b>"; } return; }
+      srSetCv(0, false); void cv.offsetWidth; srSetCv(rot, true);
+      cv._end = function () { if (!cv._end) return; cv.removeEventListener("transitionend", cv._end); cv._end = null; fin(); };
+      cv.addEventListener("transitionend", cv._end); srTimer(function () { if (cv._end) cv._end(); }, 5600);
+    } else if (d.mode === "r") {
+      srLanes(d.lanes);
+      Array.prototype.forEach.call($("srRace").querySelectorAll(".sr-lane"), function (ln, i) {
+        var car = ln.firstChild;
+        car.style.transition = anim ? "left " + d.dur[i] + "s cubic-bezier(0.45, 0.05, 0.55, 0.95)" : "none";
+        void car.offsetWidth; car.style.left = "calc(100% - " + (car.offsetWidth + 10) + "px)";
+        if (ln.getAttribute("data-n") === d.winner) ln.classList.add("win");
+      });
+      if (!anim) { if (animate) fin(); else $("srRes").innerHTML = "Último ganador<b>" + esc(d.winner) + "</b>"; return; }
+      srTimer(fin, Math.max.apply(null, d.dur) * 1000 + 300);
+    } else {
+      srChips(d.pool);
+      var chips = $("srZone").children, byName = function (n) { return $("srZone").querySelector('[data-n="' + n.replace(/["\\]/g, "\\$&") + '"]'); };
+      var mark = function (n, c) { var e = byName(n); if (e) e.classList.add(c); };
+      if (!anim) { d.order.forEach(function (n) { mark(n, "out"); }); mark(d.winner, "win"); if (animate) fin(); else $("srRes").innerHTML = "Último ganador<b>" + esc(d.winner) + "</b>"; return; }
+      var step = Math.max(160, Math.min(1000, Math.floor(8000 / d.order.length)));
+      d.order.forEach(function (n, i) { srTimer(function () { mark(n, "out"); $("srRes").textContent = "Quedan " + (d.pool.length - 1 - i) + "…"; }, (i + 1) * step); });
+      srTimer(function () { mark(d.winner, "win"); fin(); }, (d.order.length + 1) * step);
+    }
+  }
+  /* Vista previa (sin sorteo): lo que verá el admin antes de la largada */
+  function srIdle() {
+    srStage(SR.mode);
+    var pool = srCan() ? srPool() : [];
+    if (SR.mode === "w") { srSetCv(0, false); srDraw(pool); }
+    else if (SR.mode === "r") srLanes(pool.slice(0, 10));
+    else srChips(pool);
+  }
+  function srPool() {
+    var t = srTour(); if (!t) return [];
+    var all = effPlayers(t), h = SR.hist.t === t.id ? SR.hist.list : [];
+    return $("srNoRep").checked ? all.filter(function (n) { return h.indexOf(n) < 0; }) : all;
+  }
+  function srUI() {
+    var can = srCan(), t = SR.cur ? SR.cur.t : (can ? $("srT").value : "");
+    $("srCtl").hidden = !can; $("srBtns").hidden = !can; $("srViewNote").hidden = can;
+    $("srGo").textContent = SR_LBL[SR.mode]; $("srGo").disabled = SR.busy || SR.pub || (can && srPool().length < 2 && !SR.cur) || (can && SR.cur && srPoolNext() < 2);
+    $("srReset").disabled = SR.busy || SR.pub;
+    $("srInfo").textContent = t ? srTName(t) + (SR.cur ? " · " + SR.cur.pool.length + " participantes" : "") : "";
+    var MN = { w: "Ruleta", r: "Carrera", b: "Zona" };
+    $("srLog").innerHTML = SR.log.length ? SR.log.slice().reverse().slice(0, 50).map(function (x) {
+      var dt = new Date(x.n), when = isNaN(dt) ? "" : dt.toLocaleDateString("es", { day: "numeric", month: "short" }) + " " + dt.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
+      return '<li><b>' + esc(x.w) + '</b><span>' + esc(x.tn) + '</span><span class="m">' + MN[x.mode] + ' · ' + esc(when) + '</span></li>';
+    }).join("") : '<li class="legend" style="border:0;background:none">Todavía no se hizo ningún sorteo.</li>';
+    var mine = SR.hist.t === t ? SR.hist.list : [];
+    $("srHist").innerHTML = mine.length ? mine.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") : '<li style="list-style:none;margin-left:-1.4rem" class="legend">Todavía no hay ganadores.</li>';
+  }
+  function srPoolNext() { return srPool().length; }
+  function renderSorteo() {
+    if (SR.busy) return;
+    var cur = $("srT").value;
+    $("srT").innerHTML = INS.map(function (t) { return opt(t.id, t.name + " (" + effPlayers(t).length + ")"); }).join("");
+    if (cur && INS.some(function (t) { return t.id === cur; })) $("srT").value = cur;
+    srStage(SR.cur ? SR.cur.mode : SR.mode);
+    if (!SR.cur) {
+      var key = srCan() ? $("srT").value + "|" + SR.mode + "|" + srPool().join("\u0001") : "viewer|" + SR.mode;
+      if (key !== SR.key) {
+        SR.key = key; srIdle();
+        var n = srCan() ? srPool().length : 0;
+        $("srRes").textContent = !srCan() ? "El sorteo todavía no empieza. Solo el admin da la largada." : n < 2 ? "Se necesitan al menos 2 inscritos para sortear." : "Listo: " + n + " participantes.";
+      }
+    }
+    srUI();
+  }
+  function srPublish(d) {
+    if (!FB.on) return Promise.resolve();
+    return fsReq("PATCH", "/site/sorteo", { fields: { json: sv(JSON.stringify(d)) } }, true);
+  }
+  function srGo() {
+    if (SR.busy || SR.pub || !srCan()) return;
+    var t = srTour(); if (!t) return;
+    var base = SR.hist.t === t.id ? SR.hist.list : [], all = effPlayers(t);
+    var pool = $("srNoRep").checked ? all.filter(function (n) { return base.indexOf(n) < 0; }) : all;
+    if (pool.length < 2) return;
+    var winner = pool[rnd(pool.length)], d = { n: Date.now(), t: t.id, mode: SR.mode, pool: pool, winner: winner, hist: base.concat([winner]), off: (rnd(70) - 35) / 100 };
+    d.log = SR.log.concat([{ n: d.n, t: t.id, tn: t.name, mode: SR.mode, w: winner }]).slice(-100);
+    if (SR.mode === "r") {
+      d.lanes = srShuffle(pool.filter(function (n) { return n !== winner; }).slice(0, 9).concat([winner]));
+      d.dur = d.lanes.map(function (n) { return n === winner ? 4.2 : 4.8 + rnd(15) / 10; });
+    }
+    if (SR.mode === "b") d.order = srShuffle(pool.filter(function (n) { return n !== winner; }));
+    SR.pub = true; srUI();
+    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; srShow(d, true); },
+      function () { SR.pub = false; $("srRes").textContent = "No se pudo publicar el sorteo. Revisa tu sesión de administrador."; srUI(); });
+  }
+  function srResetAll() {
+    if (SR.busy || SR.pub || !srCan()) return;
+    var d = { n: Date.now(), t: $("srT").value, mode: SR.mode, reset: true, pool: [], hist: [], log: SR.log };
+    SR.pub = true; srUI();
+    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; srShow(d, false); },
+      function () { SR.pub = false; $("srRes").textContent = "No se pudo reiniciar. Revisa tu sesión de administrador."; srUI(); });
+  }
+  function srPoll() {
+    clearTimeout(SRP.timer); if (!FB.on) return;
+    if (SR.loaded && (!SRP.inView || document.hidden)) { SRP.timer = setTimeout(srPoll, 8000); return; }
+    fsReq("GET", "/site/sorteo", null, false).then(function (doc) {
+      var d; try { d = srClean(JSON.parse(doc.fields.json.stringValue)); } catch (e) { d = null; }
+      if (!d) return;
+      if (SR.lastN < 0) { SR.lastN = d.n; if (!SR.busy) srShow(d, false); }
+      else if (d.n > SR.lastN && !SR.busy && !SR.pub) { SR.lastN = d.n; srShow(d, !d.reset); }
+    }, function () {}).then(function () { SR.loaded = true; SRP.timer = setTimeout(srPoll, 5000); });
+  }
+  var srChange = function () { if (SR.busy) return; SR.cur = null; SR.key = ""; renderSorteo(); };
+  $("srT").addEventListener("change", srChange);
+  $("srNoRep").addEventListener("change", srChange);
+  $("srMW").addEventListener("click", function () { if (!SR.busy) { SR.mode = "w"; srChange(); } });
+  $("srMR").addEventListener("click", function () { if (!SR.busy) { SR.mode = "r"; srChange(); } });
+  $("srMB").addEventListener("click", function () { if (!SR.busy) { SR.mode = "b"; srChange(); } });
+  $("srGo").addEventListener("click", srGo);
+  $("srReset").addEventListener("click", srResetAll);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { SRP.inView = es[0].isIntersecting; }, { rootMargin: "200px" }).observe($("sorteo"));
+  } else SRP.inView = true;
+  renderSorteo(); srPoll();
 
   /* ======== Interfaz: tema, navegación activa, aparición y volver arriba ======== */
   (function () {
