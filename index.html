@@ -504,6 +504,78 @@
   .sr-lane { position: relative; height: 2.1rem; background: var(--surface2); overflow: hidden; }
   .sr-lane::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(0deg, var(--fg) 0 4px, var(--bg) 4px 8px); }
   .sr-car { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 0.6rem; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); color: var(--accent-ink); font-weight: 800; font-size: 0.8125rem; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+
+  .cr-reel { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface2); margin-block: 0.8rem; height: 7.4rem; }
+  .cr-reel::before, .cr-reel::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18%; z-index: 2; pointer-events: none; }
+  .cr-reel::before { left: 0; background: linear-gradient(90deg, var(--surface2), transparent); }
+  .cr-reel::after { right: 0; background: linear-gradient(270deg, var(--surface2), transparent); }
+  .cr-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--gold); z-index: 3; box-shadow: 0 0 12px var(--gold); }
+  .cr-strip { display: flex; gap: 6px; padding: 6px 0; will-change: transform; }
+  .cr-it { flex: 0 0 112px; height: 6.2rem; display: grid; place-content: center; text-align: center; border: 1px solid var(--line); background: var(--surface); border-bottom: 4px solid var(--c, var(--steel)); font: 700 1.05rem var(--mono); }
+  .cr-it small { display: block; font: 500 0.65rem var(--mono); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .cr-res { font-weight: 700; min-height: 1.6em; }
+  .cr-res.big { animation: crpop 0.7s ease; color: var(--c, var(--fg)); }
+  @keyframes crpop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .cr-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .cr-odds { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.4rem; font: 0.8rem var(--mono); color: var(--muted); }
+  .cr-odds li { border-left: 3px solid var(--c); padding-left: 0.5rem; }
+  .timeline.car-t { border-left: 0; padding: 0.6rem 0.2rem 0.9rem; display: flex; }
+  .timeline.car-t > .tl { padding: 1rem 1rem 1rem 1.6rem; border: 1px solid var(--line); background: var(--surface); }
+  .timeline.car-t > .tl .dot { left: 0.7rem; top: 1.35rem; }
+  .timeline.car-t > .tl:first-child { border-color: var(--gold); }
+  .calc-f { display: grid; gap: 0.4rem; max-width: 26rem; margin-block: 0.6rem; }
+  .calc-o { border: 1px solid var(--line); background: var(--surface); padding: 0.9rem 1rem; display: grid; gap: 0.5rem; max-width: 40rem; }
+  .calc-o p { margin: 0; }
+  .calc-ok { color: #3ecf8e; font-weight: 700; } .calc-no { color: #ff6b6b; font-weight: 700; }
+
+  .ar-stage { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 0.5rem; padding: 1.6rem 1rem 1rem; min-height: 15rem; border: 1px solid var(--line); overflow: hidden; background: radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%), linear-gradient(180deg, var(--surface), var(--surface2)); }
+  .ar-f { position: relative; display: grid; justify-items: center; gap: 0.4rem; min-width: 0; transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .ar-av { width: 5rem; height: 5rem; display: grid; place-content: center; font: 800 2rem var(--mono); color: #fff; border-radius: 50%; border: 3px solid var(--fg); animation: arfloat 2.6s ease-in-out infinite; transition: box-shadow 0.3s; }
+  .ar-f[data-f="1"] .ar-av { animation-delay: -1.3s; }
+  @keyframes arfloat { 50% { translate: 0 -6px; } }
+  .ar-f.lunge0 { transform: translateX(min(30vw, 9rem)) scale(1.12); z-index: 3; }
+  .ar-f.lunge1 { transform: translateX(max(-30vw, -9rem)) scale(1.12); z-index: 3; }
+  .ar-f.hit .ar-av { animation: arhit 0.55s; }
+  @keyframes arhit { 0% { filter: none; } 20% { filter: brightness(3) saturate(0); translate: 8px 0; } 40% { translate: -8px 0; filter: drop-shadow(0 0 12px #f33); } 60% { translate: 6px 0; } 100% { translate: 0 0; filter: none; } }
+  .ar-f.dodge .ar-av { animation: ardodge 0.5s; }
+  @keyframes ardodge { 40% { translate: 0 -22px; opacity: 0.5; } 100% { translate: 0 0; opacity: 1; } }
+  .ar-f.sh .ar-av { box-shadow: 0 0 0 6px color-mix(in srgb, var(--steel) 60%, transparent), 0 0 24px var(--steel); }
+  .ar-f.shpulse .ar-av { animation: arsp 0.7s; }
+  @keyframes arsp { 50% { scale: 1.25; } }
+  .ar-f.healfx .ar-av { box-shadow: 0 0 0 6px rgba(62, 207, 142, 0.5), 0 0 30px #3ecf8e; }
+  .ar-f.ko .ar-av { animation: arko 1s forwards; }
+  @keyframes arko { to { transform: rotate(80deg) translateY(30px); opacity: 0.35; filter: grayscale(1); } }
+  .ar-nm { font-weight: 700; overflow-wrap: anywhere; text-align: center; }
+  .ar-hp { position: relative; width: 100%; max-width: 12rem; height: 0.8rem; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+  .ar-hp i { position: absolute; inset: 0 auto 0 0; }
+  .ar-hp .tr { background: #ff5a4d; transition: width 1s 0.45s ease; }
+  .ar-hp .cur { background: #3ecf8e; transition: width 0.4s ease, background 0.4s; }
+  .ar-hp.mid .cur { background: #f2b705; } .ar-hp.low .cur { background: #ff3b30; }
+  .ar-hn { font: 0.75rem var(--mono); color: var(--muted); }
+  .ar-mid { align-self: center; font: 800 1.3rem var(--mono); color: var(--gold); }
+  .ar-dn { position: absolute; top: -0.2rem; left: 50%; font: 900 2rem var(--mono); translate: -50% 0; pointer-events: none; animation: ardn 1.2s forwards; text-shadow: 0 2px 0 #000; color: #ff5a4d; z-index: 5; white-space: nowrap; }
+  .ar-dn.up { color: #3ecf8e; } .ar-dn.crit { font-size: 2.8rem; color: #f2b705; } .ar-dn.miss { color: var(--muted); font-size: 1.3rem; }
+  @keyframes ardn { 0% { opacity: 0; translate: -50% 20px; scale: 0.5; } 20% { opacity: 1; scale: 1.3; } 100% { opacity: 0; translate: -50% -70px; } }
+  .ar-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff, transparent 65%); z-index: 4; }
+  .ar-flash.go { animation: arfl 0.5s; }
+  @keyframes arfl { 0% { opacity: 0.8; } 100% { opacity: 0; } }
+  .ar-stage.shake { animation: arsh 0.45s; }
+  @keyframes arsh { 20% { translate: -6px 3px; } 40% { translate: 6px -3px; } 60% { translate: -4px 2px; } 80% { translate: 3px 0; } }
+  .ar-proj { position: absolute; bottom: 4.6rem; width: 2.2rem; height: 2.2rem; margin-left: -1.1rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--accent) 50%, transparent 72%); box-shadow: 0 0 24px var(--accent); z-index: 3; }
+  .ar-ko { position: absolute; inset: 0; display: grid; place-content: center; font: 900 clamp(3rem, 12vw, 6rem) var(--mono); color: #fff; background: rgba(0, 0, 0, 0.55); z-index: 6; animation: arkoin 0.6s both; letter-spacing: 0.1em; }
+  @keyframes arkoin { from { opacity: 0; scale: 2; } to { opacity: 1; scale: 1; } }
+  .live-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ff3b30; animation: lvp 1.2s infinite; }
+  @keyframes lvp { 50% { opacity: 0.25; scale: 0.7; } }
+  @media (prefers-reduced-motion: reduce) { .ar-av, .ar-dn, .ar-flash.go, .ar-stage.shake, .ar-ko, .live-dot, .ar-f.hit .ar-av { animation: none; } .ar-f, .ar-hp i { transition: none; } }
+  .btn.primary, .btn { position: relative; overflow: hidden; }
+  .btn.primary::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .game, .player, .tor, .ply, .cs-panel .chip { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .game:hover, .tor:hover, .ply:hover { box-shadow: 0 8px 28px -12px var(--accent); border-color: var(--accent); }
+  .lead-c { animation: floaty 5s ease-in-out infinite; } .lead-c.r2 { animation-delay: -1.5s; } .lead-c.r3 { animation-delay: -3s; }
+  @keyframes floaty { 50% { translate: 0 -4px; } }
+  @media (prefers-reduced-motion: reduce) { .btn.primary::after, .lead-c { animation: none; } }
+  .sr-lane.lead { box-shadow: 0 0 0 1px var(--gold), 0 0 16px -4px var(--gold); }
   .sr-lane.win .sr-car { background: linear-gradient(90deg, #a97f12, var(--gold)); }
   .sr-res { font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem; overflow-wrap: anywhere; }
   .sr-res b { color: var(--gold); font-size: 1.8rem; display: block; font-style: italic; text-transform: uppercase; }
@@ -819,6 +891,7 @@
         <button class="tab" role="tab" type="button" id="tab-pos" aria-controls="panel-pos" aria-selected="true">Clasificación</button>
         <button class="tab" role="tab" type="button" id="cgTab" aria-controls="panel-jue" aria-selected="false">Pruebas</button>
         <button class="tab" role="tab" type="button" id="tab-tl" aria-controls="panel-tl" aria-selected="false">Línea de tiempo</button>
+        <button class="tab" role="tab" type="button" id="tab-calc" aria-controls="panel-calc" aria-selected="false">Calculadora</button>
         <button class="tab" role="tab" type="button" id="tab-adm" aria-controls="panel-adm" aria-selected="false" hidden>Administrar</button>
       </div>
       <div role="tabpanel" id="panel-pos" aria-labelledby="tab-pos">
@@ -834,9 +907,19 @@
       </div>
       <div role="tabpanel" id="panel-tl" aria-labelledby="tab-tl" hidden>
         <p class="tlnow" id="tlNow" hidden></p>
-        <ol class="timeline" id="timeline"></ol>
+        <div class="car tl-car" id="carTl"><button class="car-b prev" type="button" aria-label="Anterior">&#8249;</button><ol class="timeline car-t" id="timeline"></ol><button class="car-b next" type="button" aria-label="Siguiente">&#8250;</button></div>
         <p class="legend" id="tlEmpty" hidden>Todavía no se juega ninguna prueba. Cuando haya resultados verás aquí quién gana cada una y quién lidera la tabla.</p>
         <p class="legend">Más reciente primero. El líder de cada paso incluye los puntos libres.</p>
+      </div>
+      <div role="tabpanel" id="panel-calc" aria-labelledby="tab-calc" hidden>
+        <p class="legend">Calcula cuántos puntos te faltan. Cada prueba da 3, 2 y 1 puntos al podio, más 1 punto libre.</p>
+        <div class="calc-f">
+          <label class="label" for="calcP">Jugador</label><select class="search" id="calcP"></select>
+          <label class="label" for="calcG">Objetivo</label>
+          <select class="search" id="calcG"><option value="1">Ser 1.º</option><option value="2">Ser 2.º</option><option value="3">Ser 3.º</option><option value="x">Llegar a una cantidad de puntos</option></select>
+          <label class="label" for="calcX" id="calcXl" hidden>Puntos objetivo</label><input class="search" id="calcX" type="number" min="1" max="999" value="20" hidden>
+        </div>
+        <div class="calc-o" id="calcO" role="status" aria-live="polite"></div>
       </div>
       <div role="tabpanel" id="panel-adm" aria-labelledby="tab-adm" hidden>
         <form class="adm" id="admGhForm" hidden>
@@ -1064,6 +1147,7 @@
       <button type="button" class="chip" data-g="rk" aria-pressed="false">Cohete</button>
       <button type="button" class="chip" data-g="sl" aria-pressed="false">Tragamonedas</button>
       <button type="button" class="chip" data-g="ar" aria-pressed="false">Arena</button>
+      <button type="button" class="chip" data-g="cr" aria-pressed="false">Cajas</button>
     </div>
     <div class="cs-games" id="csGames">
       <div class="cs-panel" id="csP-rul"></div>
@@ -1072,6 +1156,7 @@
       <div class="cs-panel" id="csP-rk" hidden></div>
       <div class="cs-panel" id="csP-sl" hidden></div>
       <div class="cs-panel" id="csP-ar" hidden></div>
+      <div class="cs-panel" id="csP-cr" hidden></div>
     </div>
     <h3 class="sr-logh">Ranking de ARXperiencia</h3>
     <ol class="xp-list" id="csTop"></ol>
@@ -1203,7 +1288,7 @@
   ];
   var CHALLENGE = {
     players: ["BenjvTK", "Fiza", "jerryi", "Tombarri", "Innovatiion", "Lopez", "Fabian"],
-    games: ["Mecha Came", "Roblox", "Mario Olimpiadas (Wii)", "Volhume", "GeoGuessr", "BedWars", "Supermercado Demo", "Buckshot Roulette", "Mario Béisbol (Wii)", "Mario Fútbol (Switch)", "Mortal Kombat", "Counter-Strike", "MultiVersus 2v2", "PES 6", "Rematch", "STRAFTAT", "Move or Die", "MultiVersus 1v1", "UNFIT", "SkyWars", "Ultimate Chicken Horse", "Fall Guys", "Fortnite", "Wiki Race", "Machine Party", "Adivinar la ubicación dentro de un videojuego", "WWE", "Olimpiadas (PS3)", "Eraser", "Hand Simulator*", "Golf It!", "HaxBall", "League of Legends", "Garry’s Mod", "Another Door", "NBA", "Rocket League 1v1", "Adivinar el color", "PEAK", "Página de reflejos", "Póker Demo", "Dragon Ball PT4", "Minecraft Parkour", "PopSauce", "UHC", "Rocket League 2v2", "Duck Game", "Crab Game", "Bombacha", "Minijuegos de Minecraft", "Euro Truck", "FIFA", "Pummel Party", "Tenis (PS3)", "Ajedrez de 4", "Gang Beasts", "Garfield Kart", "Clone Hero", "Bachillerato", "Mario Tenis (Wii)", "Slappyball", "UNO (DS)", "Minecraft PvP*"],
+    games: ["Mecha Came", "Roblox", "Mario Olimpiadas (Wii)", "Volhume", "GeoGuessr", "BedWars", "Supermercado Demo", "Buckshot Roulette", "Mario Béisbol (Wii)", "Mario Fútbol (Switch)", "Mortal Kombat", "Counter-Strike", "MultiVersus 2v2", "PES 6", "Rematch", "STRAFTAT", "Move or Die", "MultiVersus 1v1", "UNFIT", "SkyWars", "Ultimate Chicken Horse", "Fall Guys", "Fortnite", "Wiki Race", "Machine Party", "Adivinar la ubicación dentro de un videojuego", "WWE", "Olimpiadas (PS3)", "Eraser", "Hand Simulator*", "Golf It!", "HaxBall", "League of Legends", "Garry’s Mod", "Another Door", "NBA", "Rocket League 1v1", "Adivinar el color", "PEAK", "Página de reflejos", "Póker Demo", "Dragon Ball PT4", "Minecraft Parkour", "PopSauce", "UHC", "Rocket League 2v2", "Duck Game", "Crab Game", "Bombacha", "Minijuegos de Minecraft", "Euro Truck", "FIFA", "Pummel Party", "Tenis (PS3)", "Ajedrez de 4", "Gang Beasts", "Garfield Kart", "Clone Hero", "Bachillerato", "Mario Tenis (Wii)", "Slappyball", "UNO (DS)", "Minecraft PvP*", "Dunk"],
     points: [3, 2, 1]
   };
 
@@ -1395,6 +1480,27 @@
   function newRow(n) { return { n: n, pos: [0, 0, 0], free: 0, pts: 0 }; }
   function cmp(x, y) { return y.pts - x.pts || y.pos[0] - x.pos[0] || y.pos[1] - x.pos[1] || y.pos[2] - x.pos[2] || y.free - x.free; }
 
+  var CALC = { rows: [], left: 0 };
+  function calcRender() {
+    var sel = $("calcP"), keep = sel.value;
+    sel.innerHTML = CALC.rows.map(function (x) { return '<option>' + esc(x.n) + '</option>'; }).join("");
+    if (keep) sel.value = keep;
+    var o = $("calcO"); if (!CALC.rows.length) { o.textContent = "Todavía no hay jugadores inscritos."; return; }
+    var me = CALC.rows.filter(function (x) { return x.n === sel.value; })[0] || CALC.rows[0];
+    var g = $("calcG").value; $("calcX").hidden = $("calcXl").hidden = g !== "x";
+    var others = CALC.rows.filter(function (x) { return x !== me; }), target, label, pos = CALC.rows.indexOf(me) + 1;
+    if (g === "x") { target = Math.max(1, +$("calcX").value || 1); label = target + " puntos"; }
+    else { var k = +g; if (pos <= k) { o.innerHTML = '<b>' + esc(me.n) + '</b> ya está en el ' + pos + '.º puesto con ' + me.pts + ' pts. Para mantener el ' + k + '.º lugar, sigue sumando: los demás también puntúan.'; return; }
+      var rv = others[k - 1]; target = rv ? rv.pts + 1 : 1; label = k + ".º lugar (superar a " + (rv ? esc(rv.n) + ", que tiene " + rv.pts + " pts" : "los demás") + ")"; }
+    var need = Math.max(0, target - me.pts), left = CALC.left, max = left * 4, ok = need <= max;
+    o.innerHTML = '<p><b>' + esc(me.n) + '</b> tiene <b>' + me.pts + ' pts</b> y va ' + pos + '.º. Objetivo: ' + label + '.</p>' +
+      (need === 0 ? '<p class="calc-ok">¡Ya llegaste a esa cantidad!</p>' :
+      '<p>Necesitas <b>' + need + ' pts</b> más. Equivale a <b>' + Math.ceil(need / 3) + '</b> primeros lugares, o <b>' + Math.ceil(need / 2) + '</b> segundos, o <b>' + need + '</b> terceros (o puntos libres).</p>' +
+      '<p>Quedan ' + left + ' pruebas; lo máximo que puedes sumar es ' + max + ' pts (3 + 1 libre por prueba). ' + (ok ? '<span class="calc-ok">Es posible.</span>' : '<span class="calc-no">Ya no es alcanzable.</span>') + '</p>') +
+      '<p class="legend">Los rivales también suman, así que el objetivo puede subir.</p>';
+  }
+  document.addEventListener("change", function (e) { if (e.target && /^calc[PGX]$/.test(e.target.id)) calcRender(); });
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "calcX") calcRender(); });
   function renderChallenge() {
     var FR = results[FREE] || {};
     var CG = C.games.map(function (n) { return { name: n, podium: results[n] || null, free: FR[n] || "" }; });
@@ -1413,6 +1519,7 @@
     });
     var rows = C.players.map(function (n) { return tb[n]; }).sort(cmp);
     CH_ROWS = rows.filter(function (r) { return r.pts > 0; });
+    CALC = { rows: rows, left: CG.length - done }; calcRender();
     $("leaders").innerHTML = rows.length && rows[0].pts > 0 ? rows.slice(0, 3).map(function (r, i) {
       return '<div class="lead-c r' + (i + 1) + '"><span class="n">' + (i + 1) + '°</span><b>' + esc(r.n) + '</b><span class="p">' + r.pts + ' pts</span></div>';
     }).join("") : "";
@@ -1530,11 +1637,11 @@
   renderTor();
 
   /* ======== Playlists ======== */
-  var PLY = [{ title: "Fórmula 1", id: "PLboMNsdYG5-NcKufVY5NJGIcPilQzBWr9" }];
+  var PLY = [{ title: "Fórmula 1", id: "PLboMNsdYG5-NcKufVY5NJGIcPilQzBWr9" }, { title: "Directo de ARXteam", id: "v:u3BnhdrFYvM" }];
   function cleanPly(raw) {
     var out = [], seen = {};
     (Array.isArray(raw) ? raw : []).slice(0, 30).forEach(function (x) {
-      if (!x || typeof x.id !== "string" || !/^[\w-]{10,64}$/.test(x.id) || seen[x.id]) return;
+      if (!x || typeof x.id !== "string" || !/^(v:)?[\w-]{10,64}$/.test(x.id) || seen[x.id]) return;
       seen[x.id] = 1; out.push({ title: String(x.title || "Playlist").trim().slice(0, 80) || "Playlist", id: x.id });
     });
     return out;
@@ -1543,12 +1650,16 @@
     var u; try { u = new URL(raw); } catch (e) { return ""; }
     if (u.protocol !== "https:" || !/^(www\.|m\.|music\.)?(youtube\.com|youtu\.be)$/i.test(u.hostname)) return "";
     var id = u.searchParams.get("list") || "";
-    return /^[\w-]{10,64}$/.test(id) ? id : "";
+    if (/^[\w-]{10,64}$/.test(id)) return id;
+    var v = u.searchParams.get("v") || "", m = /^\/(?:live|shorts|embed)\/([\w-]{11})/.exec(u.pathname);
+    if (!v && m) v = m[1];
+    if (!v && /(^|\.)youtu\.be$/i.test(u.hostname)) v = u.pathname.slice(1, 12);
+    return /^[\w-]{11}$/.test(v) ? "v:" + v : "";
   }
   function renderPly() {
     $("plys").innerHTML = PLY.length ? PLY.map(function (x, i) {
       return '<article class="ply"><h3>' + esc(x.title) + '</h3><div class="ply-box" data-i="' + i + '"><button class="ply-play" type="button" data-play="' + i + '">&#9654; Reproducir aquí</button></div>' +
-        '<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/playlist?list=' + encodeURIComponent(x.id) + '">Abrir en YouTube</a></article>';
+        '<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="' + (x.id.indexOf("v:") === 0 ? "https://www.youtube.com/watch?v=" + encodeURIComponent(x.id.slice(2)) : "https://www.youtube.com/playlist?list=" + encodeURIComponent(x.id)) + '">Abrir en YouTube</a></article>';
     }).join("") : '<p class="legend">Todavía no hay playlists.</p>';
   }
   renderPly();
@@ -1556,7 +1667,7 @@
     var b = e.target.closest("[data-play]"); if (!b) return;
     var x = PLY[+b.getAttribute("data-play")]; if (!x) return;
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(x.id);
+    f.src = x.id.indexOf("v:") === 0 ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(x.id.slice(2)) : "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(x.id);
     f.title = x.title; f.allow = "accelerometer; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
     b.parentNode.replaceChild(f, b);
   });
@@ -1895,7 +2006,7 @@
   $("admPlyForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var title = $("admPlyTitle").value.trim(), id = plyId($("admPlyUrl").value.trim());
-    if (!id) { say("Pega un enlace de playlist de YouTube (debe tener list=...)."); return; }
+    if (!id) { say("Pega un enlace de YouTube: una playlist (list=...), un video o un directo."); return; }
     if (PLY.some(function (x) { return x.id === id; })) { say("Esa playlist ya está agregada."); return; }
     if (PLY.length >= 30) { say("Puedes guardar hasta 30 playlists."); return; }
     commit(function () { PLY.push({ title: (title || "Playlist").slice(0, 80), id: id }); }, "Playlist agregada.", "ply").then(function (ok) {
@@ -2537,7 +2648,7 @@
     if (o.pool.indexOf(o.winner) < 0) return null;
     if (o.mode === "r") {
       o.lanes = list(d.lanes, 10); if (!o.lanes || o.lanes.indexOf(o.winner) < 0 || !Array.isArray(d.dur) || d.dur.length !== o.lanes.length) return null;
-      o.dur = d.dur.map(function (x) { x = +x; return x >= 1 && x <= 9 ? x : 5; });
+      o.dur = d.dur.map(function (x) { x = +x; return x >= 1 && x <= 25 ? x : 5; });
     }
     if (o.mode === "b") { o.sp = list(d.sp, 30); o.seed = Math.floor(+d.seed); if (!o.sp || o.sp.length < 2 || o.sp.indexOf(o.winner) < 0 || !isFinite(o.seed)) return null; o.seed = o.seed >>> 0; }
     return o;
@@ -2637,12 +2748,35 @@
       } else if (d.mode === "r") {
         if (anim) { $("srStageBox").classList.add("go"); $("srRes").textContent = "¡Y arrancan!"; }
         Array.prototype.forEach.call($("srRace").querySelectorAll(".sr-lane"), function (ln, i) {
-          var car = ln.querySelector(".sr-car");
-          car.style.transition = anim ? "left " + d.dur[i] + "s cubic-bezier(0.45, 0.05, 0.55, 0.95)" : "none";
-          void car.offsetWidth; car.style.left = "calc(100% - " + (car.offsetWidth + 10) + "px)";
-          if (ln.getAttribute("data-n") === d.winner) ln.classList.add("win");
+          var car = ln.querySelector(".sr-car"), nm = ln.getAttribute("data-n"), endL = "calc(100% - " + (car.offsetWidth + 10) + "px)";
+          if (nm === d.winner) ln.classList.add("win");
+          if (!anim || !car.animate) { car.style.transition = "none"; void car.offsetWidth; car.style.left = endL; return; }
+          var K = 8, rg = srRng(srHash("r:" + d.winner + ":" + nm + ":" + d.dur.join(","))), wr = srRng(srHash("w:" + d.winner + d.dur.join(",")));
+          var comeback = wr() < 0.6, fake = d.lanes ? d.lanes[Math.floor(wr() * (d.lanes.length - 1))] : "";
+          var ws = [], tot = 0, k;
+          for (k = 0; k < K; k++) {
+            var w = 0.6 + rg() * 0.9, t = k / (K - 1);
+            if (nm === d.winner && comeback) w *= 0.55 + t * 1.3;
+            else if (nm === fake && fake !== d.winner) w *= 1.5 - t * 1.0;
+            ws.push(w); tot += w;
+          }
+          var st = car.offsetLeft + "px", acc2 = 0, kf = [{ left: st, offset: 0 }];
+          for (k = 0; k < K; k++) {
+            acc2 += ws[k] / tot;
+            kf.push({ left: "calc(" + st + " + (100% - " + (car.offsetWidth + 10) + "px - " + st + ") * " + acc2.toFixed(4) + ")", offset: (k + 1) / K });
+          }
+          car.style.transition = "none";
+          car.animate(kf, { duration: d.dur[i] * 1000, easing: "linear", fill: "forwards" });
         });
         if (!anim) { still(); return; }
+        var lead = "", lanes = Array.prototype.slice.call($("srRace").querySelectorAll(".sr-lane")), iv = setInterval(function () {
+          var best = null, bl = -1;
+          lanes.forEach(function (ln) { var l = ln.querySelector(".sr-car").getBoundingClientRect().left; if (l > bl + 6) { bl = l; best = ln; } });
+          if (!best) return;
+          var n2 = best.getAttribute("data-n");
+          if (n2 !== lead) { if (lead) $("srRes").textContent = "¡" + n2 + " toma la delantera!"; lead = n2; lanes.forEach(function (x) { x.classList.toggle("lead", x === best); }); }
+        }, 350);
+        SR.tm.push({ stop: function () { clearInterval(iv); } });
         srTimer(fin, Math.max.apply(null, d.dur) * 1000 + 300);
       } else {
         srZoneRun(d.sp, d.seed, anim, fin);
@@ -2714,7 +2848,7 @@
     d.log = SR.log.concat([{ n: d.n, t: t.id, tn: t.name, mode: SR.mode, w: winner }]).slice(-100);
     if (SR.mode === "r") {
       d.lanes = srShuffle(pool.filter(function (n) { return n !== winner; }).slice(0, 9).concat([winner]));
-      d.dur = d.lanes.map(function (n) { return n === winner ? 4.2 : 4.8 + rnd(15) / 10; });
+      d.dur = d.lanes.map(function (n) { return n === winner ? 12.5 : 13.2 + rnd(30) / 10; });
     }
     if (SR.mode === "b") {
       sp = srShuffle(pool).slice(0, 30); seed = Math.floor(rnd(4294967295)) + 1;
@@ -2848,10 +2982,10 @@
   function srZoneRun(names, seed, anim, done) {
     var z = new ZSim(names, seed); ZFX.ps = [];
     if (!anim) { while (!z.done) z.step(); srZoneDraw(z, z.win); return; }
-    var go = true; SR.tm.push({ stop: function () { go = false; } });
+    var go = true, acc = 0; SR.tm.push({ stop: function () { go = false; } });
     (function frame() {
       if (!go) return;
-      for (var i = 0; i < 2 && !z.done; i++) z.step();
+      acc += 1.35; while (acc >= 1 && !z.done) { z.step(); acc -= 1; }
       srZoneDraw(z, z.done ? z.win : "");
       var n = z.alive().length; $("srRes").textContent = z.done ? "¡Último en pie!" : "Quedan " + n + "…";
       if (n <= 3 && !z.done) $("srStageBox").classList.add("danger");
@@ -2872,12 +3006,13 @@
     new IntersectionObserver(function (es) { SRP.inView = es[0].isIntersecting; }, { rootMargin: "200px" }).observe($("sorteo"));
   } else SRP.inView = true;
   renderSorteo(); srPoll();
-  carousel($("carMedia"), true); carousel($("carLog"), false); carousel($("carRoster"), false);
+  carousel($("carMedia"), true); carousel($("carLog"), false); carousel($("carRoster"), false); carousel($("carTl"), true);
   renderXp();
 
   /* ======== Casino y ARXperiencia (la moneda de la página) ======== */
-  var CS = { tab: "rul", chips: 500, w: 0, l: 0, d: "", dc: 0, dw: 0, dl: 0, dd: false, ok: false, loading: false, err: "", uid: "", bet: 25, q: Promise.resolve(), fl: 0, built: false, hist: [], rb: null, hp: -1, rot: 0, tt: 0 };
+  var CS = { tab: "rul", chips: 500, w: 0, l: 0, d: "", dc: 0, dw: 0, dl: 0, dd: false, ok: false, loading: false, err: "", uid: "", bet: 25, q: Promise.resolve(), fl: 0, built: false, gs: {}, gd: false, cd: "", cdd: false, cbusy: false, hist: [], rb: null, hp: -1, rot: 0, tt: 0 };
   var CS_BETS = [10, 25, 50, 100, 200];
+  var GN = { rul: "Ruleta", hor: "Caballos", bj: "Blackjack", rk: "Cohete", sl: "Tragamonedas", ar: "Arena", cr: "Cajas" };
   var iv = function (n) { return { integerValue: String(Math.max(0, Math.floor(+n || 0))) }; };
   var iz = function (n) { return { integerValue: String(Math.floor(+n || 0)) }; };
   function csToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -2893,7 +3028,7 @@
         return fsCreate("casino/" + uid, { nick: sv(nick), chips: iv(500), w: iv(0), l: iv(0), d: sv("") }, "at").then(function () { return { chips: 500, w: 0, l: 0, d: "" }; });
       }).then(function (c) {
         if (!SES || SES.uid !== uid) return;
-        CS.chips = c.chips | 0; CS.w = c.w | 0; CS.l = c.l | 0; CS.d = c.d || ""; CS.ok = true;
+        CS.chips = c.chips | 0; CS.w = c.w | 0; CS.l = c.l | 0; CS.d = c.d || ""; CS.cd = c.cd || ""; try { CS.gs = JSON.parse(c.gs || "{}") || {}; } catch (e) { CS.gs = {}; } CS.ok = true;
       }, function () { CS.err = "No se pudo cargar tu ARXperiencia. Revisa las reglas de Firestore (guía)."; })
       .then(function () { CS.loading = false; csUI(); csTop(); if (CS.ok) mpRecover(); if (!$("acct").hidden && SES) paintAcctIn(); });
   }
@@ -2902,16 +3037,20 @@
     if (!FB.on || !SES || SES.admin || !CS.ok) return Promise.resolve();
     var uid = SES.uid;
     var run = function () {
-      var dc = CS.dc, dw = CS.dw, dl = CS.dl, dd = CS.dd;
-      if (!dc && !dw && !dl && !dd) return Promise.resolve();
-      CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.fl++;
+      var dc = CS.dc, dw = CS.dw, dl = CS.dl, dd = CS.dd, gd = CS.gd, cdd = CS.cdd;
+      if (!dc && !dw && !dl && !dd && !gd && !cdd) return Promise.resolve();
+      CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.gd = false; CS.cdd = false; CS.fl++;
+      var fl = {}, mk = [];
+      if (dd) { fl.d = sv(CS.d); mk.push("d"); }
+      if (gd) { fl.gs = sv(JSON.stringify(CS.gs).slice(0, 380)); mk.push("gs"); }
+      if (cdd) { fl.cd = sv(CS.cd); mk.push("cd"); }
       var tr = [];
       if (dc) tr.push({ fieldPath: "chips", increment: iz(dc) });
       if (dw) tr.push({ fieldPath: "w", increment: iz(dw) });
       if (dl) tr.push({ fieldPath: "l", increment: iz(dl) });
       tr.push({ fieldPath: "at", setToServerValue: "REQUEST_TIME" });
-      var wr = { update: { name: csDocName(uid), fields: dd ? { d: sv(CS.d) } : {} }, updateMask: { fieldPaths: dd ? ["d"] : [] }, updateTransforms: tr, currentDocument: { exists: true } };
-      return fsReq("POST", ":commit", { writes: [wr] }, true).then(function () { CS.fl--; }, function (e) { CS.fl--; CS.dc += dc; CS.dw += dw; CS.dl += dl; if (dd) CS.dd = true; throw e; });
+      var wr = { update: { name: csDocName(uid), fields: fl }, updateMask: { fieldPaths: mk }, updateTransforms: tr, currentDocument: { exists: true } };
+      return fsReq("POST", ":commit", { writes: [wr] }, true).then(function () { CS.fl--; }, function (e) { CS.fl--; CS.dc += dc; CS.dw += dw; CS.dl += dl; if (dd) CS.dd = true; if (gd) CS.gd = true; if (cdd) CS.cdd = true; throw e; });
     };
     CS.q = CS.q.then(run, run);
     return CS.q;
@@ -2924,8 +3063,9 @@
     if (!FB.on) return Promise.resolve(true);
     return csFlush().then(function () { return true; }, function () { CS.chips += amt; CS.dc += amt; csUI(); csMsg("No se pudo guardar la apuesta. Inténtalo de nuevo."); return false; });
   }
-  function csAward(n, out) { /* out: w | l | p */
+  function csAward(n, out, game) { /* out: w | l | p */
     CS.chips += n; CS.dc += n; if (out === "w") { CS.w++; CS.dw++; } else if (out === "l") { CS.l++; CS.dl++; }
+    if (game && (out === "w" || out === "l")) { var g = CS.gs[game] || (CS.gs[game] = [0, 0]); g[out === "w" ? 0 : 1]++; CS.gd = true; }
     csUI(); csFlush().catch(function () { csMsg("No se pudo guardar; se reintentará en la próxima jugada."); }); csTopSoon();
   }
   function csClaim() {
@@ -2934,7 +3074,7 @@
     csFlush().then(function () { csMsg("+100 ARXperiencia diarios."); }, function () { csMsg("No se pudo reclamar; se reintentará."); });
   }
   function csSync() {
-    if (!FB.on || !SES || SES.admin || !CS.ok || document.hidden || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd) return;
+    if (!FB.on || !SES || SES.admin || !CS.ok || document.hidden || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd || CS.gd || CS.cdd) return;
     var uid = SES.uid;
     fsReq("GET", "/casino/" + encodeURIComponent(uid), null, false).then(function (d) {
       var c = dec(d); if (!SES || SES.uid !== uid || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd) return;
@@ -2956,7 +3096,7 @@
   function csUI() {
     if (!$("csBar")) return;
     var uid = FB.on && SES ? SES.uid : "";
-    if (uid !== CS.uid) { CS.uid = uid; CS.ok = false; CS.chips = 500; CS.w = 0; CS.l = 0; CS.d = ""; CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.err = ""; mpReset(); arStopAll(); }
+    if (uid !== CS.uid) { CS.uid = uid; CS.ok = false; CS.chips = 500; CS.w = 0; CS.l = 0; CS.d = ""; CS.gs = {}; CS.gd = CS.cdd = false; CS.cd = ""; CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.err = ""; mpReset(); arStopAll(); }
     var bar = $("csBar"), note = "", adm2 = FB.on && SES && SES.admin;
     if (!FB.on) { CS.ok = true; }
     else if (!SES) note = '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para recibir 500 ARXperiencia y jugar.';
@@ -2969,9 +3109,9 @@
     bar.innerHTML = '<div class="cs-bal"><span>ARXperiencia</span><b id="csChips">' + CS.chips + '</b></div>' +
       '<div class="cs-bets" role="group" aria-label="Apuesta">' + CS_BETS.map(function (b) { return '<button type="button" class="chip" data-bet="' + b + '" aria-pressed="' + (b === CS.bet) + '">' + b + '</button>'; }).join("") + '</div>' +
       (FB.on ? '<button type="button" class="chip" data-claim="1"' + (can ? "" : " disabled") + '>' + (can ? "Reclamar +100 diarios" : "Diarios reclamados") + '</button>' : "") +
-      '<span class="cs-wl">' + CS.w + 'G · ' + CS.l + 'P</span>';
+      '<span class="cs-wl" title="Victorias y derrotas en este juego">' + (GN[CS.tab] || "Total") + ': ' + ((CS.gs[CS.tab] || [0, 0])[0]) + 'G · ' + ((CS.gs[CS.tab] || [0, 0])[1]) + 'P</span>';
     Array.prototype.forEach.call(document.querySelectorAll(".cs-bl"), function (e) { e.textContent = CS.bet; });
-    mpButtons();
+    mpButtons(); if (CS.built) crUI();
   }
   $("csBar").addEventListener("click", function (e) {
     var b = e.target.closest("[data-bet]"); if (b) { CS.bet = +b.getAttribute("data-bet"); csUI(); return; }
@@ -2985,6 +3125,7 @@
     Array.prototype.forEach.call($("csTabs").querySelectorAll("[data-g]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-g") === CS.tab ? "true" : "false"); });
     Array.prototype.forEach.call(document.querySelectorAll(".cs-panel"), function (p) { p.hidden = p.id !== "csP-" + CS.tab; });
     if (CS.tab === "ar") arEnter(); else arLeave();
+    csUI(); if (CS.tab === "cr") crUI();
     if (RD[CS.tab]) { mpPoll(true); mpRender(CS.tab); }
   }
 
@@ -3135,7 +3276,7 @@
     b._settling = true;
     var r = mpPay(b), delta = r.pay - r.tot;
     mpPatchBet(b, { paid: { booleanValue: true }, out: iv(r.pay) }).then(function () {
-      csAward(r.pay, r.pay > r.tot ? "w" : r.pay === r.tot ? "p" : "l");
+      csAward(r.pay, r.pay > r.tot ? "w" : r.pay === r.tot ? "p" : "l", b.g);
       if (!quiet) csMsg(RD[b.g].name + ": " + (r.pay > r.tot ? "¡ganaste +" + delta + " ARXperiencia!" : r.pay === r.tot ? "empate, recuperas tu apuesta." : "perdiste " + r.tot + "."));
       if (r.pay > r.tot) csBurst($("csP-" + b.g));
     }, function () { b._settling = false; delete MP.done[dk]; });
@@ -3174,7 +3315,7 @@
       var tail = "";
       if (done) { var r = mpPay(b), d = r.pay - r.tot; tail = '<em class="' + (d > 0 ? "win" : d < 0 ? "lose" : "") + '">' + (d > 0 ? "+" : "") + d + '</em>' + (r.txt ? '<small>' + esc(r.txt) + '</small>' : ""); }
       else if (g === "bj") { tail = "<small>" + (b.hand && /[sd]$/.test(b.hand) ? "plantado" : "jugando") + "</small>"; }
-      return '<li' + (b.uid === me ? ' class="me"' : '') + '><b>' + esc(b.nick) + '</b><span>' + esc(mpPickLabel(b)) + '</span><span>' + b.bet + ' XP</span>' + tail + '</li>';
+      return '<li' + (b.uid === me ? ' class="me"' : '') + '><b>' + esc(b.nick) + '</b><span>' + esc(mpPickLabel(b)) + '</span><span>' + (g === "bj" && /d/.test(b.hand || "") ? b.bet * 2 + ' XP (doblada)' : b.bet + ' XP') + '</span>' + tail + '</li>';
     }).join("");
   }
   function mpRender(g) {
@@ -3296,7 +3437,7 @@
   var BJ_S = ["♠", "♥", "♦", "♣"], BJ_R = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
   function bjVal(h) { var t = 0, a = 0; h.forEach(function (c) { var r = c.r; t += r === "A" ? 11 : r === "J" || r === "Q" || r === "K" ? 10 : +r; if (r === "A") a++; }); while (t > 21 && a > 0) { t -= 10; a--; } return t; }
   function bjCard(c, hide) { return hide ? '<span class="cs-card back"></span>' : '<span class="cs-card' + (c.s === "♥" || c.s === "♦" ? " red" : "") + '">' + c.r + c.s + '</span>'; }
-  function bjCountdown() { var el = $("bjMsg"); var ph = mpPhase("bj"); if (el && ph.p === "play") el.textContent = "Te quedan " + Math.ceil(ph.left) + " s. Si no te plantas, se planta solo."; }
+  function bjCountdown() { var el = $("bjMsg"), S = mpS("bj"), ph = mpPhase("bj"); if (!S.my || !S.round) return; var cx = mpCtx("bj", S.round.ns, S.round.atIso); if (bjEval(cx.seed, S.my.uid, S.my.hand || "", S.my.bet).fin) return; if (el && ph.p === "play") el.textContent = "Te quedan " + Math.ceil(ph.left) + " s. Si no te plantas, se planta solo."; }
   function bjRender() {
     var S = mpS("bj"), ph = mpPhase("bj"), r = S.round;
     if (!r || ph.p === "bet" || ph.p === "none" || ph.p === "idle") {
@@ -3309,9 +3450,10 @@
     $("bjD").innerHTML = '<h4>Crupier <small>' + (done ? bjVal(dfull) : "?") + '</small></h4><div class="cs-hand">' + (done ? dfull : dealer).map(function (c, i) { return bjCard(c, !done && i === 1); }).join("") + '</div>';
     if (!me) { $("bjP").innerHTML = '<p class="legend">No apostaste en esta ronda. Mira cómo les va a los demás.</p>'; $("bjBtns").hidden = true; $("bjMsg").textContent = ""; return; }
     var ev = bjEval(cx.seed, me.uid, me.hand || "", me.bet);
-    $("bjP").innerHTML = '<h4>Tu mano <small>' + ev.pv + '</small></h4><div class="cs-hand">' + ev.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
+    $("bjP").innerHTML = '<h4>Tu mano <small>' + ev.pv + '</small>' + (ev.dbl ? ' <small>· apuesta doblada: ' + ev.tot + ' XP</small>' : '') + '</h4><div class="cs-hand">' + ev.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
     var act = ph.p === "play" && !ev.fin;
     $("bjBtns").hidden = !act; $("bjDbl").disabled = !(act && ev.p.length === 2 && !(me.hand || "") && CS.chips >= me.bet);
+    $("bjDbl").textContent = "Doblar (+" + me.bet + " XP)"; $("bjDbl").title = CS.chips < me.bet && act ? "No tienes suficiente ARXperiencia para doblar" : "";
     if (act) bjCountdown(); else if (ph.p === "play") $("bjMsg").textContent = ev.nat ? "¡Blackjack! Esperando al crupier…" : "Plantado con " + ev.pv + ". Esperando a los demás…"; else $("bjMsg").textContent = ev.res + (ev.pay ? ": cobras " + ev.pay + " XP" : "");
   }
   function bjAct(a) {
@@ -3381,7 +3523,7 @@
             else if (res.filter(function (x) { return x === 0; }).length === 2) tot = Math.floor(amt * 1.5);
             $("slRes").textContent = tot ? (tot >= amt * 10 ? "¡PREMIO GORDO! " : "") + "Ganas " + tot + " fichas." : "Sin premio. Pierdes " + amt + ".";
             if (tot >= amt * 6) csBurst($("slBox"));
-            SL.busy = false; csAward(tot, tot > amt ? "w" : tot === amt ? "p" : "l");
+            SL.busy = false; csAward(tot, tot > amt ? "w" : tot === amt ? "p" : "l", "sl");
           }
         }, 900 + i * 550);
       });
@@ -3396,70 +3538,120 @@
   }
 
   /* --- Arena: peleas 1 contra 1 (cada usuario pelea por su cuenta) --- */
-  var AR = { mode: "menu", id: "", me: "a", st: null, t: 1, my: null, opp: null, an: "", bn: "", log: [], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: false, seed: "", busy: false, on: false, wait: false };
+  var AR = { mode: "menu", id: "", me: "a", st: null, t: 1, my: null, opp: null, an: "", bn: "", log: [], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: false, seed: "", busy: false, on: false, wait: false, spec: false };
   var AR_N = { atk: "Ataque", sp: "Especial", def: "Defensa", heal: "Curar" };
   function arStopAll() { clearTimeout(AR.timer); clearTimeout(AR.lobby); AR.mode = "menu"; AR.id = ""; AR.st = null; AR.end = -1; AR.on = false; if ($("arBox")) arView(); }
-  function arStep(st, seed, ma, mb, na, nb) {
-    var r = srRng(srHash(seed)), x1 = r(), y1 = r(), x2 = r(), y2 = r(), tb = r(), t = st.t;
-    var out = function (m, x, y) { return m === "atk" ? 14 + Math.floor(x * 9) : m === "sp" ? (y < 0.55 ? 30 + Math.floor(x * 13) : 0) : 0; };
-    var da = out(ma, x1, y1), db = out(mb, x2, y2);
-    var toA = Math.round(db * (ma === "def" ? 0.35 : 1)), toB = Math.round(da * (mb === "def" ? 0.35 : 1));
-    var ha = 0, hb = 0, heal = st.heal.slice();
-    if (ma === "heal" && heal[0] > 0) { ha = 18 + Math.floor(x1 * 9); heal[0]--; } else if (ma === "def") ha = 3;
-    if (mb === "heal" && heal[1] > 0) { hb = 18 + Math.floor(x2 * 9); heal[1]--; } else if (mb === "def") hb = 3;
-    var hp = [Math.min(100, st.hp[0] - toA + ha), Math.min(100, st.hp[1] - toB + hb)], log = [];
-    var line = function (n, m, d, h, miss) { return n + " usa " + AR_N[m] + (m === "sp" && miss ? " y falla" : d ? " y hace " + d : h ? " y recupera " + h : ""); };
-    log.push(line(na, ma, toB, ha, ma === "sp" && !da)); log.push(line(nb, mb, toA, hb, mb === "sp" && !db));
+  var AR_MV = { atk: 1, sp: 1, def: 1, heal: 1 };
+  function arActor(t) { return t % 2 === 1 ? 0 : 1; }
+  function arInit() { return { hp: [100, 100], heal: [2, 2], sh: [false, false], t: 1 }; }
+  /* una sola acción por turno: los turnos impares son del jugador a, los pares del b */
+  function arTurn(st, seed, m, na, nb) {
+    var r = srRng(srHash(seed)), x = r(), y = r(), tb = r(), t = st.t, a = arActor(t), o = 1 - a, nm = [na, nb];
+    var hp = st.hp.slice(), heal = st.heal.slice(), sh = st.sh.slice();
+    if (!AR_MV[m] || (m === "heal" && heal[a] <= 0)) m = "def";
+    sh[a] = false;
+    var dmg = 0, rec = 0, miss = false, blk = false, crit = false;
+    if (m === "atk") dmg = 14 + Math.floor(x * 9);
+    else if (m === "sp") { if (y < 0.55) { dmg = 30 + Math.floor(x * 13); crit = true; } else miss = true; }
+    else if (m === "def") { sh[a] = true; rec = Math.min(3, 100 - hp[a]); }
+    else { rec = Math.min(18 + Math.floor(x * 9), 100 - hp[a]); heal[a]--; }
+    if (dmg && sh[o]) { dmg = Math.round(dmg * 0.35); blk = true; sh[o] = false; }
+    hp[o] = Math.max(0, hp[o] - dmg); hp[a] += rec;
     var end = -1;
-    if (hp[0] <= 0 || hp[1] <= 0 || t >= 10) end = hp[0] > hp[1] ? 0 : hp[1] > hp[0] ? 1 : (tb < 0.5 ? 0 : 1);
-    return { hp: hp, heal: heal, t: t + 1, log: log, end: end, dmg: [toA, toB], rec: [ha, hb] };
+    if (hp[o] <= 0) end = a; else if (t >= 20) end = hp[0] > hp[1] ? 0 : hp[1] > hp[0] ? 1 : (tb < 0.5 ? 0 : 1);
+    var line = nm[a] + " usa " + AR_N[m] + (miss ? " y falla" : blk ? " (bloqueado) y hace " + dmg : dmg ? " y hace " + dmg : rec ? " y recupera " + rec : "");
+    return { hp: hp, heal: heal, sh: sh, t: t + 1, log: [line], end: end, actor: a, move: m, dmg: dmg, rec: rec, miss: miss, blk: blk, crit: crit };
   }
   function arHpCls(v) { return v > 55 ? "" : v > 25 ? "mid" : "low"; }
-  function arFighter(n, i, big) {
-    var hp = Math.max(0, AR.st.hp[i]), h = srHash(n) % 360;
-    return '<div class="bt-f' + (hp <= 0 ? " ko" : "") + '" data-f="' + i + '"><div class="bt-av" style="background:hsl(' + h + ' 60% 42%)">' + esc(n.charAt(0).toUpperCase()) + '</div><div><div class="bt-n">' + esc(n) + (AR.me === (i ? "b" : "a") && !AR.bot ? ' <small>(tú)</small>' : i === 0 && AR.bot ? ' <small>(tú)</small>' : '') + '</div><div class="bt-hp ' + arHpCls(hp) + '"><i style="width:' + hp + '%"></i></div><div class="bt-hn">' + hp + ' / 100 · curas: ' + AR.st.heal[i] + '</div></div></div>';
+  function arMyIdx() { return AR.bot ? 0 : AR.me === "a" ? 0 : AR.me === "b" ? 1 : -1; }
+  function arFighter(i) {
+    return '<div class="ar-f" data-f="' + i + '"><div class="ar-av"></div><div class="ar-nm"></div><div class="ar-hp"><i class="tr"></i><i class="cur"></i></div><div class="ar-hn"></div></div>';
   }
   function arView() {
     var box = $("arBox"); if (!box) return;
     if (AR.mode === "menu") {
-      box.innerHTML = '<p class="legend">Cada jugador pelea por su cuenta: elige entre entrenar contra un bot (+10 fichas si ganas) o retar a otro jugador real (+40 fichas si ganas). Cada turno ambos eligen en secreto Ataque, Especial (55% de acierto), Defensa o Curar (2 veces). Máximo 10 turnos.</p>' +
+      box.innerHTML = '<p class="legend">Combate por turnos: tú y tu rival se turnan, uno por vez. Ataque (14–22), Especial (55% de acierto, 30–42), Defensa (reduce el siguiente golpe a un tercio y cura 3) o Curar (2 veces). Máximo 20 turnos. Entrena contra el bot (+10 XP si ganas) o rete a un jugador (+40 XP). Cualquiera puede mirar los duelos en vivo.</p>' +
         '<div class="cs-arbtns"><button type="button" class="btn primary" id="arBot">Entrenar contra el bot</button> <button type="button" class="btn ghost" id="arNew"' + (FB.on && csCan() ? "" : " disabled") + '>Crear duelo y esperar rival</button></div>' +
-        (FB.on ? '<h4>Duelos abiertos</h4><div class="cs-lobby" id="arLobby"><p class="legend">Cargando…</p></div>' : '<p class="legend">Los duelos entre jugadores requieren Firebase (cuenta).</p>');
+        (FB.on ? '<h4>Duelos abiertos</h4><div class="cs-lobby" id="arLobby"><p class="legend">Cargando…</p></div><h4>En vivo ahora</h4><div class="cs-lobby" id="arLive"><p class="legend">Cargando…</p></div>' : '<p class="legend">Los duelos entre jugadores requieren Firebase (cuenta).</p>');
       return;
     }
     if (AR.mode === "wait") { box.innerHTML = '<p class="bt-head">Esperando rival… <button type="button" class="chip" id="arCancel">Cancelar duelo</button></p><p class="legend">Tu duelo aparece en el lobby. Cuando alguien lo acepte, empieza solo.</p>'; return; }
-    var s = AR.st, ctl = "";
+    if (!box.querySelector(".ar-stage")) box.innerHTML = '<div class="ar-stage" id="arStage"><div class="ar-flash" id="arFl"></div>' + arFighter(0) + '<div class="ar-mid"><span id="arTurn">VS</span></div>' + arFighter(1) + '</div><p class="bt-log" id="arLog" role="status"></p><div id="arCtl"></div>';
+    arPaint();
+  }
+  function arPaint() {
+    var st = AR.st; if (!st || !$("arStage")) return;
+    var names = [AR.an, AR.bn], mi = arMyIdx();
+    [0, 1].forEach(function (i) {
+      var f = $("arStage").querySelector('[data-f="' + i + '"]'), hp = Math.max(0, st.hp[i]);
+      f.querySelector(".ar-av").style.background = "hsl(" + (srHash(names[i] || "?") % 360) + " 60% 42%)";
+      f.querySelector(".ar-av").textContent = (names[i] || "?").charAt(0).toUpperCase();
+      f.querySelector(".ar-nm").textContent = names[i] + (i === mi ? " (tú)" : "");
+      var bar = f.querySelector(".ar-hp"); bar.className = "ar-hp " + arHpCls(hp);
+      bar.querySelector(".cur").style.width = hp + "%"; bar.querySelector(".tr").style.width = hp + "%";
+      f.querySelector(".ar-hn").textContent = hp + " / 100 · curas: " + st.heal[i];
+      f.classList.toggle("sh", !!st.sh[i]);
+      f.classList.toggle("ko", AR.end >= 0 && hp <= 0);
+    });
+    var act = arActor(st.t);
+    $("arTurn").textContent = AR.end >= 0 ? "FIN" : "T" + st.t;
+    $("arLog").textContent = AR.log.slice(-3).join(" · ");
+    var ctl = "";
     if (AR.end >= 0) {
-      var iw = AR.bot ? AR.end === 0 : (AR.end === 0) === (AR.me === "a");
-      ctl = '<div class="bt-ctl"><p class="bt-big">' + (iw ? "¡VICTORIA!" : "Derrota") + '</p><p class="legend">' + (AR.claim ? "Victoria por abandono del rival. " : "") + (iw ? (AR.bot ? "+10" : "+40") + " fichas." : "Mejor suerte la próxima.") + '</p><button type="button" class="btn primary" id="arBack">Volver al menú</button></div>';
-    } else if (!AR.my) {
-      var meI = AR.bot ? 0 : AR.me === "a" ? 0 : 1;
-      ctl = '<div class="bt-ctl"><p class="bt-head">Turno <b>' + s.t + '</b> de 10 · elige tu acción</p><div class="bt-btns">' + ["atk", "sp", "def", "heal"].map(function (m) { return '<button type="button" data-bm="' + m + '"' + (m === "heal" && s.heal[meI] <= 0 ? " disabled" : "") + '>' + AR_N[m] + (m === "heal" ? " (" + s.heal[meI] + ")" : "") + '</button>'; }).join("") + '</div></div>';
+      var wn = AR.end === 0 ? AR.an : AR.bn;
+      if (AR.spec) ctl = '<div class="bt-ctl"><p class="bt-big">Ganó ' + esc(wn) + '</p><button type="button" class="btn primary" id="arBack">Salir</button></div>';
+      else { var iw = AR.bot ? AR.end === 0 : (AR.end === 0) === (AR.me === "a");
+        ctl = '<div class="bt-ctl"><p class="bt-big">' + (iw ? "¡VICTORIA!" : "Derrota") + '</p><p class="legend">' + (AR.claim ? "Victoria por abandono del rival. " : "") + (iw ? (AR.bot ? "+10" : "+40") + " XP." : "Mejor suerte la próxima.") + '</p><button type="button" class="btn primary" id="arBack">Volver al menú</button></div>'; }
+    } else if (AR.spec) {
+      ctl = '<div class="bt-ctl"><p class="bt-head"><span class="live-dot"></span> En vivo · turno <b>' + st.t + '</b> de 20 · le toca a <b>' + esc(names[act]) + '</b> <button type="button" class="chip" id="arBack">Salir</button></p></div>';
+    } else if (act === mi && !AR.my) {
+      ctl = '<div class="bt-ctl"><p class="bt-head">Turno <b>' + st.t + '</b> de 20 · <b>tu turno</b>, elige</p><div class="bt-btns">' + ["atk", "sp", "def", "heal"].map(function (m) { return '<button type="button" data-bm="' + m + '"' + (m === "heal" && st.heal[mi] <= 0 ? " disabled" : "") + '>' + AR_N[m] + (m === "heal" ? " (" + st.heal[mi] + ")" : "") + '</button>'; }).join("") + '</div></div>';
     } else {
-      ctl = '<div class="bt-ctl"><p class="bt-head">Elegiste ' + AR_N[AR.my] + '. Esperando al rival…' + (AR.claim ? ' <button type="button" class="chip" id="arClaim">Reclamar victoria</button>' : '') + '</p></div>';
+      ctl = '<div class="bt-ctl"><p class="bt-head">Turno <b>' + st.t + '</b> de 20 · ' + (AR.my ? "enviando tu jugada…" : "turno de <b>" + esc(names[act]) + "</b>…") + (AR.claim ? ' <button type="button" class="chip" id="arClaim">Reclamar victoria</button>' : '') + '</p></div>';
     }
-    box.innerHTML = '<div class="bt-m mine">' + arFighter(AR.an, 0) + '<div class="bt-vs">VS</div>' + arFighter(AR.bn, 1) + '<p class="bt-log" role="status">' + esc(AR.log.slice(-4).join(" · ")) + '</p></div>' + ctl;
+    if ($("arCtl").getAttribute("data-k") !== ctl) { $("arCtl").innerHTML = ctl; $("arCtl").setAttribute("data-k", ctl); }
   }
   function arFx(r) {
-    [0, 1].forEach(function (i) {
-      var f = $("arBox").querySelector('[data-f="' + i + '"]'); if (!f) return;
-      var n = r.dmg[i] ? "-" + r.dmg[i] : r.rec[i] ? "+" + r.rec[i] : ""; if (!n) return;
-      var e = document.createElement("i"); e.className = "dmg" + (r.dmg[i] ? "" : " up"); e.textContent = n; f.appendChild(e); if (r.dmg[i]) f.classList.add("hit");
-      setTimeout(function () { e.remove(); f.classList.remove("hit"); }, 1300);
-    });
+    var stg = $("arStage"); if (!stg) return;
+    var a = r.actor, o = 1 - a, fa = stg.querySelector('[data-f="' + a + '"]'), fo = stg.querySelector('[data-f="' + o + '"]'), fl = $("arFl");
+    var tmp = function (el, c, ms) { el.classList.add(c); setTimeout(function () { el.classList.remove(c); }, ms); };
+    var num = function (el, t, c) { var e = document.createElement("i"); e.className = "ar-dn " + (c || ""); e.textContent = t; el.appendChild(e); setTimeout(function () { e.remove(); }, 1250); };
+    var flash = function () { fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go"); };
+    if (r.move === "atk" || r.move === "sp") {
+      tmp(fa, "lunge" + a, 520);
+      if (r.move === "sp" && fa.animate) {
+        var pj = document.createElement("i"); pj.className = "ar-proj"; stg.appendChild(pj);
+        var x1 = fa.offsetLeft + fa.offsetWidth / 2, x2 = fo.offsetLeft + fo.offsetWidth / 2;
+        pj.animate([{ left: x1 + "px", opacity: 1 }, { left: x2 + "px", opacity: 1 }], { duration: 420, easing: "ease-in" }).onfinish = function () { pj.remove(); };
+      }
+      setTimeout(function () {
+        if (r.miss) { tmp(fo, "dodge", 500); num(fo, "¡Falla!", "miss"); return; }
+        tmp(fo, "hit", 600); num(fo, "-" + r.dmg + (r.blk ? " 🛡" : ""), r.crit ? "crit" : ""); flash();
+        if (r.crit || r.dmg >= 20) tmp(stg, "shake", 450);
+      }, r.move === "sp" ? 430 : 230);
+    } else if (r.move === "def") { tmp(fa, "shpulse", 700); num(fa, r.rec ? "+" + r.rec : "Defensa", "up"); }
+    else { tmp(fa, "healfx", 900); num(fa, "+" + r.rec, "up"); }
+    if (r.end >= 0) setTimeout(function () {
+      var k = document.createElement("div"); k.className = "ar-ko"; k.textContent = r.hp[o] <= 0 ? "K.O." : "FIN"; stg.appendChild(k); tmp(stg, "shake", 450);
+      var iw = AR.spec ? false : AR.bot ? AR.end === 0 : (AR.end === 0) === (AR.me === "a"); if (iw) csBurst($("arBox"));
+      setTimeout(function () { k.remove(); }, 1700);
+    }, 750);
   }
-  function arEndFx(iw) { if (iw) csBurst($("arBox")); }
+  function arEndFx() {}
   function arApply(r) {
-    AR.st = { hp: r.hp, heal: r.heal, t: r.t }; AR.log = AR.log.concat(r.log); AR.my = null; AR.opp = null; AR.since = 0; AR.claim = false;
-    if (r.end >= 0) { AR.end = r.end; arView(); arFx(r); arFinish(); return true; }
-    arView(); arFx(r); return false;
+    AR.st = { hp: r.hp, heal: r.heal, sh: r.sh, t: r.t }; AR.log = AR.log.concat(r.log); AR.my = null; AR.since = Date.now(); AR.claim = false;
+    arFx(r);
+    var ended = r.end >= 0; if (ended) AR.end = r.end;
+    setTimeout(function () { arPaint(); if (ended) arFinish(); }, r.move === "sp" ? 520 : r.move === "atk" ? 330 : 100);
+    return ended;
   }
   function arFinish() {
+    if (AR.spec || AR.fin === (AR.id || "bot") + AR.end) return; AR.fin = (AR.id || "bot") + AR.end;
     var iw = AR.bot ? AR.end === 0 : (AR.end === 0) === (AR.me === "a");
-    arEndFx(iw); lsSet("arx_duel", null);
-    if (AR.bot) { if (iw) csAward(10, "w"); else csAward(0, "l"); return; }
+    lsSet("arx_duel", null);
+    if (AR.bot) { if (iw) csAward(10, "w", "ar"); else csAward(0, "l", "ar"); return; }
     var wuid = AR.end === 0 ? AR.a : AR.b;
-    if (iw) csAward(40, "w"); else csAward(0, "l");
+    if (iw) csAward(40, "w", "ar"); else csAward(0, "l", "ar");
     duelPatch(AR.id, { st: sv("done"), w: sv(wuid) }, ["st", "w"]).catch(function () {});
   }
   function duelPatch(id, fields, mask) {
@@ -3474,16 +3666,26 @@
   function arStartBot() {
     if (!csCan() || !CS.ok) { csMsg("Entra con tu cuenta para jugar."); return; }
     var nick = FB.on && SES ? SES.nick : "Tú";
-    AR = { mode: "play", id: "", me: "a", st: { hp: [100, 100], heal: [2, 2], t: 1 }, t: 1, my: null, opp: null, an: nick, bn: "Bot ARX", log: ["¡Comienza el combate!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: true, seed: rid(), on: true };
+    AR = { mode: "play", id: "", me: "a", st: arInit(), t: 1, my: null, opp: null, an: nick, bn: "Bot ARX", log: ["¡Comienza el combate!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: true, seed: rid(), on: true, spec: false };
     arView();
   }
   function arMove(m) {
-    if (AR.end >= 0 || AR.my || AR.mode !== "play") return;
-    if (m === "heal" && AR.st.heal[AR.bot ? 0 : AR.me === "a" ? 0 : 1] <= 0) return;
-    AR.my = m;
-    if (AR.bot) { var bm = arBotMove(AR.st); AR.my = null; arApply(arStep(AR.st, AR.seed + ":" + AR.st.t, m, bm, AR.an, AR.bn)); return; }
-    arView();
-    fsCreate("dmoves/" + AR.id + "_" + AR.st.t + "_" + SES.uid, { d: sv(AR.id), t: sv(String(AR.st.t)), m: sv(m), uid: sv(SES.uid) }, "at").catch(function (e) { if (!(e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || "")))) { AR.my = null; arView(); csMsg("No se pudo enviar tu jugada."); } }).then(function () { if (AR.my) { AR.since = Date.now(); arSync(); } });
+    if (AR.end >= 0 || AR.my || AR.mode !== "play" || AR.spec || arActor(AR.st.t) !== arMyIdx() || !AR_MV[m]) return;
+    if (m === "heal" && AR.st.heal[arMyIdx()] <= 0) return;
+    if (AR.bot) {
+      AR.my = m; var done = arApply(arTurn(AR.st, AR.seed + ":" + AR.st.t, m, AR.an, AR.bn));
+      if (!done) AR.timer = setTimeout(function () {
+        if (AR.mode !== "play" || !AR.bot || AR.end >= 0) return;
+        arApply(arTurn(AR.st, AR.seed + ":" + AR.st.t, arBotMove(AR.st), AR.an, AR.bn));
+      }, 1500 + rnd(700));
+      return;
+    }
+    AR.my = m; arPaint();
+    var id = AR.id, t = AR.st.t;
+    fsCreate("dmoves/" + id + "_" + t + "_" + SES.uid, { d: sv(id), t: sv(String(t)), m: sv(m), uid: sv(SES.uid) }, "at").then(function () { arSync(); }, function (e) {
+      if (e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || ""))) { arSync(); return; }
+      AR.my = null; arPaint(); csMsg("No se pudo enviar tu jugada.");
+    });
   }
   function arGetMove(uid, t) {
     return fsReq("GET", "/dmoves/" + encodeURIComponent(AR.id + "_" + t + "_" + uid), null, true).then(function (d) { return dec(d).m; }, function (e) { if (e && (e.status === 404 || e.status === 403)) return null; throw e; });
@@ -3491,26 +3693,37 @@
   function arSync() {
     clearTimeout(AR.timer);
     if (AR.mode !== "play" || AR.bot || AR.end >= 0 || !AR.on) return;
-    var t = AR.st.t, id = AR.id, oppUid = AR.me === "a" ? AR.b : AR.a;
-    var next = function () { AR.timer = setTimeout(arSync, document.hidden ? 5000 : 1500); };
-    var stale = function () { return AR.id !== id || AR.st.t !== t || AR.mode !== "play"; };
-    var step = function () {
-      if (AR.opp == null) { return arGetMove(oppUid, t).then(function (om) { if (stale()) return; if (!om) { if (AR.since && Date.now() - AR.since > 45000 && !AR.claim) { AR.claim = true; arView(); } next(); return; } AR.opp = om; step(); }); }
-      var ma = AR.me === "a" ? AR.my : AR.opp, mb = AR.me === "a" ? AR.opp : AR.my;
-      if (arApply(arStep(AR.st, id + ":" + t, ma, mb, AR.an, AR.bn))) return;
-      arSync();
-    };
-    if (!AR.my && AR.chk === t) return;
-    (AR.my ? Promise.resolve(AR.my) : arGetMove(SES.uid, t)).then(function (mm) {
-      if (stale()) return;
-      if (!mm) { AR.chk = t; return; }
-      if (!AR.my) { AR.my = mm; AR.since = Date.now(); arView(); }
-      return step();
-    }).catch(function () { next(); });
+    var t = AR.st.t, id = AR.id, ai = arActor(t), au = ai === 0 ? AR.a : AR.b, mine = ai === arMyIdx();
+    var next = function () { AR.timer = setTimeout(arSync, document.hidden ? 5000 : mine && !AR.my ? 3000 : 1500); };
+    if (mine && !AR.my) { next(); return; }
+    arGetMove(au, t).then(function (m) {
+      if (AR.id !== id || AR.st.t !== t || AR.mode !== "play") return;
+      if (!m || !AR_MV[m]) { if (!mine && !AR.spec && AR.since && Date.now() - AR.since > 45000 && !AR.claim) { AR.claim = true; arPaint(); } next(); return; }
+      if (arApply(arTurn(AR.st, id + ":" + t, m, AR.an, AR.bn))) return;
+      AR.timer = setTimeout(arSync, 900);
+    }).catch(next);
+  }
+  function arCatchup() {
+    var id = AR.id;
+    return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "dmoves" }], where: { fieldFilter: { field: { fieldPath: "d" }, op: "EQUAL", value: { stringValue: id } } }, limit: 40 } }, false).then(function (arr) {
+      var mv = {}; (Array.isArray(arr) ? arr : []).forEach(function (x) { if (x.document) { var d = dec(x.document); mv[+d.t] = d; } });
+      for (;;) {
+        var t = AR.st.t, e = mv[t], au = arActor(t) === 0 ? AR.a : AR.b;
+        if (!e || e.uid !== au || !AR_MV[e.m]) break;
+        var r = arTurn(AR.st, id + ":" + t, e.m, AR.an, AR.bn);
+        AR.st = { hp: r.hp, heal: r.heal, sh: r.sh, t: r.t }; AR.log = AR.log.concat(r.log);
+        if (r.end >= 0) { AR.end = r.end; break; }
+      }
+    });
   }
   function arBeginDuel(d, me) {
-    AR = { mode: "play", id: d.id, me: me, a: d.a, b: d.b, st: { hp: [100, 100], heal: [2, 2], t: 1 }, t: 1, my: null, opp: null, an: d.an, bn: d.bn, log: ["¡Comienza el duelo!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: false, seed: "", on: true };
-    lsSet("arx_duel", d.id); arView(); arSync();
+    AR = { mode: "play", id: d.id, me: me, a: d.a, b: d.b, st: arInit(), t: 1, my: null, opp: null, an: d.an, bn: d.bn, log: ["¡Comienza el duelo!"], end: -1, timer: 0, lobby: 0, since: Date.now(), claim: false, bot: false, seed: "", on: true, spec: me === "s" };
+    if (me !== "s") lsSet("arx_duel", d.id);
+    arView();
+    arCatchup().then(null, function () {}).then(function () {
+      if (AR.id !== d.id) return;
+      arPaint(); if (AR.end >= 0) { arFinish(); return; } AR.since = Date.now(); arSync();
+    });
   }
   function arNewDuel() {
     if (!csCan() || !CS.ok || !FB.on) { csMsg("Entra con tu cuenta."); return; }
@@ -3537,14 +3750,25 @@
   function arLobby() {
     clearTimeout(AR.lobby);
     if (!FB.on || AR.mode !== "menu" || CS.tab !== "ar" || !$("arLobby")) return;
-    fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "duels" }], where: { fieldFilter: { field: { fieldPath: "st" }, op: "EQUAL", value: { stringValue: "open" } } }, limit: 20 } }, false).then(function (arr) {
-      var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); });
-      var el = $("arLobby"); if (!el || AR.mode !== "menu") return;
+    var q = function (st) { return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "duels" }], where: { fieldFilter: { field: { fieldPath: "st" }, op: "EQUAL", value: { stringValue: st } } }, limit: 12 } }, false).then(function (arr) { return (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); }); }); };
+    Promise.all([q("open"), q("live")]).then(function (res) {
+      var el = $("arLobby"), lv = $("arLive"); if (!el || AR.mode !== "menu") return;
       var mine = SES ? SES.uid : "";
-      el.innerHTML = rows.length ? rows.map(function (d) {
+      var put = function (n, h) { if (n && n.getAttribute("data-k") !== h) { n.innerHTML = h; n.setAttribute("data-k", h); } };
+      put(el, res[0].length ? res[0].map(function (d) {
         return '<div class="cs-duel"><b>' + esc(d.an) + '</b>' + (d.a === mine ? '<button type="button" class="chip" data-resume="' + esc(d.id) + '">Volver a mi duelo</button><button type="button" class="chip" data-delduel="' + esc(d.id) + '">Cancelar</button>' : '<button type="button" class="btn primary" data-join="' + esc(d.id) + '">Aceptar reto</button>') + '</div>';
-      }).join("") : '<p class="legend">No hay duelos abiertos. ¡Crea uno!</p>';
+      }).join("") : '<p class="legend">No hay duelos abiertos. ¡Crea uno!</p>');
+      if (lv) put(lv, res[1].length ? res[1].map(function (d) {
+        var mi = d.a === mine || d.b === mine;
+        return '<div class="cs-duel"><b>' + esc(d.an) + ' vs ' + esc(d.bn) + '</b>' + (mi ? '<button type="button" class="chip" data-resume="' + esc(d.id) + '">Volver a mi duelo</button>' : '<button type="button" class="btn ghost" data-watch="' + esc(d.id) + '">Ver en vivo</button>') + '</div>';
+      }).join("") : '<p class="legend">No hay duelos en curso ahora.</p>');
     }, function () { var el = $("arLobby"); if (el) el.innerHTML = '<p class="legend">No se pudo cargar el lobby.</p>'; }).then(function () { AR.lobby = setTimeout(arLobby, 5000); });
+  }
+  function arWatch(id) {
+    fsReq("GET", "/duels/" + encodeURIComponent(id), null, false).then(function (doc) {
+      var d = dec(doc); if (d.st !== "live") { csMsg("Ese duelo ya terminó."); arLobby(); return; }
+      clearTimeout(AR.lobby); arBeginDuel(d, "s");
+    }, function () { csMsg("No se pudo abrir el duelo."); });
   }
   function arEnter() {
     if (AR.mode === "menu") { arView(); arLobby(); }
@@ -3565,17 +3789,62 @@
     var t = e.target, b;
     if (t.closest("#arBot")) return arStartBot();
     if (t.closest("#arNew")) return arNewDuel();
-    if (t.closest("#arBack")) { AR.mode = "menu"; AR.end = -1; AR.on = false; arView(); arLobby(); return; }
+    if (t.closest("#arBack")) { clearTimeout(AR.timer); AR.mode = "menu"; AR.end = -1; AR.on = false; AR.spec = false; arView(); arLobby(); return; }
     if ((b = t.closest("[data-bm]"))) return arMove(b.getAttribute("data-bm"));
     if ((b = t.closest("[data-join]"))) return arJoin(b.getAttribute("data-join"));
+    if ((b = t.closest("[data-watch]"))) return arWatch(b.getAttribute("data-watch"));
     if ((b = t.closest("[data-resume]"))) { AR.resuming = false; lsSet("arx_duel", b.getAttribute("data-resume")); arEnter(); return; }
     if ((b = t.closest("[data-delduel]"))) { fsReq("DELETE", "/duels/" + encodeURIComponent(b.getAttribute("data-delduel")), null, true).then(arLobby, arLobby); lsSet("arx_duel", null); return; }
     if (t.closest("#arCancel")) { var id = AR.id; clearTimeout(AR.timer); AR.mode = "menu"; AR.on = false; lsSet("arx_duel", null); fsReq("DELETE", "/duels/" + encodeURIComponent(id), null, true).catch(function () {}); arView(); arLobby(); return; }
     if (t.closest("#arClaim")) {
-      AR.end = AR.me === "a" ? 0 : 1; AR.claim = true; clearTimeout(AR.timer); arView(); arFinish();
+      AR.end = AR.me === "a" ? 0 : 1; AR.claim = true; clearTimeout(AR.timer); arPaint(); arFinish();
     }
   });
 
+
+  /* --- Cajas diarias --- */
+  var CRATE = [
+    { n: "Común", c: "#8a96a3", w: 650, a: 30, b: 60 },
+    { n: "Poco común", c: "#4aa3ff", w: 240, a: 70, b: 120 },
+    { n: "Raro", c: "#9b6bff", w: 80, a: 130, b: 250 },
+    { n: "Épico", c: "#e04adf", w: 25, a: 300, b: 600 },
+    { n: "Legendario", c: "#f2b705", w: 5, a: 1000, b: 2500 }
+  ];
+  function crRoll() {
+    var x = rnd(1000), t = 0, i;
+    for (i = 0; i < CRATE.length; i++) { t += CRATE[i].w; if (x < t) break; }
+    var k = CRATE[Math.min(i, CRATE.length - 1)];
+    return { k: k, v: k.a + rnd(k.b - k.a + 1) };
+  }
+  function crUI() {
+    var o = $("crOdds"); if (!o) return;
+    o.innerHTML = CRATE.map(function (k) { return '<li style="--c:' + k.c + '"><b>' + k.n + '</b> ' + (k.w / 10) + '% · ' + k.a + '–' + k.b + ' XP</li>'; }).join("");
+    var free = CS.cd !== csToday(), ok = csCan() && CS.ok && !CS.cbusy;
+    $("crFree").disabled = !ok || !free; $("crFree").textContent = free ? "Caja diaria gratis" : "Caja diaria abierta (vuelve mañana)";
+    $("crPaid").disabled = !ok || CS.chips < 100;
+  }
+  function crOpen(paid) {
+    if (CS.cbusy || !CS.ok) return;
+    var go = function () {
+      CS.cbusy = true; crUI();
+      var win = crRoll(), N = 42, W = 118, at = 34, items = [], i, strip = $("crStrip");
+      for (i = 0; i < N; i++) { var f = i === at ? win : crRoll(); items.push(f); }
+      strip.innerHTML = items.map(function (f) { return '<div class="cr-it" style="--c:' + f.k.c + '"><span>' + f.v + ' XP</span><small>' + f.k.n + '</small></div>'; }).join("");
+      var box = $("crReel").clientWidth, jit = (rnd(80) - 40), tx = -(at * W + 56 - box / 2 + jit);
+      strip.style.transition = "none"; strip.style.transform = "translateX(0)"; void strip.offsetWidth;
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, dur = calm ? 0.4 : 5.5;
+      $("crRes").className = "cr-res"; $("crRes").textContent = "Abriendo…";
+      strip.style.transition = "transform " + dur + "s cubic-bezier(0.12, 0.72, 0.1, 1)"; strip.style.transform = "translateX(" + tx + "px)";
+      setTimeout(function () {
+        csAward(win.v, "p", "cr");
+        var r2 = $("crRes"); r2.style.setProperty("--c", win.k.c); r2.className = "cr-res big"; r2.textContent = win.k.n + ": +" + win.v + " XP" + (paid ? " (caja de pago: −100)" : "");
+        CS.cbusy = false; crUI();
+      }, dur * 1000 + 150);
+    };
+    if (paid) { csPay(100).then(function (ok) { if (ok) go(); }); }
+    else { if (CS.cd === csToday()) return; CS.cd = csToday(); CS.cdd = true; go(); }
+  }
+  $("csP-cr").addEventListener("click", function (e) { var id = (e.target.closest("button") || {}).id; if (id === "crFree") crOpen(false); else if (id === "crPaid") crOpen(true); });
 
   /* --- construcción de los paneles --- */
   function mpPanel(g, inner) {
@@ -3588,6 +3857,7 @@
     $("csP-rk").innerHTML = mpPanel("rk", '<p class="legend">Cohete: apuesta y mira cómo sube el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, lo pierdes. Apuesta actual: <span class="cs-bl">25</span> XP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>');
     $("csP-sl").innerHTML = '<p class="legend">Tragamonedas en solitario. Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
     $("csP-ar").innerHTML = '<div id="arBox"></div>';
+    $("csP-cr").innerHTML = '<p class="legend">Cada día tienes una caja gratis. También puedes abrir una Caja ARX por 100 XP. En promedio la paga devuelve menos de lo que cuesta, como en cualquier caja: es para divertirse.</p><div class="cr-reel" id="crReel" aria-hidden="true"><div class="cr-mark"></div><div class="cr-strip" id="crStrip"></div></div><p class="cr-res" id="crRes" role="status" aria-live="polite">Abre una caja para ver qué sale.</p><div class="cr-btns"><button type="button" class="btn" id="crFree">Caja diaria gratis</button><button type="button" class="btn ghost" id="crPaid">Caja ARX · 100 XP</button></div><ul class="cr-odds" id="crOdds"></ul>';
   }
   $("csP-rul").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rk]"), n = e.target.closest("[data-rn]");
@@ -3725,6 +3995,7 @@
       t.tabIndex = on ? 0 : -1;
       $(t.getAttribute("aria-controls")).hidden = !on;
     });
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
   }
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { selectTab(t); });
