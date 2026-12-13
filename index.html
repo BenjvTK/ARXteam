@@ -589,6 +589,12 @@
   .cs-lane.lead .cs-horse { box-shadow: 0 0 14px var(--c), 0 0 0 2px #fff; z-index: 2; }
   .cs-track.go .cs-lane::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, 0.05) 40px 42px); animation: lns 0.35s linear infinite; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .cs-slot.tense, .cs-slot.win, .cs-slot.shake, .cs-slot.go .cs-reel:not(.stop), .sl-coin, .cs-track.shake { animation: none; } }
+  .live-bar { position: relative; z-index: 25; display: flex; align-items: center; justify-content: center; gap: 0.7rem; padding: 0.5rem 1rem; background: linear-gradient(90deg, #8f1111, #ff3b30, #8f1111); background-size: 200% 100%; animation: livebg 4s linear infinite; color: #fff; font-weight: 600; }
+  .live-bar a { color: #fff; text-decoration: none; overflow-wrap: anywhere; text-align: center; } .live-bar a:hover { text-decoration: underline; }
+  .live-bar .live-dot { background: #fff; flex: none; }
+  .live-bar button { background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 0.3rem; }
+  @keyframes livebg { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .live-bar { animation: none; } }
   .sr-lane.lead { box-shadow: 0 0 0 1px var(--gold), 0 0 16px -4px var(--gold); }
   .sr-lane.win .sr-car { background: linear-gradient(90deg, #a97f12, var(--gold)); }
   .sr-res { font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem; overflow-wrap: anywhere; }
@@ -818,6 +824,7 @@
   <span class="intro-skip">Toca para saltar</span>
 </div>
 
+<div class="live-bar" id="liveBar" role="status" hidden><span class="live-dot"></span><a id="liveA" target="_blank" rel="noopener noreferrer"><b>EN DIRECTO</b> · <span id="liveT"></span> · Ver ahora</a><button type="button" id="liveX" aria-label="Cerrar aviso">×</button></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="ARXteam, inicio">
@@ -1051,6 +1058,14 @@
           <input class="search" id="admTorRunner" type="text" maxlength="40" placeholder="Ej: Tombarri" autocomplete="off">
           <div class="cta"><button class="btn primary" type="submit" id="admTorAdd">Agregar torneo</button></div>
           <ul class="soclist" id="admTorList"></ul>
+        </form>
+        <form class="adm" id="admLiveForm">
+          <p class="legend" style="margin:0 0 0.8rem">Aviso de directo: muestra una barra roja "EN DIRECTO" a todos los visitantes mientras esté activado.</p>
+          <label class="label" for="admLiveTitle">Mensaje (opcional)</label>
+          <input class="search" id="admLiveTitle" type="text" maxlength="80" placeholder="Ej: BenjvTK está en directo: Torneo de FIFA" autocomplete="off">
+          <label class="label" for="admLiveUrl">Enlace del directo (YouTube o Twitch, opcional)</label>
+          <input class="search" id="admLiveUrl" type="url" maxlength="300" placeholder="https://www.youtube.com/@BenjvTK/live" autocomplete="off">
+          <div class="cta"><button class="btn primary" type="submit" id="admLiveOn">Avisar: estoy en directo</button></div>
         </form>
         <form class="adm" id="admPlyForm">
           <p class="legend" style="margin:0 0 0.8rem">Playlists: pega el enlace de una lista de reproducción de YouTube.</p>
@@ -1609,7 +1624,7 @@
     /* si el archivo no existe se queda lo que ya hay en pantalla */
     return p.then(cb).catch(function () {});
   }
-  function renderAll() { syncPlayers(); renderStats(); renderGames(); renderRoster(); renderChallenge(); renderSocials(); renderTor(); renderPly(); renderIns(); renderSorteo(); renderXp(); if (typeof CS !== "undefined" && CS && CS.built) csUI(); fillAdmin(); }
+  function renderAll() { syncPlayers(); renderStats(); renderGames(); renderRoster(); renderChallenge(); renderSocials(); renderTor(); renderPly(); renderIns(); renderSorteo(); renderXp(); renderLive(); if (typeof CS !== "undefined" && CS && CS.built) csUI(); fillAdmin(); }
   function applyData(j) {
     if (!j || typeof j !== "object") return;
     if ("plantel" in j) EXTRA = cleanExtra(j.plantel);
@@ -1620,12 +1635,37 @@
     if ("juegos" in j) REC = cleanRec(j.juegos);
     if ("playlists" in j) PLY = cleanPly(j.playlists);
     if ("xp" in j) XP = cleanXp(j.xp);
+    if ("live" in j) LIVE = cleanLive(j.live);
     renderAll();
   }
   function loadAll() {
     var p = FB.on ? loadSite().then(applyData, function () { return loadJson(DATA_FILE, applyData); }) : loadJson(DATA_FILE, applyData);
     return p.then(function () { return loadRegs(); });
   }
+
+  /* ======== Aviso de directo (lo activa el admin) ======== */
+  var LIVE_URL = "https://www.youtube.com/@BenjvTK/live";
+  var LIVE = { on: false, url: "", title: "" };
+  function cleanLive(raw) {
+    var o = { on: false, url: "", title: "" }; if (!raw || typeof raw !== "object") return o;
+    o.on = raw.on === true; o.title = String(raw.title || "").slice(0, 80);
+    try { var u = new URL(String(raw.url || "")); if (u.protocol === "https:" && /(^|\.)(youtube\.com|youtu\.be|twitch\.tv)$/i.test(u.hostname)) o.url = u.href.slice(0, 300); } catch (e) {}
+    return o;
+  }
+  function renderLive() {
+    var bar = $("liveBar"); if (!bar) return;
+    var show = LIVE.on && sessionStorageGet("arx_live_x") !== (LIVE.url + LIVE.title);
+    bar.hidden = !show;
+    if (show) { $("liveA").href = LIVE.url || LIVE_URL; $("liveT").textContent = LIVE.title || "BenjvTK está en directo"; }
+    if ($("admLiveOn")) { $("admLiveOn").textContent = LIVE.on ? "Terminar directo" : "Avisar: estoy en directo"; if (document.activeElement !== $("admLiveUrl")) $("admLiveUrl").value = LIVE.url; if (document.activeElement !== $("admLiveTitle")) $("admLiveTitle").value = LIVE.title; }
+  }
+  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  $("liveX").addEventListener("click", function () { try { sessionStorage.setItem("arx_live_x", LIVE.url + LIVE.title); } catch (e) {} $("liveBar").hidden = true; });
+  /* los visitantes consultan cada minuto si el admin activó el aviso */
+  setInterval(function () {
+    if (document.hidden || !FB.on || (typeof adm !== "undefined" && adm.on)) return;
+    loadSite().then(function (j) { if (j && typeof j === "object" && "live" in j) { var n = cleanLive(j.live); if (JSON.stringify(n) !== JSON.stringify(LIVE)) { LIVE = n; renderLive(); } } }, function () {});
+  }, 60000);
 
   /* ======== Otros torneos ======== */
   var TOR = [{ name: "Torneo de FIFA", game: "FIFA", champion: "Fiza", runner: "Tombarri" }];
@@ -1882,7 +1922,7 @@
       body: body ? JSON.stringify(body) : undefined
     });
   }
-  function DB() { return { results: results, socials: SOC, torneos: TOR, juegos: REC, plantel: EXTRA, inscripciones: INS, playlists: PLY, xp: XP }; }
+  function DB() { return { live: LIVE, results: results, socials: SOC, torneos: TOR, juegos: REC, plantel: EXTRA, inscripciones: INS, playlists: PLY, xp: XP }; }
   function fromB64(t) { return decodeURIComponent(escape(atob(t.replace(/\s/g, "")))); }
   /* Lee datos.json del repositorio, cambia solo la parte editada y lo vuelve a guardar */
   function ghMerge(key, val, tries) {
@@ -1926,9 +1966,9 @@
   function commit(mutate, okMsg, which) {
     var snap = JSON.stringify(DB());
     mutate();
-    var K = { res: ["results", results], soc: ["socials", SOC], tor: ["torneos", TOR], rec: ["juegos", REC], pl: ["plantel", EXTRA], ins: ["inscripciones", INS], ply: ["playlists", PLY], xp: ["xp", XP] }[which || "res"];
+    var K = { res: ["results", results], soc: ["socials", SOC], tor: ["torneos", TOR], rec: ["juegos", REC], pl: ["plantel", EXTRA], ins: ["inscripciones", INS], ply: ["playlists", PLY], xp: ["xp", XP], live: ["live", LIVE] }[which || "res"];
     return persist(okMsg, K[0], K[1]).then(function (ok) {
-      if (!ok) { var o = JSON.parse(snap); results = o.results; SOC = o.socials; TOR = o.torneos; REC = o.juegos; EXTRA = o.plantel; INS = o.inscripciones; PLY = o.playlists; XP = o.xp; syncPlayers(); renderAll(); }
+      if (!ok) { var o = JSON.parse(snap); results = o.results; SOC = o.socials; TOR = o.torneos; REC = o.juegos; EXTRA = o.plantel; INS = o.inscripciones; PLY = o.playlists; XP = o.xp; LIVE = o.live; syncPlayers(); renderAll(); }
       return ok;
     });
   }
@@ -2016,6 +2056,12 @@
     commit(function () { t.ended = true; t.open = false; t.champion = ch; t.runner = ru; }, "Torneo terminado" + (ch ? ". Campeón: " + ch : "") + ".", "ins").then(function (ok) {
       if (ok) { $("admInsChamp").value = ""; $("admInsRunner").value = ""; xpAward([[ch, 100, "Campeón de " + t.name], [ru, 50, "Subcampeón de " + t.name]], "ARXperiencia del torneo entregada."); }
     });
+  });
+  $("admLiveForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var on = !LIVE.on, nu = cleanLive({ on: on, url: $("admLiveUrl").value.trim(), title: $("admLiveTitle").value.trim() });
+    if ($("admLiveUrl").value.trim() && !nu.url) { say("El enlace debe ser https de YouTube o Twitch."); return; }
+    commit(function () { LIVE = nu; }, on ? "Aviso de directo activado." : "Aviso de directo desactivado.", "live");
   });
   $("admPlyForm").addEventListener("submit", function (e) {
     e.preventDefault();
