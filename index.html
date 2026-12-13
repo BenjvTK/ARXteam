@@ -595,6 +595,53 @@
   .live-bar button { background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 0.3rem; }
   @keyframes livebg { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .live-bar { animation: none; } }
+  .ar-pws { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-block: 0.6rem; }
+  .ar-pwc { display: grid; gap: 0.2rem; justify-items: start; text-align: left; padding: 0.8rem; background: var(--surface); border: 1px solid var(--line); color: var(--fg); cursor: pointer; font: inherit; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .ar-pwc:hover:not(:disabled) { border-color: var(--gold); box-shadow: 0 8px 22px -10px var(--gold); }
+  .ar-pwc span { font-size: 1.8rem; } .ar-pwc small { color: var(--muted); }
+  .ar-pwc.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); } .ar-pwc:disabled:not(.on) { opacity: 0.55; cursor: default; }
+  .ar-pw { font: 0.72rem var(--mono); color: var(--gold); text-align: center; }
+  .wd-grid { display: grid; gap: 0.35rem; width: min(100%, 19rem); margin-block: 0.8rem; }
+  .wd-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
+  .wd-c { aspect-ratio: 1; display: grid; place-content: center; font: 800 1.5rem var(--mono); text-transform: uppercase; border: 2px solid var(--line); background: var(--surface); }
+  .wd-c.g { background: #2e8b57; border-color: #2e8b57; color: #fff; } .wd-c.y { background: #c79a00; border-color: #c79a00; color: #fff; } .wd-c.x { background: var(--surface2); color: var(--muted); }
+  .wd-c.flip { animation: wdflip 0.5s both; } @keyframes wdflip { 0% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+  .wd-kb { display: flex; flex-wrap: wrap; gap: 0.25rem; max-width: 26rem; margin-block: 0.5rem; }
+  .wd-k { min-width: 1.7rem; text-align: center; padding: 0.3rem 0.2rem; font: 700 0.8rem var(--mono); text-transform: uppercase; border: 1px solid var(--line); background: var(--surface); }
+  .wd-k.g { background: #2e8b57; color: #fff; } .wd-k.y { background: #c79a00; color: #fff; } .wd-k.x { opacity: 0.35; }
+  .wd-f { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .ac-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .ac-card { border: 1px solid var(--line); background: var(--surface); padding: 1rem; display: grid; gap: 0.5rem; justify-items: start; }
+  .ac-card h3 { margin: 0; }
+  .ac-b { display: grid; gap: 6px; padding: 10px; width: min(100%, 24rem); margin-block: 0.6rem; border: 3px solid var(--steel); background: color-mix(in srgb, var(--steel) 40%, var(--surface2)); }
+  .ac-b.c4 { grid-template-columns: repeat(7, 1fr); } .ac-b.ttt { grid-template-columns: repeat(3, 1fr); width: min(100%, 16rem); background: var(--surface2); border-color: var(--line); }
+  .ac-c { aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--bg); display: grid; place-content: center; font: 900 2.2rem var(--mono); color: var(--fg); position: relative; padding: 0; cursor: pointer; }
+  .ac-b.ttt .ac-c { border-radius: 4px; background: var(--surface); border: 1px solid var(--line); }
+  .ac-c.p0 { background: #e5484d; color: #fff; } .ac-c.p1 { background: #f2b705; color: #111; }
+  .ac-b.ttt .ac-c.p0 { background: var(--surface); color: #ff6b6b; } .ac-b.ttt .ac-c.p1 { background: var(--surface); color: #4aa3ff; }
+  .ac-c.drop { animation: acdrop 0.55s cubic-bezier(0.5, 0, 0.8, 0.5); } @keyframes acdrop { from { translate: 0 -18rem; } 60% { translate: 0 0; } 78% { translate: 0 -8px; } to { translate: 0 0; } }
+  .ac-c.pop { animation: acpop 0.35s; } @keyframes acpop { 0% { scale: 0.2; } 70% { scale: 1.25; } 100% { scale: 1; } }
+  .ac-c.win { animation: acwin 0.6s ease-in-out infinite alternate; } @keyframes acwin { to { box-shadow: 0 0 0 4px #fff, 0 0 22px 4px var(--gold); } }
+  .ac-st { font-weight: 700; } .ac-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .wd-c.flip, .ac-c.drop, .ac-c.pop, .ac-c.win { animation: none; } }
+  .season { position: relative; z-index: 24; text-align: center; padding: 0.35rem 1rem 0.5rem; font-weight: 700; letter-spacing: 0.03em; overflow: hidden; }
+  .season b { font-weight: 800; }
+  .season.xmas { background: linear-gradient(90deg, #1f5d3a, #2e8b57 50%, #1f5d3a); color: #fff; }
+  .season.ny { background: linear-gradient(90deg, #1b1740, #3b2f8f 50%, #1b1740); color: #ffe08a; }
+  .season .lights { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: radial-gradient(circle at 10px 4px, #ff4d4d 0 3px, transparent 4px) 0 0 / 40px 8px, radial-gradient(circle at 30px 4px, #ffd34d 0 3px, transparent 4px) 0 0 / 40px 8px; animation: slights 1.4s steps(2) infinite; }
+  .season.ny .lights { background: radial-gradient(circle at 10px 4px, #ffd34d 0 3px, transparent 4px) 0 0 / 40px 8px, radial-gradient(circle at 30px 4px, #fff 0 2px, transparent 3px) 0 0 / 40px 8px; }
+  @keyframes slights { 50% { filter: hue-rotate(80deg) brightness(1.3); } }
+  .season-cv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+  html.xmas header.top::after, html.ny header.top::after { background: linear-gradient(90deg, transparent, #2e8b57 20%, #d64545 80%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .season .lights { animation: none; } }
+  .ac-panel[hidden] { display: none; }
+  .rm-pl, .rm-res { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.3rem; max-width: 26rem; }
+  .rm-pl li, .rm-res li { padding: 0.4rem 0.7rem; border: 1px solid var(--line); background: var(--surface); }
+  .rm-res li { display: flex; gap: 0.6rem; align-items: baseline; } .rm-res li span { margin-left: auto; font-family: var(--mono); color: var(--muted); } .rm-res li.me { border-color: var(--gold); }
+  .rm-big { font: 900 2.6rem var(--mono); text-align: center; margin-block: 0.8rem; min-height: 3.4rem; }
+  .rm-tap { width: min(100%, 22rem); height: 7rem; font-size: 1.8rem; display: block; margin-inline: auto; user-select: none; touch-action: manipulation; }
+  .rm-rx { width: min(100%, 22rem); height: 9rem; display: block; margin-inline: auto; border: 0; font: 900 1.6rem var(--mono); color: #fff; cursor: pointer; transition: background 0.05s; touch-action: manipulation; }
+  .rm-rx.wait { background: #b53a3a; } .rm-rx.go { background: #2ea043; box-shadow: 0 0 30px #2ea043; }
   .sr-lane.lead { box-shadow: 0 0 0 1px var(--gold), 0 0 16px -4px var(--gold); }
   .sr-lane.win .sr-car { background: linear-gradient(90deg, #a97f12, var(--gold)); }
   .sr-res { font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem; overflow-wrap: anywhere; }
@@ -841,6 +888,7 @@
       <a href="#inscripcion">Inscripción</a>
       <a href="#sorteo">Sorteo</a>
       <a href="#casino">Casino</a>
+      <a href="#arcade">Arcade</a>
       <a href="#redes">Redes</a>
     </nav>
     <button class="acctbtn" id="acctBtn" type="button" aria-haspopup="dialog">Entrar</button>
@@ -1077,7 +1125,7 @@
           <ul class="soclist" id="admPlyList"></ul>
         </form>
         <form class="adm" id="admXpForm">
-          <p class="legend" style="margin:0 0 0.8rem">ARXperiencia (la moneda de la página): da, o quita con número negativo, a una cuenta. Se suma a su billetera del Casino.</p>
+          <p class="legend" style="margin:0 0 0.8rem">ARXP (la moneda de la página): da, o quita con número negativo, a una cuenta. Se suma a su billetera del Casino.</p>
           <label class="label" for="admXpNick">Nick</label>
           <input class="search" id="admXpNick" type="text" maxlength="30" list="admXpNicks" autocomplete="off">
           <datalist id="admXpNicks"></datalist>
@@ -1164,8 +1212,8 @@
 
   <section class="block" id="casino">
     <div class="head">
-      <div><span class="label">ARXperiencia · la moneda de la página</span><h2>Casino</h2></div>
-      <p>Mesas compartidas de ruleta, caballos, blackjack y cohete: apuesta contra otros jugadores con tu ARXperiencia, la moneda de la página. También hay tragamonedas y la Arena. Cada cuenta empieza con 500 y recibe +100 al día; los sorteos y torneos también la reparten. No vale dinero real.</p>
+      <div><span class="label">ARXP · la moneda de la página</span><h2>Casino</h2></div>
+      <p>Mesas compartidas de ruleta, caballos y blackjack, más cohete, tragamonedas y cajas diarias. Apuesta con tus ARXP, la moneda de la página. Cada cuenta empieza con 500 y recibe +100 al día; los sorteos y torneos también la reparten. No vale dinero real.</p>
     </div>
     <div class="cs-bar" id="csBar"></div>
     <p class="cs-msg" id="csMsg" role="status"></p>
@@ -1175,7 +1223,6 @@
       <button type="button" class="chip" data-g="bj" aria-pressed="false">Blackjack</button>
       <button type="button" class="chip" data-g="rk" aria-pressed="false">Cohete</button>
       <button type="button" class="chip" data-g="sl" aria-pressed="false">Tragamonedas</button>
-      <button type="button" class="chip" data-g="ar" aria-pressed="false">Arena</button>
       <button type="button" class="chip" data-g="cr" aria-pressed="false">Cajas</button>
     </div>
     <div class="cs-games" id="csGames">
@@ -1184,12 +1231,31 @@
       <div class="cs-panel" id="csP-bj" hidden></div>
       <div class="cs-panel" id="csP-rk" hidden></div>
       <div class="cs-panel" id="csP-sl" hidden></div>
-      <div class="cs-panel" id="csP-ar" hidden></div>
       <div class="cs-panel" id="csP-cr" hidden></div>
     </div>
-    <h3 class="sr-logh">Ranking de ARXperiencia</h3>
+    <h3 class="sr-logh">Ranking de ARXP</h3>
     <ol class="xp-list" id="csTop"></ol>
-    <p class="legend">Juego responsable: la ARXperiencia no vale dinero. Los resultados se calculan en el navegador de cada jugador a partir de una semilla compartida, así que es de confianza y para divertirse entre amigos.</p>
+    <p class="legend">Juego responsable: la ARXP no vale dinero. Los resultados se calculan en el navegador de cada jugador a partir de una semilla compartida, así que es de confianza y para divertirse entre amigos.</p>
+  </section>
+
+  <section class="block" id="arcade">
+    <div class="head">
+      <div><span class="label">Juegos online · de a dos</span><h2>Arcade</h2></div>
+      <p>Juegos online contra otros jugadores reales: Conecta 4 y Tres en raya (1 contra 1), salas de 2 a 8 con Turbo clics, Reflejos y Número cercano, la Arena con poderes y la Palabra del día. Todo se paga en ARXP.</p>
+    </div>
+    <div class="cs-bar" id="acBar"></div>
+    <p class="cs-msg" id="acMsg" role="status"></p>
+    <div class="chips cs-tabs" id="acTabs" role="group" aria-label="Juegos del arcade">
+      <button type="button" class="chip" data-t="duo" aria-pressed="true">1 contra 1</button>
+      <button type="button" class="chip" data-t="sala" aria-pressed="false">Salas de 2 a 8</button>
+      <button type="button" class="chip" data-t="ar" aria-pressed="false">Arena</button>
+      <button type="button" class="chip" data-t="wd" aria-pressed="false">Palabra del día</button>
+    </div>
+    <p class="legend" id="acStat"></p>
+    <div class="ac-panel" id="acP-duo"><div id="acBox"></div></div>
+    <div class="ac-panel" id="acP-sala" hidden><div id="rmBox"></div></div>
+    <div class="ac-panel" id="csP-ar" hidden></div>
+    <div class="ac-panel" id="csP-wd" hidden></div>
   </section>
 
   <section class="block" id="redes">
@@ -1241,7 +1307,7 @@
       <p class="acct-nick"><b id="acctNick"></b></p>
       <p class="legend" id="acctSince"></p>
       <div id="acctRegsBox"><h4 class="sub">Mis inscripciones</h4><ul class="soclist" id="acctRegs"></ul></div>
-      <div id="acctXpBox"><h4 class="sub">Mi ARXperiencia</h4><div id="acctXp"></div></div>
+      <div id="acctXpBox"><h4 class="sub">Mi ARXP</h4><div id="acctXp"></div></div>
       <div id="acctActBox"><h4 class="sub">Mi actividad en el ARX Challenge</h4><div id="acctAct"></div></div>
       <div class="cta"><button class="btn ghost" type="button" id="acctOutBtn">Cerrar sesión</button></div>
     </div>
@@ -1301,8 +1367,8 @@
     { n: "jerryi", games: ["Valorant", "League of Legends", "Counter-Strike 2", "Rocket League", "Rematch", "Deadlock"] },
     { n: "Tombarri", games: ["Counter-Strike 2", "Rocket League", "Rematch", "FIFA"] },
     { n: "Innovatiion", games: ["League of Legends", "Counter-Strike 2", "Rocket League", "Rematch", "Deadlock", "FIFA"] },
-    { n: "Lopez", games: ["Valorant", "Counter-Strike 2", "FIFA"] },
-    { n: "Fabian", games: ["Valorant", "Counter-Strike 2"] }
+    { n: "n4zZA", games: ["Valorant", "Counter-Strike 2", "FIFA"] },
+    { n: "Fabianeke", games: ["Valorant", "Counter-Strike 2"] }
   ];
   var MEDIA = [
     { t: "imagen", cat: "Logo", title: "Logo de ARXteam", src: "logo.png", fit: "contain" },
@@ -1312,11 +1378,11 @@
     { t: "imagen", cat: "Camisetas", title: "Jerryi · n.º 19", src: "media/camiseta-jerryi.jpg" },
     { t: "imagen", cat: "Camisetas", title: "TomBarri · n.º 26", src: "media/camiseta-tombarri.jpg" },
     { t: "imagen", cat: "Camisetas", title: "Innovatiion · n.º 22", src: "media/camiseta-innovatiion-22.jpg" },
-    { t: "imagen", cat: "Camisetas", title: "Lopez · n.º 20", src: "media/camiseta-lopez.jpg" },
-    { t: "imagen", cat: "Camisetas", title: "Fabian · n.º 7", src: "media/camiseta-fabian.jpg" }
+    { t: "imagen", cat: "Camisetas", title: "n4zZA · n.º 20", src: "media/camiseta-lopez.jpg" },
+    { t: "imagen", cat: "Camisetas", title: "Fabianeke · n.º 7", src: "media/camiseta-fabian.jpg" }
   ];
   var CHALLENGE = {
-    players: ["BenjvTK", "Fiza", "jerryi", "Tombarri", "Innovatiion", "Lopez", "Fabian"],
+    players: ["BenjvTK", "Fiza", "jerryi", "Tombarri", "Innovatiion", "n4zZA", "Fabianeke"],
     games: ["Mecha Came", "Roblox", "Mario Olimpiadas (Wii)", "Volhume", "GeoGuessr", "BedWars", "Supermercado Demo", "Buckshot Roulette", "Mario Béisbol (Wii)", "Mario Fútbol (Switch)", "Mortal Kombat", "Counter-Strike", "MultiVersus 2v2", "PES 6", "Rematch", "STRAFTAT", "Move or Die", "MultiVersus 1v1", "UNFIT", "SkyWars", "Ultimate Chicken Horse", "Fall Guys", "Fortnite", "Wiki Race", "Machine Party", "Adivinar la ubicación dentro de un videojuego", "WWE", "Olimpiadas (PS3)", "Eraser", "Hand Simulator*", "Golf It!", "HaxBall", "League of Legends", "Garry’s Mod", "Another Door", "NBA", "Rocket League 1v1", "Adivinar el color", "PEAK", "Página de reflejos", "Póker Demo", "Dragon Ball PT4", "Minecraft Parkour", "PopSauce", "UHC", "Rocket League 2v2", "Duck Game", "Crab Game", "Bombacha", "Minijuegos de Minecraft", "Euro Truck", "FIFA", "Pummel Party", "Tenis (PS3)", "Ajedrez de 4", "Gang Beasts", "Garfield Kart", "Clone Hero", "Bachillerato", "Mario Tenis (Wii)", "Slappyball", "UNO (DS)", "Minecraft PvP*", "Dunk"],
     points: [3, 2, 1]
   };
@@ -1625,8 +1691,17 @@
     return p.then(cb).catch(function () {});
   }
   function renderAll() { syncPlayers(); renderStats(); renderGames(); renderRoster(); renderChallenge(); renderSocials(); renderTor(); renderPly(); renderIns(); renderSorteo(); renderXp(); renderLive(); if (typeof CS !== "undefined" && CS && CS.built) csUI(); fillAdmin(); }
+  /* nombres renombrados: se actualizan también en datos guardados antes */
+  var RENAMED = { "Lopez": "n4zZA", "Fabian": "Fabianeke" };
+  function fixNames(v) {
+    if (typeof v === "string") return RENAMED.hasOwnProperty(v) ? RENAMED[v] : v;
+    if (Array.isArray(v)) return v.map(fixNames);
+    if (v && typeof v === "object") { var o = {}; Object.keys(v).forEach(function (k) { o[k] = fixNames(v[k]); }); return o; }
+    return v;
+  }
   function applyData(j) {
     if (!j || typeof j !== "object") return;
+    ["results", "inscripciones", "torneos", "plantel"].forEach(function (k) { if (k in j) j[k] = fixNames(j[k]); });
     if ("plantel" in j) EXTRA = cleanExtra(j.plantel);
     if ("inscripciones" in j) INS = cleanIns(j.inscripciones);
     if ("results" in j) results = cleanResults(j.results);
@@ -2054,7 +2129,7 @@
     var ch = $("admInsChamp").value.trim().slice(0, 40), ru = $("admInsRunner").value.trim().slice(0, 40);
     if (!ch && t.id === "arx" && CH_ROWS[0]) { ch = CH_ROWS[0].n; if (!ru && CH_ROWS[1]) ru = CH_ROWS[1].n; }
     commit(function () { t.ended = true; t.open = false; t.champion = ch; t.runner = ru; }, "Torneo terminado" + (ch ? ". Campeón: " + ch : "") + ".", "ins").then(function (ok) {
-      if (ok) { $("admInsChamp").value = ""; $("admInsRunner").value = ""; xpAward([[ch, 100, "Campeón de " + t.name], [ru, 50, "Subcampeón de " + t.name]], "ARXperiencia del torneo entregada."); }
+      if (ok) { $("admInsChamp").value = ""; $("admInsRunner").value = ""; xpAward([[ch, 100, "Campeón de " + t.name], [ru, 50, "Subcampeón de " + t.name]], "ARXP del torneo entregada."); }
     });
   });
   $("admLiveForm").addEventListener("submit", function (e) {
@@ -2394,7 +2469,7 @@
     }
     $("acctRegsBox").hidden = false; $("acctActBox").hidden = false; $("acctXpBox").hidden = false;
     var okw = typeof CS !== "undefined" && CS && CS.ok;
-    $("acctXp").innerHTML = '<p class="xp-big"><b>' + (okw ? CS.chips : "…") + '</b> ARXperiencia</p>' +
+    $("acctXp").innerHTML = '<p class="xp-big"><b>' + (okw ? CS.chips : "…") + '</b> ARXP</p>' +
       '<p class="legend">Es la moneda de la página: la ganas en sorteos, torneos y jugando en el Casino, y la apuestas allí.' + (okw ? ' Casino: ' + CS.w + ' ganadas · ' + CS.l + ' perdidas.' : '') + '</p>';
     $("acctSince").textContent = SES.since ? "Miembro desde el " + fmtDay(SES.since) : "";
     var mine = REGS.filter(function (r) { return r.uid === SES.uid; });
@@ -2654,7 +2729,7 @@
       }).catch(function () { return false; });
     })).then(function (rs) {
       var bad = list.filter(function (x, i) { return !rs[i]; }).map(function (x) { return x[0]; });
-      say(bad.length ? "No se pudo dar ARXperiencia a: " + bad.join(", ") + " (necesitan una cuenta que haya entrado al menos una vez)." : (msg || "ARXperiencia entregada."));
+      say(bad.length ? "No se pudo dar ARXP a: " + bad.join(", ") + " (necesitan una cuenta que haya entrado al menos una vez)." : (msg || "ARXP entregada."));
       return !bad.length;
     });
   }
@@ -2665,8 +2740,8 @@
     var n = $("admXpNick").value.trim().slice(0, 30), p = Number($("admXpAmt").value);
     if (!n) { say("Escribe el nick del jugador."); return; }
     if (!Number.isInteger(p) || p === 0 || Math.abs(p) > 5000) { say("La cantidad debe ser un entero entre -5000 y 5000, distinto de 0."); return; }
-    if (!FB.on) { say("Dar ARXperiencia requiere Firebase (cuentas)."); return; }
-    walletGive([[n, p, ""]], n + ": " + (p > 0 ? "+" : "") + p + " ARXperiencia.").then(function (ok) { if (ok) { $("admXpNick").value = ""; $("admXpAmt").value = ""; $("admXpWhy").value = ""; } });
+    if (!FB.on) { say("Dar ARXP requiere Firebase (cuentas)."); return; }
+    walletGive([[n, p, ""]], n + ": " + (p > 0 ? "+" : "") + p + " ARXP.").then(function (ok) { if (ok) { $("admXpNick").value = ""; $("admXpAmt").value = ""; $("admXpWhy").value = ""; } });
   });
 
   /* ======== Sorteo (ruleta, carrera de autos y zona 2D) ======== */
@@ -2791,7 +2866,7 @@
       SR.busy = false; $("srWheel").classList.remove("spinning"); $("srStageBox").classList.remove("go", "danger");
       $("srRes").innerHTML = "¡Ganó!<b>" + esc(d.winner) + "</b>"; srFxWin(d.winner);
       if (SR.endIns && adm.on) { var ei = SR.endIns, wn = d.winner; SR.endIns = null; var it3 = INS.filter(function (x) { return x.id === ei; })[0]; if (it3 && !it3.ended) commit(function () { it3.ended = true; it3.open = false; it3.champion = wn; }, "Sorteo terminado: la inscripción se cerró. Crea otra para volver a sortear.", "ins"); }
-      if (SR.award && adm.on) { var a = SR.award; SR.award = null; xpAward([[a.n, a.p, a.r]], a.n + " ganó " + a.p + " ARXperiencia."); }
+      if (SR.award && adm.on) { var a = SR.award; SR.award = null; xpAward([[a.n, a.p, a.r]], a.n + " ganó " + a.p + " ARXP."); }
       srUI();
     };
     var still = function () { if (animate) fin(); else $("srRes").innerHTML = "Último ganador<b>" + esc(d.winner) + "</b>"; };
@@ -2948,10 +3023,31 @@
   function srHash(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
   function ZSim(names, seed) {
     var r = srRng(seed), self = this; this.r = r; this.f = 0; this.bul = []; this.ev = []; this.feed = []; this.win = ""; this.done = false; this.elim = [];
+    /* muros y botiquines: salen de una semilla aparte, así no alteran el resto */
+    var wr = srRng((srHash(String(seed)) ^ 0x5bd1e995) >>> 0); this.W = []; this.M = [];
+    var nw = 7 + Math.floor(wr() * 4), k, tries = 0;
+    while (this.W.length < nw && tries++ < 200) {
+      var horiz = wr() < 0.5, len = 70 + wr() * 90, th = 18 + wr() * 8, wx = 90 + wr() * 620, wy = 70 + wr() * 360;
+      var rc = { x: wx - (horiz ? len : th) / 2, y: wy - (horiz ? th : len) / 2, w: horiz ? len : th, h: horiz ? th : len };
+      if (rc.x < 30 || rc.y < 30 || rc.x + rc.w > 770 || rc.y + rc.h > 470) continue;
+      var ok = true; this.W.forEach(function (o) { if (rc.x < o.x + o.w + 40 && rc.x + rc.w + 40 > o.x && rc.y < o.y + o.h + 40 && rc.y + rc.h + 40 > o.y) ok = false; });
+      if (ok) this.W.push(rc);
+    }
+    for (k = 0; k < 4; k++) { var mx = 80 + wr() * 640, my = 60 + wr() * 380; if (!this.wallAt(mx, my, 14)) this.M.push({ x: mx, y: my }); }
     this.P = names.map(function (nm, i) {
-      return { n: nm, i: i, x: 70 + r() * 660, y: 60 + r() * 380, vx: 0, vy: 0, hp: 3, cd: 20 + Math.floor(r() * 40), side: r() < 0.5 ? 1 : -1, alive: true, hue: srHash(nm) % 360, k: 0, tg: -1, tf: 0, ax: 1, ay: 0 };
+      var px, py, g = 0; do { px = 70 + r() * 660; py = 60 + r() * 380; } while (self.wallAt(px, py, 16) && g++ < 50);
+      return { n: nm, i: i, x: px, y: py, vx: 0, vy: 0, hp: 3, cd: 20 + Math.floor(r() * 40), side: r() < 0.5 ? 1 : -1, alive: true, hue: srHash(nm) % 360, k: 0, tg: -1, tf: 0, ax: 1, ay: 0 };
     });
   }
+  ZSim.prototype.wallAt = function (x, y, pad) {
+    for (var i = 0; i < this.W.length; i++) { var w = this.W[i]; if (x > w.x - pad && x < w.x + w.w + pad && y > w.y - pad && y < w.y + w.h + pad) return true; }
+    return false;
+  };
+  ZSim.prototype.los = function (a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y, n = Math.ceil(Math.sqrt(dx * dx + dy * dy) / 12);
+    for (var i = 1; i < n; i++) if (this.wallAt(a.x + dx * i / n, a.y + dy * i / n, 2)) return false;
+    return true;
+  };
   ZSim.prototype.R = function () { return Math.max(24, 480 - this.f * 0.3); };
   ZSim.prototype.alive = function () { return this.P.filter(function (p) { return p.alive; }); };
   ZSim.prototype.kill = function (v, by, why) {
@@ -2965,8 +3061,9 @@
     var live = P.filter(function (p) { return p.alive; });
     live.forEach(function (p) {
       if (p.tg < 0 || !P[p.tg].alive || S.f - p.tf > 24) {
-        var best = -1, bd = 1e12;
-        live.forEach(function (q) { if (q !== p) { var dx = q.x - p.x, dy = q.y - p.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = q.i; } } });
+        var cand = live.filter(function (q) { return q !== p; }).map(function (q) { var dx = q.x - p.x, dy = q.y - p.y; return { q: q, d: dx * dx + dy * dy }; }).sort(function (a, b) { return a.d - b.d || a.q.i - b.q.i; });
+        var best = cand.length ? cand[0].q.i : -1;
+        for (var ci = 0; ci < Math.min(6, cand.length); ci++) if (S.los(p, cand[ci].q)) { best = cand[ci].q.i; break; }
         p.tg = best; p.tf = S.f;
       }
       var dxc = cx - p.x, dyc = cy - p.y, dc = Math.sqrt(dxc * dxc + dyc * dyc) + 0.0001, wx = 0, wy = 0;
@@ -2974,24 +3071,32 @@
       if (dc > R - 45) { wx = dxc / dc; wy = dyc / dc; }
       else if (t) {
         var dx = t.x - p.x, dy = t.y - p.y, d = Math.sqrt(dx * dx + dy * dy) + 0.0001, k = Math.max(-1, Math.min(1, (d - 150) / 150));
+        if (!S.los(p, t)) k = 1;
         wx = dx / d * k - dy / d * p.side * 0.8; wy = dy / d * k + dx / d * p.side * 0.8;
         var wl = Math.sqrt(wx * wx + wy * wy) + 0.0001; wx /= wl; wy /= wl;
       }
       live.forEach(function (q) { if (q !== p) { var ex = p.x - q.x, ey = p.y - q.y, ed = Math.sqrt(ex * ex + ey * ey) + 0.0001; if (ed < 28) { wx += ex / ed * 0.9; wy += ey / ed * 0.9; } } });
       p.vx += (wx * 1.7 - p.vx) * 0.08; p.vy += (wy * 1.7 - p.vy) * 0.08;
-      p.x = Math.max(12, Math.min(788, p.x + p.vx)); p.y = Math.max(12, Math.min(488, p.y + p.vy));
+      var nx = Math.max(12, Math.min(788, p.x + p.vx)), ny = Math.max(12, Math.min(488, p.y + p.vy));
+      if (S.wallAt(nx, ny, 11)) {
+        if (!S.wallAt(nx, p.y, 11)) ny = p.y; else if (!S.wallAt(p.x, ny, 11)) nx = p.x; else { nx = p.x; ny = p.y; }
+        p.stuck = (p.stuck || 0) + 1; if (p.stuck > 14) { p.side = -p.side; p.stuck = 0; p.vx = -p.vy * 1.5; p.vy = p.vx * 0.3; p.tf = -99; }
+      } else if (p.stuck) p.stuck--;
+      p.x = nx; p.y = ny;
+      for (var mi = S.M.length - 1; mi >= 0; mi--) { var md = S.M[mi]; if (p.hp < 3 && Math.abs(md.x - p.x) < 16 && Math.abs(md.y - p.y) < 16) { p.hp = Math.min(3, p.hp + 1); S.M.splice(mi, 1); S.ev.push({ t: "m", x: p.x, y: p.y }); S.feed.push({ f: S.f, s: p.n + " recogió un botiquín" }); } }
       var ox = p.x - cx, oy = p.y - cy; if (Math.sqrt(ox * ox + oy * oy) > R) p.hp -= 0.02;
       p.cd--;
       if (t && t.alive && p.cd <= 0) {
         var dx2 = t.x - p.x, dy2 = t.y - p.y, d2 = Math.sqrt(dx2 * dx2 + dy2 * dy2) + 0.0001, tt = d2 / 7 * 0.6;
         var ax = t.x + t.vx * tt - p.x + (r() - 0.5) * 34, ay = t.y + t.vy * tt - p.y + (r() - 0.5) * 34, al = Math.sqrt(ax * ax + ay * ay) + 0.0001;
         p.ax = ax / al; p.ay = ay / al; p.cd = 34 + Math.floor(r() * 30);
-        if (d2 < 420) { S.bul.push({ x: p.x + p.ax * 14, y: p.y + p.ay * 14, vx: p.ax * 7, vy: p.ay * 7, o: p.i, l: 70 }); S.ev.push({ t: "s", x: p.x + p.ax * 14, y: p.y + p.ay * 14 }); }
+        if (d2 < 420 && S.los(p, t)) { S.bul.push({ x: p.x + p.ax * 14, y: p.y + p.ay * 14, vx: p.ax * 7, vy: p.ay * 7, o: p.i, l: 70 }); S.ev.push({ t: "s", x: p.x + p.ax * 14, y: p.y + p.ay * 14 }); }
       }
     });
     var nb = [];
     this.bul.forEach(function (b) {
       b.x += b.vx; b.y += b.vy; b.l--; var hit = false;
+      if (S.wallAt(b.x, b.y, 0)) { S.ev.push({ t: "h", x: b.x, y: b.y }); return; }
       for (var i = 0; i < P.length && !hit; i++) {
         var q = P[i]; if (!q.alive || q.i === b.o) continue;
         var dx = q.x - b.x, dy = q.y - b.y;
@@ -3021,6 +3126,11 @@
       var n = e.t === "k" ? 26 : e.t === "h" ? 7 : 4;
       for (var i = 0; i < n; i++) ZFX.ps.push({ x: e.x, y: e.y, vx: (Math.random() - 0.5) * (e.t === "k" ? 7 : 4), vy: (Math.random() - 0.5) * (e.t === "k" ? 7 : 4), l: e.t === "k" ? 36 : 14, c: e.t === "s" ? "#ffd86b" : e.t === "h" ? "#ffffff" : "hsl(" + e.h + ",90%,60%)" });
     });
+    z.W.forEach(function (w) {
+      g.fillStyle = "#26384a"; g.fillRect(w.x, w.y, w.w, w.h); g.strokeStyle = "#5f87ad"; g.lineWidth = 2; g.strokeRect(w.x, w.y, w.w, w.h);
+      g.fillStyle = "rgba(255,255,255,0.08)"; g.fillRect(w.x, w.y, w.w, 4);
+    });
+    z.M.forEach(function (m) { g.fillStyle = "#1c3b2a"; g.fillRect(m.x - 9, m.y - 9, 18, 18); g.fillStyle = "#6be08a"; g.fillRect(m.x - 2, m.y - 7, 4, 14); g.fillRect(m.x - 7, m.y - 2, 14, 4); });
     z.bul.forEach(function (b) {
       g.strokeStyle = "#ffe08a"; g.lineWidth = 3; g.shadowColor = "#ffcf40"; g.shadowBlur = 8; g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx * 2.6, b.y - b.vy * 2.6); g.stroke(); g.shadowBlur = 0;
     });
@@ -3072,7 +3182,7 @@
   /* ======== Casino y ARXperiencia (la moneda de la página) ======== */
   var CS = { tab: "rul", chips: 500, w: 0, l: 0, d: "", dc: 0, dw: 0, dl: 0, dd: false, ok: false, loading: false, err: "", uid: "", bet: 25, q: Promise.resolve(), fl: 0, built: false, gs: {}, gd: false, cd: "", cdd: false, cbusy: false, hist: [], rb: null, hp: -1, rot: 0, tt: 0 };
   var CS_BETS = [10, 25, 50, 100, 200];
-  var GN = { rul: "Ruleta", hor: "Caballos", bj: "Blackjack", rk: "Cohete", sl: "Tragamonedas", ar: "Arena", cr: "Cajas" };
+  var GN = { rul: "Ruleta", hor: "Caballos", bj: "Blackjack", rk: "Cohete", sl: "Tragamonedas", ar: "Arena", cr: "Cajas", wd: "Palabra", c4: "Conecta 4", ttt: "Tres en raya" };
   var iv = function (n) { return { integerValue: String(Math.max(0, Math.floor(+n || 0))) }; };
   var iz = function (n) { return { integerValue: String(Math.floor(+n || 0)) }; };
   function csToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -3089,7 +3199,7 @@
       }).then(function (c) {
         if (!SES || SES.uid !== uid) return;
         CS.chips = c.chips | 0; CS.w = c.w | 0; CS.l = c.l | 0; CS.d = c.d || ""; CS.cd = c.cd || ""; try { CS.gs = JSON.parse(c.gs || "{}") || {}; } catch (e) { CS.gs = {}; } CS.ok = true;
-      }, function () { CS.err = "No se pudo cargar tu ARXperiencia. Revisa las reglas de Firestore (guía)."; })
+      }, function () { CS.err = "No se pudo cargar tu ARXP. Revisa las reglas de Firestore (guía)."; })
       .then(function () { CS.loading = false; csUI(); csTop(); if (CS.ok) mpRecover(); if (!$("acct").hidden && SES) paintAcctIn(); });
   }
   /* envía solo las diferencias (incrementos), así no pisa lo que el admin o el sorteo te hayan dado */
@@ -3118,7 +3228,7 @@
   /* cobra la apuesta y la guarda ANTES de jugar */
   function csPay(amt) {
     if (!csCan() || !CS.ok) { csMsg("Entra con tu cuenta para jugar."); return Promise.resolve(false); }
-    if (amt > CS.chips) { csMsg("No tienes suficiente ARXperiencia."); return Promise.resolve(false); }
+    if (amt > CS.chips) { csMsg("No tienes suficiente ARXP."); return Promise.resolve(false); }
     CS.chips -= amt; CS.dc -= amt; csUI();
     if (!FB.on) return Promise.resolve(true);
     return csFlush().then(function () { return true; }, function () { CS.chips += amt; CS.dc += amt; csUI(); csMsg("No se pudo guardar la apuesta. Inténtalo de nuevo."); return false; });
@@ -3131,7 +3241,7 @@
   function csClaim() {
     if (CS.d === csToday() || !CS.ok) return;
     CS.chips += 100; CS.dc += 100; CS.d = csToday(); CS.dd = true; csUI();
-    csFlush().then(function () { csMsg("+100 ARXperiencia diarios."); }, function () { csMsg("No se pudo reclamar; se reintentará."); });
+    csFlush().then(function () { csMsg("+100 ARXP diarios."); }, function () { csMsg("No se pudo reclamar; se reintentará."); });
   }
   function csSync() {
     if (!FB.on || !SES || SES.admin || !CS.ok || document.hidden || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd || CS.gd || CS.cdd) return;
@@ -3147,7 +3257,7 @@
     fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "casino" }], orderBy: [{ field: { fieldPath: "chips" }, direction: "DESCENDING" }], limit: 10 } }, false).then(function (arr) {
       var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); });
       $("csTop").innerHTML = rows.length ? rows.map(function (r, i) {
-        return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(r.nick || "?") + '</span><b>' + (r.chips | 0) + ' XP</b></li>';
+        return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(r.nick || "?") + '</span><b>' + (r.chips | 0) + ' ARXP</b></li>';
       }).join("") : '<li class="legend">Aún no hay jugadores. ¡Sé el primero!</li>';
     }, function () {});
   }
@@ -3159,19 +3269,19 @@
     if (uid !== CS.uid) { CS.uid = uid; CS.ok = false; CS.chips = 500; CS.w = 0; CS.l = 0; CS.d = ""; CS.gs = {}; CS.gd = CS.cdd = false; CS.cd = ""; CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.err = ""; mpReset(); arStopAll(); }
     var bar = $("csBar"), note = "", adm2 = FB.on && SES && SES.admin;
     if (!FB.on) { CS.ok = true; }
-    else if (!SES) note = '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para recibir 500 ARXperiencia y jugar.';
+    else if (!SES) note = '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para recibir 500 ARXP y jugar.';
     else if (adm2) note = "Modo administrador: puedes iniciar rondas, pero no jugar. Entra con una cuenta de jugador para apostar.";
     else if (CS.err) note = esc(CS.err);
-    else if (!CS.ok) { note = "Cargando tu ARXperiencia…"; csLoad(); }
+    else if (!CS.ok) { note = "Cargando tu ARXP…"; csLoad(); }
     $("csGames").classList.toggle("off", !!note && !adm2);
     if (note) { bar.innerHTML = '<p class="cs-note">' + note + '</p>'; mpButtons(); return; }
     var can = CS.d !== csToday();
-    bar.innerHTML = '<div class="cs-bal"><span>ARXperiencia</span><b id="csChips">' + CS.chips + '</b></div>' +
+    bar.innerHTML = '<div class="cs-bal"><span>ARXP</span><b id="csChips">' + CS.chips + '</b></div>' +
       '<div class="cs-bets" role="group" aria-label="Apuesta">' + CS_BETS.map(function (b) { return '<button type="button" class="chip" data-bet="' + b + '" aria-pressed="' + (b === CS.bet) + '">' + b + '</button>'; }).join("") + '</div>' +
       (FB.on ? '<button type="button" class="chip" data-claim="1"' + (can ? "" : " disabled") + '>' + (can ? "Reclamar +100 diarios" : "Diarios reclamados") + '</button>' : "") +
       '<span class="cs-wl" title="Victorias y derrotas en este juego">' + (GN[CS.tab] || "Total") + ': ' + ((CS.gs[CS.tab] || [0, 0])[0]) + 'G · ' + ((CS.gs[CS.tab] || [0, 0])[1]) + 'P</span>';
     Array.prototype.forEach.call(document.querySelectorAll(".cs-bl"), function (e) { e.textContent = CS.bet; });
-    mpButtons(); if (CS.built) { crUI(); rkUI(); }
+    mpButtons(); if (CS.built) { crUI(); rkUI(); } if (typeof acStats === "function" && $("acStat")) acStats();
   }
   $("csBar").addEventListener("click", function (e) {
     var b = e.target.closest("[data-bet]"); if (b) { CS.bet = +b.getAttribute("data-bet"); csUI(); return; }
@@ -3184,7 +3294,6 @@
   function csTabs() {
     Array.prototype.forEach.call($("csTabs").querySelectorAll("[data-g]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-g") === CS.tab ? "true" : "false"); });
     Array.prototype.forEach.call(document.querySelectorAll(".cs-panel"), function (p) { p.hidden = p.id !== "csP-" + CS.tab; });
-    if (CS.tab === "ar") arEnter(); else arLeave();
     csUI(); if (CS.tab === "cr") crUI();
     if (RD[CS.tab]) { mpPoll(true); mpRender(CS.tab); }
   }
@@ -3278,7 +3387,7 @@
     if (FB.on && !S.loaded) { mpLoad(g).then(function () { mpBet(g, pick); }, function () { csMsg("No se pudo conectar con la mesa."); }); return; }
     if (S.my && ph.p !== "idle" && ph.p !== "none") { csMsg("Ya apostaste en esta ronda."); return; }
     if (pick == null || pick === "") { csMsg(g === "hor" ? "Elige un caballo." : "Elige tu apuesta."); return; }
-    if (CS.bet > CS.chips) { csMsg("No tienes suficiente ARXperiencia."); return; }
+    if (CS.bet > CS.chips) { csMsg("No tienes suficiente ARXP."); return; }
     if (ph.p === "bet") { mpPlace(g, pick); return; }
     if (ph.p === "none" || ph.p === "idle") { mpOpen(g).then(function () { if (mpPhase(g).p === "bet") mpPlace(g, pick); }, function () { csMsg("No se pudo abrir la ronda. Revisa las reglas de Firestore."); }); return; }
     csMsg("La ronda ya empezó. La próxima se abre en " + Math.ceil(RD[g].cyc - ph.e) + " s.");
@@ -3337,7 +3446,7 @@
     var r = mpPay(b), delta = r.pay - r.tot;
     mpPatchBet(b, { paid: { booleanValue: true }, out: iv(r.pay) }).then(function () {
       csAward(r.pay, r.pay > r.tot ? "w" : r.pay === r.tot ? "p" : "l", b.g);
-      if (!quiet) csMsg(RD[b.g].name + ": " + (r.pay > r.tot ? "¡ganaste +" + delta + " ARXperiencia!" : r.pay === r.tot ? "empate, recuperas tu apuesta." : "perdiste " + r.tot + "."));
+      if (!quiet) csMsg(RD[b.g].name + ": " + (r.pay > r.tot ? "¡ganaste +" + delta + " ARXP!" : r.pay === r.tot ? "empate, recuperas tu apuesta." : "perdiste " + r.tot + "."));
       if (r.pay > r.tot) csBurst($("csP-" + b.g));
     }, function () { b._settling = false; delete MP.done[dk]; });
   }
@@ -3363,7 +3472,7 @@
       if (b) {
         var open = ph.p === "bet" || ph.p === "none" || ph.p === "idle";
         b.disabled = !can || !open || !!mpS(g).my && ph.p === "bet";
-        b.textContent = !can ? "Entra para apostar" : mpS(g).my && ph.p === "bet" ? "Apuesta hecha" : open ? "Apostar " + CS.bet + " XP" + (ph.p === "bet" ? "" : " y abrir ronda") : "Ronda en curso…";
+        b.textContent = !can ? "Entra para apostar" : mpS(g).my && ph.p === "bet" ? "Apuesta hecha" : open ? "Apostar " + CS.bet + " ARXP" + (ph.p === "bet" ? "" : " y abrir ronda") : "Ronda en curso…";
       }
       if (a) { a.hidden = !(FB.on && SES && SES.admin); a.disabled = !(ph.p === "none" || ph.p === "idle" || ph.p === "done"); }
     });
@@ -3375,7 +3484,7 @@
       var tail = "";
       if (done) { var r = mpPay(b), d = r.pay - r.tot; tail = '<em class="' + (d > 0 ? "win" : d < 0 ? "lose" : "") + '">' + (d > 0 ? "+" : "") + d + '</em>' + (r.txt ? '<small>' + esc(r.txt) + '</small>' : ""); }
       else if (g === "bj") { tail = "<small>" + (b.hand && /[sd]$/.test(b.hand) ? "plantado" : "jugando") + "</small>"; }
-      return '<li' + (b.uid === me ? ' class="me"' : '') + '><b>' + esc(b.nick) + '</b><span>' + esc(mpPickLabel(b)) + '</span><span>' + (g === "bj" && /d/.test(b.hand || "") ? b.bet * 2 + ' XP (doblada)' : b.bet + ' XP') + '</span>' + tail + '</li>';
+      return '<li' + (b.uid === me ? ' class="me"' : '') + '><b>' + esc(b.nick) + '</b><span>' + esc(mpPickLabel(b)) + '</span><span>' + (g === "bj" && /d/.test(b.hand || "") ? b.bet * 2 + ' ARXP (doblada)' : b.bet + ' ARXP') + '</span>' + tail + '</li>';
     }).join("");
   }
   function mpRender(g) {
@@ -3528,11 +3637,11 @@
     $("bjD").innerHTML = '<h4>Crupier <small>' + (done ? bjVal(dfull) : "?") + '</small></h4><div class="cs-hand">' + (done ? dfull : dealer).map(function (c, i) { return bjCard(c, !done && i === 1); }).join("") + '</div>';
     if (!me) { $("bjP").innerHTML = '<p class="legend">No apostaste en esta ronda. Mira cómo les va a los demás.</p>'; $("bjBtns").hidden = true; $("bjMsg").textContent = ""; return; }
     var ev = bjEval(cx.seed, me.uid, me.hand || "", me.bet);
-    $("bjP").innerHTML = '<h4>Tu mano <small>' + ev.pv + '</small>' + (ev.dbl ? ' <small>· apuesta doblada: ' + ev.tot + ' XP</small>' : '') + '</h4><div class="cs-hand">' + ev.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
+    $("bjP").innerHTML = '<h4>Tu mano <small>' + ev.pv + '</small>' + (ev.dbl ? ' <small>· apuesta doblada: ' + ev.tot + ' ARXP</small>' : '') + '</h4><div class="cs-hand">' + ev.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
     var act = ph.p === "play" && !ev.fin;
     $("bjBtns").hidden = !act; $("bjDbl").disabled = !(act && ev.p.length === 2 && !(me.hand || "") && CS.chips >= me.bet);
-    $("bjDbl").textContent = "Doblar (+" + me.bet + " XP)"; $("bjDbl").title = CS.chips < me.bet && act ? "No tienes suficiente ARXperiencia para doblar" : "";
-    if (act) bjCountdown(); else if (ph.p === "play") $("bjMsg").textContent = ev.nat ? "¡Blackjack! Esperando al crupier…" : "Plantado con " + ev.pv + ". Esperando a los demás…"; else $("bjMsg").textContent = ev.res + (ev.pay ? ": cobras " + ev.pay + " XP" : "");
+    $("bjDbl").textContent = "Doblar (+" + me.bet + " ARXP)"; $("bjDbl").title = CS.chips < me.bet && act ? "No tienes suficiente ARXP para doblar" : "";
+    if (act) bjCountdown(); else if (ph.p === "play") $("bjMsg").textContent = ev.nat ? "¡Blackjack! Esperando al crupier…" : "Plantado con " + ev.pv + ". Esperando a los demás…"; else $("bjMsg").textContent = ev.res + (ev.pay ? ": cobras " + ev.pay + " ARXP" : "");
   }
   function bjAct(a) {
     var S = mpS("bj"), me = S.my, ph = mpPhase("bj"), cx = S.round && mpCtx("bj", S.round.ns, S.round.atIso);
@@ -3581,7 +3690,7 @@
   function rkEnd() {
     var crash = RK.crash / 100; rkDraw(crash, "crash"); $("rkCash").hidden = true; $("rkGo").hidden = false; RK.on = false;
     if (RK.co) { $("rkRes").textContent = "Retiraste a " + (RK.co / 100).toFixed(2) + "×. Explotó en " + crash.toFixed(2) + "×."; }
-    else { $("rkRes").textContent = "Explotó en " + crash.toFixed(2) + "×. Perdiste " + RK.bet + " XP."; csAward(0, "l", "rk"); }
+    else { $("rkRes").textContent = "Explotó en " + crash.toFixed(2) + "×. Perdiste " + RK.bet + " ARXP."; csAward(0, "l", "rk"); }
     rkUI();
   }
   function rkCash() {
@@ -3589,7 +3698,7 @@
     var co = Math.floor(rkMult((performance.now() - RK.t0) / 1000) * 100); if (co < 101 || co >= RK.crash) return;
     RK.co = co; $("rkCash").hidden = true;
     var pay = Math.floor(RK.bet * co / 100);
-    $("rkRes").textContent = "¡Retiraste a " + (co / 100).toFixed(2) + "×! Ganas " + pay + " XP. Sigue el vuelo…";
+    $("rkRes").textContent = "¡Retiraste a " + (co / 100).toFixed(2) + "×! Ganas " + pay + " ARXP. Sigue el vuelo…";
     if (pay > RK.bet) csBurst($("csP-rk"));
     csAward(pay, pay > RK.bet ? "w" : "p", "rk");
   }
@@ -3647,53 +3756,72 @@
   function arStopAll() { clearTimeout(AR.timer); clearTimeout(AR.lobby); AR.mode = "menu"; AR.id = ""; AR.st = null; AR.end = -1; AR.on = false; if ($("arBox")) arView(); }
   var AR_MV = { atk: 1, sp: 1, def: 1, heal: 1 };
   function arActor(t) { return t % 2 === 1 ? 0 : 1; }
-  function arInit() { return { hp: [100, 100], heal: [2, 2], sh: [false, false], t: 1 }; }
+  var AR_PW = {
+    ber: { n: "Berserker", i: "🔥", d: "+25% de daño en ataques y especiales." },
+    ten: { n: "Tanque", i: "🛡", d: "Empiezas con 130 de vida." },
+    vam: { n: "Vampiro", i: "🦇", d: "Recuperas el 35% del daño que haces." },
+    esc: { n: "Escudo férreo", i: "🏰", d: "Defensa bloquea 85% y cura 6." },
+    cri: { n: "Cazador", i: "🎯", d: "30% de golpe crítico y Especial acierta 70%." },
+    med: { n: "Médico", i: "💚", d: "4 curas en vez de 2, y curan 30% más." }
+  };
+  function arInit(pw) { pw = pw || ["", ""]; var mx = pw.map(function (k) { return k === "ten" ? 130 : 100; }); return { hp: mx.slice(), mx: mx, heal: pw.map(function (k) { return k === "med" ? 4 : 2; }), sh: [false, false], t: 1, pw: pw }; }
   /* una sola acción por turno: los turnos impares son del jugador a, los pares del b */
   function arTurn(st, seed, m, na, nb) {
-    var r = srRng(srHash(seed)), x = r(), y = r(), tb = r(), t = st.t, a = arActor(t), o = 1 - a, nm = [na, nb];
+    var r = srRng(srHash(seed)), x = r(), y = r(), tb = r(), z = r(), t = st.t, a = arActor(t), o = 1 - a, nm = [na, nb], pa = st.pw[a], po = st.pw[o], mxa = st.mx[a];
     var hp = st.hp.slice(), heal = st.heal.slice(), sh = st.sh.slice();
     if (!AR_MV[m] || (m === "heal" && heal[a] <= 0)) m = "def";
     sh[a] = false;
     var dmg = 0, rec = 0, miss = false, blk = false, crit = false;
-    if (m === "atk") dmg = 14 + Math.floor(x * 9);
-    else if (m === "sp") { if (y < 0.55) { dmg = 30 + Math.floor(x * 13); crit = true; } else miss = true; }
-    else if (m === "def") { sh[a] = true; rec = Math.min(3, 100 - hp[a]); }
-    else { rec = Math.min(18 + Math.floor(x * 9), 100 - hp[a]); heal[a]--; }
-    if (dmg && sh[o]) { dmg = Math.round(dmg * 0.35); blk = true; sh[o] = false; }
-    hp[o] = Math.max(0, hp[o] - dmg); hp[a] += rec;
+    if (m === "atk") { dmg = 14 + Math.floor(x * 9); if (pa === "cri" && z < 0.3) { dmg = Math.round(dmg * 1.8); crit = true; } }
+    else if (m === "sp") { if (y < (pa === "cri" ? 0.7 : 0.55)) { dmg = 30 + Math.floor(x * 13); crit = true; } else miss = true; }
+    else if (m === "def") { sh[a] = true; rec = Math.min(pa === "esc" ? 6 : 3, mxa - hp[a]); }
+    else { var hv = 18 + Math.floor(x * 9); if (pa === "med") hv = Math.round(hv * 1.3); rec = Math.min(hv, mxa - hp[a]); heal[a]--; }
+    if (dmg && pa === "ber") dmg = Math.round(dmg * 1.25);
+    if (dmg && sh[o]) { dmg = Math.round(dmg * (po === "esc" ? 0.15 : 0.35)); blk = true; sh[o] = false; }
+    hp[o] = Math.max(0, hp[o] - dmg);
+    if (dmg && pa === "vam") rec += Math.min(Math.round(dmg * 0.35), mxa - hp[a]);
+    hp[a] += rec;
     var end = -1;
     if (hp[o] <= 0) end = a; else if (t >= 20) end = hp[0] > hp[1] ? 0 : hp[1] > hp[0] ? 1 : (tb < 0.5 ? 0 : 1);
     var line = nm[a] + " usa " + AR_N[m] + (miss ? " y falla" : blk ? " (bloqueado) y hace " + dmg : dmg ? " y hace " + dmg : rec ? " y recupera " + rec : "");
-    return { hp: hp, heal: heal, sh: sh, t: t + 1, log: [line], end: end, actor: a, move: m, dmg: dmg, rec: rec, miss: miss, blk: blk, crit: crit };
+    return { hp: hp, heal: heal, sh: sh, t: t + 1, st: { hp: hp, mx: st.mx, heal: heal, sh: sh, t: t + 1, pw: st.pw }, log: [line], end: end, actor: a, move: m, dmg: dmg, rec: rec, miss: miss, blk: blk, crit: crit };
   }
   function arHpCls(v) { return v > 55 ? "" : v > 25 ? "mid" : "low"; }
   function arMyIdx() { return AR.bot ? 0 : AR.me === "a" ? 0 : AR.me === "b" ? 1 : -1; }
   function arFighter(i) {
-    return '<div class="ar-f" data-f="' + i + '"><div class="ar-av"></div><div class="ar-nm"></div><div class="ar-hp"><i class="tr"></i><i class="cur"></i></div><div class="ar-hn"></div></div>';
+    return '<div class="ar-f" data-f="' + i + '"><div class="ar-av"></div><div class="ar-nm"></div><div class="ar-pw"></div><div class="ar-hp"><i class="tr"></i><i class="cur"></i></div><div class="ar-hn"></div></div>';
   }
   function arView() {
     var box = $("arBox"); if (!box) return;
     if (AR.mode === "menu") {
-      box.innerHTML = '<p class="legend">Combate por turnos: tú y tu rival se turnan, uno por vez. Ataque (14–22), Especial (55% de acierto, 30–42), Defensa (reduce el siguiente golpe a un tercio y cura 3) o Curar (2 veces). Máximo 20 turnos. Entrena contra el bot (+10 XP si ganas) o rete a un jugador (+40 XP). Cualquiera puede mirar los duelos en vivo.</p>' +
+      box.innerHTML = '<p class="legend">Combate por turnos: tú y tu rival se turnan, uno por vez. Ataque (14–22), Especial (55% de acierto, 30–42), Defensa (reduce el siguiente golpe a un tercio y cura 3) o Curar (2 veces). Máximo 20 turnos. Entrena contra el bot (+10 ARXP si ganas) o rete a un jugador (+40 ARXP). Cualquiera puede mirar los duelos en vivo.</p>' +
         '<div class="cs-arbtns"><button type="button" class="btn primary" id="arBot">Entrenar contra el bot</button> <button type="button" class="btn ghost" id="arNew"' + (FB.on && csCan() ? "" : " disabled") + '>Crear duelo y esperar rival</button></div>' +
         (FB.on ? '<h4>Duelos abiertos</h4><div class="cs-lobby" id="arLobby"><p class="legend">Cargando…</p></div><h4>En vivo ahora</h4><div class="cs-lobby" id="arLive"><p class="legend">Cargando…</p></div>' : '<p class="legend">Los duelos entre jugadores requieren Firebase (cuenta).</p>');
       return;
     }
     if (AR.mode === "wait") { box.innerHTML = '<p class="bt-head">Esperando rival… <button type="button" class="chip" id="arCancel">Cancelar duelo</button></p><p class="legend">Tu duelo aparece en el lobby. Cuando alguien lo acepte, empieza solo.</p>'; return; }
+    if (AR.phase === "pick") {
+      var chosen = AR.bot ? AR.mypw : AR.mypw;
+      box.innerHTML = '<p class="bt-head">' + (AR.spec ? 'Los jugadores están eligiendo su poder…' : chosen ? 'Elegiste ' + AR_PW[chosen].n + '. Esperando al rival…' : 'Elige tu poder para este combate') + '</p><div class="ar-pws">' + Object.keys(AR_PW).map(function (k) {
+        var q = AR_PW[k]; return '<button type="button" class="ar-pwc' + (chosen === k ? " on" : "") + '" data-pw="' + k + '"' + (AR.spec || chosen ? " disabled" : "") + '><span>' + q.i + '</span><b>' + q.n + '</b><small>' + q.d + '</small></button>';
+      }).join("") + '</div>';
+      return;
+    }
     if (!box.querySelector(".ar-stage")) box.innerHTML = '<div class="ar-stage" id="arStage"><div class="ar-flash" id="arFl"></div>' + arFighter(0) + '<div class="ar-mid"><span id="arTurn">VS</span></div>' + arFighter(1) + '</div><p class="bt-log" id="arLog" role="status"></p><div id="arCtl"></div>';
     arPaint();
   }
   function arPaint() {
-    var st = AR.st; if (!st || !$("arStage")) return;
+    var st = AR.st; if (!st || AR.phase === "pick" || !$("arStage")) return;
     var names = [AR.an, AR.bn], mi = arMyIdx();
     [0, 1].forEach(function (i) {
       var f = $("arStage").querySelector('[data-f="' + i + '"]'), hp = Math.max(0, st.hp[i]);
       f.querySelector(".ar-av").style.background = "hsl(" + (srHash(names[i] || "?") % 360) + " 60% 42%)";
       f.querySelector(".ar-av").textContent = (names[i] || "?").charAt(0).toUpperCase();
       f.querySelector(".ar-nm").textContent = names[i] + (i === mi ? " (tú)" : "");
-      var bar = f.querySelector(".ar-hp"); bar.className = "ar-hp " + arHpCls(hp);
-      bar.querySelector(".cur").style.width = hp + "%"; bar.querySelector(".tr").style.width = hp + "%";
-      f.querySelector(".ar-hn").textContent = hp + " / 100 · curas: " + st.heal[i];
+      var pwd = AR_PW[st.pw[i]]; f.querySelector(".ar-pw").textContent = pwd ? pwd.i + " " + pwd.n : "";
+      var pc = hp / st.mx[i] * 100, bar = f.querySelector(".ar-hp"); bar.className = "ar-hp " + arHpCls(pc);
+      bar.querySelector(".cur").style.width = pc + "%"; bar.querySelector(".tr").style.width = pc + "%";
+      f.querySelector(".ar-hn").textContent = hp + " / " + st.mx[i] + " · curas: " + st.heal[i];
       f.classList.toggle("sh", !!st.sh[i]);
       f.classList.toggle("ko", AR.end >= 0 && hp <= 0);
     });
@@ -3705,7 +3833,7 @@
       var wn = AR.end === 0 ? AR.an : AR.bn;
       if (AR.spec) ctl = '<div class="bt-ctl"><p class="bt-big">Ganó ' + esc(wn) + '</p><button type="button" class="btn primary" id="arBack">Salir</button></div>';
       else { var iw = AR.bot ? AR.end === 0 : (AR.end === 0) === (AR.me === "a");
-        ctl = '<div class="bt-ctl"><p class="bt-big">' + (iw ? "¡VICTORIA!" : "Derrota") + '</p><p class="legend">' + (AR.claim ? "Victoria por abandono del rival. " : "") + (iw ? (AR.bot ? "+10" : "+40") + " XP." : "Mejor suerte la próxima.") + '</p><button type="button" class="btn primary" id="arBack">Volver al menú</button></div>'; }
+        ctl = '<div class="bt-ctl"><p class="bt-big">' + (iw ? "¡VICTORIA!" : "Derrota") + '</p><p class="legend">' + (AR.claim ? "Victoria por abandono del rival. " : "") + (iw ? (AR.bot ? "+10" : "+40") + " ARXP." : "Mejor suerte la próxima.") + '</p><button type="button" class="btn primary" id="arBack">Volver al menú</button></div>'; }
     } else if (AR.spec) {
       ctl = '<div class="bt-ctl"><p class="bt-head"><span class="live-dot"></span> En vivo · turno <b>' + st.t + '</b> de 20 · le toca a <b>' + esc(names[act]) + '</b> <button type="button" class="chip" id="arBack">Salir</button></p></div>';
     } else if (act === mi && !AR.my) {
@@ -3743,7 +3871,7 @@
   }
   function arEndFx() {}
   function arApply(r) {
-    AR.st = { hp: r.hp, heal: r.heal, sh: r.sh, t: r.t }; AR.log = AR.log.concat(r.log); AR.my = null; AR.since = Date.now(); AR.claim = false;
+    AR.st = r.st; AR.log = AR.log.concat(r.log); AR.my = null; AR.since = Date.now(); AR.claim = false;
     arFx(r);
     var ended = r.end >= 0; if (ended) AR.end = r.end;
     setTimeout(function () { arPaint(); if (ended) arFinish(); }, r.move === "sp" ? 520 : r.move === "atk" ? 330 : 100);
@@ -3770,8 +3898,33 @@
   function arStartBot() {
     if (!csCan() || !CS.ok) { csMsg("Entra con tu cuenta para jugar."); return; }
     var nick = FB.on && SES ? SES.nick : "Tú";
-    AR = { mode: "play", id: "", me: "a", st: arInit(), t: 1, my: null, opp: null, an: nick, bn: "Bot ARX", log: ["¡Comienza el combate!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: true, seed: rid(), on: true, spec: false };
+    AR = { mode: "play", id: "", me: "a", st: null, phase: "pick", mypw: "", t: 1, my: null, opp: null, an: nick, bn: "Bot ARX", log: ["¡Comienza el combate!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: true, seed: rid(), on: true, spec: false };
     arView();
+  }
+  function arPick(k) {
+    if (!AR_PW[k] || AR.mypw || AR.spec || AR.phase !== "pick") return;
+    AR.mypw = k;
+    if (AR.bot) { var keys = Object.keys(AR_PW); arStartFight([k, keys[rnd(keys.length)]]); return; }
+    arView();
+    var id = AR.id;
+    fsCreate("dmoves/" + id + "_0_" + SES.uid, { d: sv(id), t: sv("0"), m: sv("pw_" + k), uid: sv(SES.uid) }, "at").then(function () { arPickSync(); }, function (e) {
+      if (e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || ""))) { arPickSync(); return; }
+      AR.mypw = ""; arView(); csMsg("No se pudo enviar tu poder.");
+    });
+  }
+  function arStartFight(pw) {
+    AR.pw = pw; AR.st = arInit(pw); AR.phase = "fight"; AR.since = Date.now(); AR.log = ["¡Comienza el combate!"];
+    var box = $("arBox"); if (box) box.innerHTML = ""; arView();
+  }
+  function arPickSync() {
+    clearTimeout(AR.timer);
+    if (AR.mode !== "play" || AR.phase !== "pick" || AR.bot || !AR.on) return;
+    var id = AR.id, g = function (u) { return fsReq("GET", "/dmoves/" + encodeURIComponent(id + "_0_" + u), null, false).then(function (d) { var m = dec(d).m || ""; return /^pw_/.test(m) && AR_PW[m.slice(3)] ? m.slice(3) : null; }, function (e) { if (e && (e.status === 404 || e.status === 403)) return null; throw e; }); };
+    Promise.all([g(AR.a), g(AR.b)]).then(function (pw) {
+      if (AR.id !== id || AR.phase !== "pick") return;
+      if (pw[0] && pw[1]) { arStartFight(pw); arSync(); return; }
+      AR.timer = setTimeout(arPickSync, 1800);
+    }, function () { AR.timer = setTimeout(arPickSync, 3000); });
   }
   function arMove(m) {
     if (AR.end >= 0 || AR.my || AR.mode !== "play" || AR.spec || arActor(AR.st.t) !== arMyIdx() || !AR_MV[m]) return;
@@ -3796,7 +3949,7 @@
   }
   function arSync() {
     clearTimeout(AR.timer);
-    if (AR.mode !== "play" || AR.bot || AR.end >= 0 || !AR.on) return;
+    if (AR.mode !== "play" || AR.bot || AR.end >= 0 || !AR.on || AR.phase !== "fight") return;
     var t = AR.st.t, id = AR.id, ai = arActor(t), au = ai === 0 ? AR.a : AR.b, mine = ai === arMyIdx();
     var next = function () { AR.timer = setTimeout(arSync, document.hidden ? 5000 : mine && !AR.my ? 3000 : 1500); };
     if (mine && !AR.my) { next(); return; }
@@ -3810,23 +3963,27 @@
   function arCatchup() {
     var id = AR.id;
     return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "dmoves" }], where: { fieldFilter: { field: { fieldPath: "d" }, op: "EQUAL", value: { stringValue: id } } }, limit: 40 } }, false).then(function (arr) {
-      var mv = {}; (Array.isArray(arr) ? arr : []).forEach(function (x) { if (x.document) { var d = dec(x.document); mv[+d.t] = d; } });
+      var mv = {}, pwm = {}; (Array.isArray(arr) ? arr : []).forEach(function (x) { if (x.document) { var d = dec(x.document); if (+d.t === 0) pwm[d.uid] = /^pw_/.test(d.m) ? d.m.slice(3) : ""; else mv[+d.t] = d; } });
+      if (SES && pwm[SES.uid] && AR_PW[pwm[SES.uid]]) AR.mypw = pwm[SES.uid];
+      if (!(AR_PW[pwm[AR.a]] && AR_PW[pwm[AR.b]])) return;
+      AR.pw = [pwm[AR.a], pwm[AR.b]]; AR.st = arInit(AR.pw); AR.phase = "fight";
       for (;;) {
         var t = AR.st.t, e = mv[t], au = arActor(t) === 0 ? AR.a : AR.b;
         if (!e || e.uid !== au || !AR_MV[e.m]) break;
         var r = arTurn(AR.st, id + ":" + t, e.m, AR.an, AR.bn);
-        AR.st = { hp: r.hp, heal: r.heal, sh: r.sh, t: r.t }; AR.log = AR.log.concat(r.log);
+        AR.st = r.st; AR.log = AR.log.concat(r.log);
         if (r.end >= 0) { AR.end = r.end; break; }
       }
     });
   }
   function arBeginDuel(d, me) {
-    AR = { mode: "play", id: d.id, me: me, a: d.a, b: d.b, st: arInit(), t: 1, my: null, opp: null, an: d.an, bn: d.bn, log: ["¡Comienza el duelo!"], end: -1, timer: 0, lobby: 0, since: Date.now(), claim: false, bot: false, seed: "", on: true, spec: me === "s" };
+    AR = { mode: "play", id: d.id, me: me, a: d.a, b: d.b, st: null, phase: "pick", mypw: "", t: 1, my: null, opp: null, an: d.an, bn: d.bn, log: ["¡Comienza el duelo!"], end: -1, timer: 0, lobby: 0, since: Date.now(), claim: false, bot: false, seed: "", on: true, spec: me === "s" };
     if (me !== "s") lsSet("arx_duel", d.id);
     arView();
     arCatchup().then(null, function () {}).then(function () {
       if (AR.id !== d.id) return;
-      arPaint(); if (AR.end >= 0) { arFinish(); return; } AR.since = Date.now(); arSync();
+      if (AR.phase === "pick") { arView(); arPickSync(); return; }
+      arView(); arPaint(); if (AR.end >= 0) { arFinish(); return; } AR.since = Date.now(); arSync();
     });
   }
   function arNewDuel() {
@@ -3853,7 +4010,7 @@
   }
   function arLobby() {
     clearTimeout(AR.lobby);
-    if (!FB.on || AR.mode !== "menu" || CS.tab !== "ar" || !$("arLobby")) return;
+    if (!FB.on || AR.mode !== "menu" || ACT !== "ar" || !$("arLobby")) return;
     var q = function (st) { return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "duels" }], where: { fieldFilter: { field: { fieldPath: "st" }, op: "EQUAL", value: { stringValue: st } } }, limit: 12 } }, false).then(function (arr) { return (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); }); }); };
     Promise.all([q("open"), q("live")]).then(function (res) {
       var el = $("arLobby"), lv = $("arLive"); if (!el || AR.mode !== "menu") return;
@@ -3895,6 +4052,7 @@
     if (t.closest("#arNew")) return arNewDuel();
     if (t.closest("#arBack")) { clearTimeout(AR.timer); AR.mode = "menu"; AR.end = -1; AR.on = false; AR.spec = false; arView(); arLobby(); return; }
     if ((b = t.closest("[data-bm]"))) return arMove(b.getAttribute("data-bm"));
+    if ((b = t.closest("[data-pw]"))) return arPick(b.getAttribute("data-pw"));
     if ((b = t.closest("[data-join]"))) return arJoin(b.getAttribute("data-join"));
     if ((b = t.closest("[data-watch]"))) return arWatch(b.getAttribute("data-watch"));
     if ((b = t.closest("[data-resume]"))) { AR.resuming = false; lsSet("arx_duel", b.getAttribute("data-resume")); arEnter(); return; }
@@ -3922,7 +4080,7 @@
   }
   function crUI() {
     var o = $("crOdds"); if (!o) return;
-    o.innerHTML = CRATE.map(function (k) { return '<li style="--c:' + k.c + '"><b>' + k.n + '</b> ' + (k.w / 10) + '% · ' + k.a + '–' + k.b + ' XP</li>'; }).join("");
+    o.innerHTML = CRATE.map(function (k) { return '<li style="--c:' + k.c + '"><b>' + k.n + '</b> ' + (k.w / 10) + '% · ' + k.a + '–' + k.b + ' ARXP</li>'; }).join("");
     var free = CS.cd !== csToday(), ok = csCan() && CS.ok && !CS.cbusy;
     $("crFree").disabled = !ok || !free; $("crFree").textContent = free ? "Caja diaria gratis" : "Caja diaria abierta (vuelve mañana)";
     $("crPaid").disabled = !ok || CS.chips < 100;
@@ -3933,7 +4091,7 @@
       CS.cbusy = true; crUI();
       var win = crRoll(), N = 42, W = 118, at = 34, items = [], i, strip = $("crStrip");
       for (i = 0; i < N; i++) { var f = i === at ? win : crRoll(); items.push(f); }
-      strip.innerHTML = items.map(function (f) { return '<div class="cr-it" style="--c:' + f.k.c + '"><span>' + f.v + ' XP</span><small>' + f.k.n + '</small></div>'; }).join("");
+      strip.innerHTML = items.map(function (f) { return '<div class="cr-it" style="--c:' + f.k.c + '"><span>' + f.v + ' ARXP</span><small>' + f.k.n + '</small></div>'; }).join("");
       var box = $("crReel").clientWidth, jit = (rnd(80) - 40), tx = -(at * W + 56 - box / 2 + jit);
       strip.style.transition = "none"; strip.style.transform = "translateX(0)"; void strip.offsetWidth;
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, dur = calm ? 0.4 : 5.5;
@@ -3941,7 +4099,7 @@
       strip.style.transition = "transform " + dur + "s cubic-bezier(0.12, 0.72, 0.1, 1)"; strip.style.transform = "translateX(" + tx + "px)";
       setTimeout(function () {
         csAward(win.v, "p", "cr");
-        var r2 = $("crRes"); r2.style.setProperty("--c", win.k.c); r2.className = "cr-res big"; r2.textContent = win.k.n + ": +" + win.v + " XP" + (paid ? " (caja de pago: −100)" : "");
+        var r2 = $("crRes"); r2.style.setProperty("--c", win.k.c); r2.className = "cr-res big"; r2.textContent = win.k.n + ": +" + win.v + " ARXP" + (paid ? " (caja de pago: −100)" : "");
         CS.cbusy = false; crUI();
       }, dur * 1000 + 150);
     };
@@ -3950,18 +4108,423 @@
   }
   $("csP-cr").addEventListener("click", function (e) { var id = (e.target.closest("button") || {}).id; if (id === "crFree") crOpen(false); else if (id === "crPaid") crOpen(true); });
 
+  /* --- Palabra del día --- */
+  var WD_WORDS = "abrir actor ahora aires alamo album altar amigo ancho andar angel antes apodo arbol arena arroz asado avion aviso ayuda azote baile balon banco barco besos bravo brazo bruja bueno burro caldo calle campo canto cargo carro carta casas causa cerca cesta chico cielo cinco clase clima cobre coche cocos copas corto crema cruce cueva dados danza datos deber dedos dejar densa deseo dicha digno donde dorso ducha duelo dulce duros echar enero enojo entre epoca error esqui estar etapa evita exito falda fecha feliz feria fibra fiero firma flaco flora flota folio forma fotos fresa frito fruta fuego fuera gafas gallo ganar gasto gatos genio gente gesto girar globo gorra gozar grado grano grave grito grupo guapo guion gusto habla hacer hielo hijos hogar hojas hongo horas hotel huevo humor idolo igual indio jaula joven juego jueza jugar justo karma ladra lagos lapiz largo latir leche lejos letra libro lider limon lindo lista llave local luces lucha lunar lunes madre mafia magia mango mapas marco masas matar mayor medio mejor menos mesas metal meter miedo mismo mitad moler monte moral moron motor mover mucho mudar mundo museo nacer nariz necio nieve ninos noche norte notas nubes nuevo oasis obras ocaso oeste olivo opera orden otono pared perro pista plata playa queso radio ratas reloj rosas salsa selva silla sueno tabla techo tigre tinta torre trigo tubos unico valle verde viaje vidas vista vuelo zorro".split(" ");
+  var WD = { key: "", word: "", g: [], done: false, win: false, paid: false, winner: null, msg: "" };
+  function wdKey() { return new Date().toISOString().slice(0, 10).replace(/-/g, ""); }
+  function wdId() { return WD.key + ":" + (FB.on && SES ? SES.uid : ""); }
+  function wdLoad() {
+    var k = wdKey(), id = k + ":" + (FB.on && SES ? SES.uid : "");
+    if (WD.id === id) return; WD.id = id;
+    if (WD.key !== k) { WD.key = k; WD.word = WD_WORDS[srHash("wd:" + k) % WD_WORDS.length]; WD.winner = null; wdWinner(); }
+    var o = {}; try { o = JSON.parse(lsGet("arx_wd") || "{}") || {}; } catch (e) {}
+    if (o.id === id) { WD.g = o.g || []; WD.done = !!o.done; WD.win = !!o.win; WD.paid = !!o.paid; } else { WD.g = []; WD.done = WD.win = WD.paid = false; }
+    WD.msg = "";
+  }
+  function wdSave() { lsSet("arx_wd", JSON.stringify({ id: WD.id, g: WD.g, done: WD.done, win: WD.win, paid: WD.paid })); }
+  function wdWinner() {
+    if (!FB.on) return;
+    var k = WD.key; fsReq("GET", "/wordle/d" + k, null, false).then(function (d) { if (WD.key === k) { WD.winner = dec(d).nick || "alguien"; wdRender(); } }, function (e) { if (WD.key === k && e && e.status === 404) { WD.winner = ""; wdRender(); } });
+  }
+  function wdScore(g, w) {
+    var res = ["x", "x", "x", "x", "x"], used = [false, false, false, false, false], i, j;
+    for (i = 0; i < 5; i++) if (g[i] === w[i]) { res[i] = "g"; used[i] = true; }
+    for (i = 0; i < 5; i++) if (res[i] !== "g") for (j = 0; j < 5; j++) if (!used[j] && g[i] === w[j] && res[j] !== "g") { res[i] = "y"; used[j] = true; break; }
+    return res;
+  }
+  function wdRender() {
+    var box = $("csP-wd"); if (!box) return; wdLoad();
+    var rows = "", kb = {}, i, j;
+    for (i = 0; i < 6; i++) {
+      var gs = WD.g[i], sc = gs ? wdScore(gs, WD.word) : null; rows += '<div class="wd-row">';
+      for (j = 0; j < 5; j++) { rows += '<div class="wd-c' + (sc ? " " + sc[j] + (WD.fresh === i ? " flip" : "") : "") + '"' + (WD.fresh === i ? ' style="animation-delay:' + j * 0.12 + 's"' : "") + '>' + (gs ? esc(gs[j]) : "") + '</div>'; if (gs) { var c = gs[j], r = sc[j], o = kb[c]; if (!o || r === "g" || (r === "y" && o === "x")) kb[c] = r; } }
+      rows += '</div>';
+    }
+    var keys = "abcdefghijklmnopqrstuvwxyz".split("").map(function (c) { return '<span class="wd-k ' + (kb[c] || "") + '">' + c + '</span>'; }).join("");
+    var info = WD.winner ? '<b>' + esc(WD.winner) + '</b> ya adivinó la palabra de hoy y se llevó los 150 ARXP. Puedes jugar por diversión.' : WD.winner === "" ? 'Nadie ha adivinado la palabra de hoy todavía. ¡El primero se lleva <b>150 ARXP</b>!' : 'Adivina la palabra de 5 letras. El primero en acertar cada día se lleva <b>150 ARXP</b>.';
+    var end = "";
+    if (WD.done && WD.win && !WD.paid) end = '<button type="button" class="btn primary" id="wdClaim">Reclamar premio</button>';
+    else if (WD.done && !WD.win) end = '<p class="cs-res">La palabra era <b>' + esc(WD.word) + '</b>. Mañana hay otra.</p>';
+    else if (WD.done) end = '<p class="cs-res">¡Acertaste! Vuelve mañana.</p>';
+    box.innerHTML = '<p class="legend">' + info + ' La palabra cambia cada día a las 21:00 (hora de Chile en verano).</p><div class="wd-grid" aria-label="Intentos">' + rows + '</div>' +
+      (WD.done ? end : '<form class="wd-f" id="wdForm"><label class="label" for="wdIn" style="width:100%">Intento ' + (WD.g.length + 1) + ' de 6</label><input class="search" id="wdIn" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:9rem" placeholder="5 letras"><button class="btn primary" type="submit">Probar</button></form>') +
+      '<p class="cs-res" id="wdMsg" role="status">' + esc(WD.msg) + '</p><div class="wd-kb" aria-hidden="true">' + keys + '</div>';
+    WD.fresh = -1;
+  }
+  function wdClaim() {
+    if (WD.paid || !(WD.done && WD.win)) return;
+    if (!csCan() || !CS.ok) { WD.msg = "Entra con tu cuenta para reclamar el premio."; wdRender(); return; }
+    WD.paid = true; wdSave();
+    if (!FB.on) { csAward(150, "w", "wd"); WD.msg = "¡+150 ARXP!"; wdRender(); return; }
+    fsCreate("wordle/d" + WD.key, { uid: sv(SES.uid), nick: sv(SES.nick) }, "at").then(function () {
+      csAward(150, "w", "wd"); WD.winner = SES.nick; WD.msg = "¡Fuiste el primero! +150 ARXP."; csBurst($("csP-wd")); wdRender();
+    }, function (e) {
+      if (e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || ""))) { csAward(0, "w", "wd"); WD.msg = "Acertaste, pero alguien ya había ganado hoy."; wdWinner(); wdRender(); }
+      else { WD.paid = false; wdSave(); WD.msg = "No se pudo reclamar. Inténtalo de nuevo."; wdRender(); }
+    });
+  }
+  $("csP-wd").addEventListener("submit", function (e) {
+    e.preventDefault(); wdLoad(); if (WD.done) return;
+    var g = $("wdIn").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ñ/g, "n");
+    if (!/^[a-z]{5}$/.test(g)) { WD.msg = "Escribe una palabra de 5 letras."; wdRender(); return; }
+    WD.g.push(g); WD.fresh = WD.g.length - 1; WD.msg = "";
+    if (g === WD.word) { WD.done = WD.win = true; WD.msg = "¡Correcto!"; }
+    else if (WD.g.length >= 6) { WD.done = true; csAward(0, "l", "wd"); WD.paid = true; }
+    wdSave(); wdRender();
+    if (WD.done && WD.win) wdClaim();
+  });
+  $("csP-wd").addEventListener("click", function (e) { if (e.target.closest("#wdClaim")) wdClaim(); });
+
+  /* --- Arcade online: Conecta 4 y Tres en raya --- */
+  var AC_N = { c4: "Conecta 4", ttt: "Tres en raya" };
+  var AC = { mode: "menu", id: "", k: "", me: "a", a: "", b: "", an: "", bn: "", mv: [], end: -1, spec: false, timer: 0, lobby: 0, since: 0, claim: false, on: false, last: -1, line: [], fin: false, busy: false };
+  function acMsg(t) { var m = $("acMsg"); if (!m) return; m.textContent = t || ""; clearTimeout(AC.mt); if (t) AC.mt = setTimeout(function () { m.textContent = ""; }, 6000); }
+  function acBoard(k, mv) {
+    var cells = [], i, ok = true, last = -1, line = [], win = -1, rows = k === "c4" ? 6 : 3, cols = k === "c4" ? 7 : 3;
+    for (i = 0; i < rows * cols; i++) cells.push(-1);
+    var need = k === "c4" ? 4 : 3;
+    var dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+    for (i = 0; i < mv.length && win < 0; i++) {
+      var pl = i % 2, m = +mv[i], idx = -1;
+      if (k === "ttt") { if (m >= 0 && m < 9 && cells[m] < 0) idx = m; }
+      else if (m >= 0 && m < 7) { for (var r = 5; r >= 0; r--) if (cells[r * 7 + m] < 0) { idx = r * 7 + m; break; } }
+      if (idx < 0) { ok = false; break; }
+      cells[idx] = pl; last = idx;
+      var cr = Math.floor(idx / cols), cc = idx % cols;
+      dirs.forEach(function (d) {
+        if (win >= 0) return; var ln = [idx], s1;
+        for (s1 = 1; s1 < need; s1++) { var rr = cr + d[1] * s1, c2 = cc + d[0] * s1; if (rr < 0 || rr >= rows || c2 < 0 || c2 >= cols || cells[rr * cols + c2] !== pl) break; ln.push(rr * cols + c2); }
+        for (s1 = 1; s1 < need; s1++) { var r3 = cr - d[1] * s1, c3 = cc - d[0] * s1; if (r3 < 0 || r3 >= rows || c3 < 0 || c3 >= cols || cells[r3 * cols + c3] !== pl) break; ln.push(r3 * cols + c3); }
+        if (ln.length >= need) { win = pl; line = ln; }
+      });
+    }
+    var full = cells.every(function (c) { return c >= 0; });
+    return { cells: cells, ok: ok, last: last, win: win, line: line, draw: win < 0 && full, over: win >= 0 || full || !ok, turn: mv.length % 2, cols: cols };
+  }
+  function acDocName(path) { return "projects/" + FIREBASE.projectId + "/databases/(default)/documents/" + path; }
+  function acPatch(id, fields, mask) {
+    return fsReq("POST", ":commit", { writes: [{ update: { name: acDocName("games/" + id), fields: fields }, updateMask: { fieldPaths: mask }, currentDocument: { exists: true } }] }, true);
+  }
+  function acMyIdx() { return AC.spec ? -1 : AC.me === "a" ? 0 : 1; }
+  function acView() {
+    var box = $("acBox"); if (!box) return;
+    if (AC.mode === "menu") {
+      box.innerHTML = '<div class="ac-menu">' + Object.keys(AC_N).map(function (k) { return '<div class="ac-card"><h3>' + AC_N[k] + '</h3><p class="legend">' + (k === "c4" ? "Junta 4 fichas en línea antes que tu rival." : "Tres en línea. Clásico y rápido.") + ' Gana +30 ARXP, empate +10.</p><button type="button" class="btn primary" data-new="' + k + '"' + (FB.on && csCan() && CS.ok ? "" : " disabled") + '>Crear partida</button></div>'; }).join("") + '</div>' +
+        (FB.on ? '<h4>Partidas abiertas</h4><div class="cs-lobby" id="acLobby"><p class="legend">Cargando…</p></div><h4>En vivo ahora</h4><div class="cs-lobby" id="acLive"><p class="legend">Cargando…</p></div>' : '<p class="legend">Los juegos online necesitan Firebase y una cuenta.</p>');
+      return;
+    }
+    if (AC.mode === "wait") { box.innerHTML = '<p class="ac-row"><b>Esperando rival en ' + AC_N[AC.k] + '…</b> <button type="button" class="chip" id="acCancel">Cancelar</button></p><p class="legend">Tu partida aparece en el lobby. Empieza sola cuando alguien la acepte.</p>'; return; }
+    if (!box.querySelector(".ac-b")) box.innerHTML = '<p class="ac-row"><b>' + AC_N[AC.k] + '</b> · <span id="acP"></span></p><div class="ac-b ' + AC.k + '" id="acB"></div><p class="ac-st" id="acS" role="status"></p><div class="ac-row" id="acCtl"></div>';
+    acPaint();
+  }
+  function acPaint() {
+    var bd = acBoard(AC.k, AC.mv), el = $("acB"); if (!el) return;
+    var my = acMyIdx(), turn = bd.turn, names = [AC.an, AC.bn];
+    $("acP").innerHTML = '<span style="color:#ff6b6b">●</span> ' + esc(AC.an) + (my === 0 ? " (tú)" : "") + ' vs <span style="color:#f2b705">●</span> ' + esc(AC.bn) + (my === 1 ? " (tú)" : "");
+    var h = "";
+    for (var i = 0; i < bd.cells.length; i++) {
+      var c = bd.cells[i], cls = "ac-c" + (c >= 0 ? " p" + c : "") + (i === AC.last && c >= 0 ? (AC.k === "c4" ? " drop" : " pop") : "") + (bd.line.indexOf(i) >= 0 ? " win" : "");
+      h += '<button type="button" class="' + cls + '" data-cell="' + (AC.k === "c4" ? i % 7 : i) + '" aria-label="' + (AC.k === "c4" ? "Columna " + (i % 7 + 1) : "Casilla " + (i + 1)) + '"' + (bd.over || my !== turn || AC.busy ? " disabled" : "") + '>' + (AC.k === "ttt" && c >= 0 ? (c === 0 ? "X" : "O") : "") + '</button>';
+    }
+    el.innerHTML = h; AC.last = -1;
+    var st = "";
+    if (bd.over) { var wn = bd.win; st = bd.draw ? "Empate." : wn >= 0 ? "Ganó " + esc(names[wn]) + (AC.spec ? "." : my === wn ? ". ¡Victoria!" : ". Derrota.") : "Partida terminada."; }
+    else st = AC.spec ? "En vivo · turno de " + esc(names[turn]) : my === turn ? "Tu turno" : "Turno de " + esc(names[turn]) + "…" + (AC.claim ? "" : "");
+    $("acS").innerHTML = st;
+    $("acCtl").innerHTML = (bd.over || AC.spec ? '<button type="button" class="btn primary" id="acBack">' + (AC.spec ? "Salir" : "Volver") + '</button>' : "") + (AC.claim && !bd.over && !AC.spec ? '<button type="button" class="chip" id="acClaim">Reclamar victoria (rival ausente)</button>' : "");
+  }
+  function acFinish(bd) {
+    if (AC.fin || AC.spec) return; AC.fin = true;
+    var my = acMyIdx(), res = bd.draw ? "d" : bd.win === my ? "w" : "l";
+    if (res === "w") { csAward(30, "w", AC.k); csBurst($("acBox")); } else if (res === "d") csAward(10, "p", AC.k); else csAward(0, "l", AC.k);
+    lsSet("arx_game", null);
+    var wuid = bd.draw ? "draw" : bd.win === 0 ? AC.a : AC.b;
+    acPatch(AC.id, { st: sv("done"), w: sv(wuid) }, ["st", "w"]).catch(function () {});
+  }
+  function acSync() {
+    clearTimeout(AC.timer);
+    if (AC.mode !== "play" || !AC.on) return;
+    var bd = acBoard(AC.k, AC.mv); if (bd.over) { acPaint(); if (bd.ok) acFinish(bd); return; }
+    var n = AC.mv.length + 1, id = AC.id, au = bd.turn === 0 ? AC.a : AC.b, mine = bd.turn === acMyIdx();
+    var next = function () { AC.timer = setTimeout(acSync, document.hidden ? 5000 : mine ? 3500 : 1500); };
+    if (mine && !AC.busy) { acPaint(); next(); return; }
+    fsReq("GET", "/gmoves/" + encodeURIComponent(id + "_" + n + "_" + au), null, false).then(function (d) {
+      if (AC.id !== id || AC.mv.length + 1 !== n) return;
+      var m = dec(d).m; AC.mv.push(m); AC.busy = false; var nb = acBoard(AC.k, AC.mv);
+      if (!nb.ok) { AC.mv.pop(); next(); return; }
+      AC.last = nb.last; AC.since = Date.now(); AC.claim = false; acPaint();
+      if (nb.over) { acFinish(nb); return; }
+      AC.timer = setTimeout(acSync, 400);
+    }, function (e) {
+      if (e && e.status === 404 && !AC.spec && Date.now() - AC.since > 60000 && !AC.claim && bd.turn !== acMyIdx()) { AC.claim = true; acPaint(); }
+      next();
+    });
+  }
+  function acPlay(cell) {
+    var bd = acBoard(AC.k, AC.mv); if (AC.busy || bd.over || AC.spec || bd.turn !== acMyIdx()) return;
+    var t = AC.mv.length + 1, id = AC.id; AC.busy = true; acPaint();
+    fsCreate("gmoves/" + id + "_" + t + "_" + SES.uid, { g: sv(id), n: sv(String(t)), m: sv(String(cell)), uid: sv(SES.uid) }, "at").then(function () { acSync(); }, function (e) {
+      if (e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || ""))) { acSync(); return; }
+      AC.busy = false; acPaint(); acMsg("No se pudo enviar tu jugada.");
+    });
+  }
+  function acBegin(d, me) {
+    AC = { mode: "play", id: d.id, k: d.k, me: me, a: d.a, b: d.b, an: d.an, bn: d.bn, mv: [], end: -1, spec: me === "s", timer: 0, lobby: 0, since: Date.now(), claim: false, on: true, last: -1, line: [], fin: false, busy: false };
+    if (me !== "s") lsSet("arx_game", d.id);
+    var box = $("acBox"); if (box) box.innerHTML = ""; acView();
+    fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "gmoves" }], where: { fieldFilter: { field: { fieldPath: "g" }, op: "EQUAL", value: { stringValue: d.id } } }, limit: 45 } }, false).then(function (arr) {
+      var mv = {}; (Array.isArray(arr) ? arr : []).forEach(function (x) { if (x.document) { var q = dec(x.document); mv[+q.n] = q; } });
+      for (var n = 1; mv[n] && mv[n].uid === (n % 2 === 1 ? AC.a : AC.b); n++) { AC.mv.push(mv[n].m); if (!acBoard(AC.k, AC.mv).ok) { AC.mv.pop(); break; } }
+    }, function () {}).then(function () { if (AC.id === d.id) { acPaint(); acSync(); } });
+  }
+  function acNew(k) {
+    if (!FB.on || !csCan() || !CS.ok) { acMsg("Entra con tu cuenta para jugar."); return; }
+    var id = rid();
+    fsCreate("games/" + id, { k: sv(k), a: sv(SES.uid), an: sv(SES.nick), b: sv(""), bn: sv(""), st: sv("open"), w: sv("") }, "at").then(function () {
+      AC.mode = "wait"; AC.id = id; AC.k = k; AC.on = true; lsSet("arx_game", id); acView(); acWait(id);
+    }, function () { acMsg("No se pudo crear la partida (revisa las reglas de Firestore)."); });
+  }
+  function acWait(id) {
+    clearTimeout(AC.timer); if (AC.mode !== "wait" || AC.id !== id) return;
+    fsReq("GET", "/games/" + encodeURIComponent(id), null, false).then(function (doc) {
+      if (AC.mode !== "wait" || AC.id !== id) return;
+      var d = dec(doc); if (d.st === "live" && d.b) { acBegin(d, "a"); return; }
+      AC.timer = setTimeout(function () { acWait(id); }, 2000);
+    }, function (e) { if (e && e.status === 404) { acReset(); return; } AC.timer = setTimeout(function () { acWait(id); }, 3000); });
+  }
+  function acReset() { clearTimeout(AC.timer); AC.mode = "menu"; AC.on = false; AC.spec = false; AC.id = ""; acView(); acLobby(); }
+  function acJoin(id) {
+    if (!FB.on || !csCan() || !CS.ok) { acMsg("Entra con tu cuenta para jugar."); return; }
+    acPatch(id, { b: sv(SES.uid), bn: sv(SES.nick), st: sv("live") }, ["b", "bn", "st"]).then(function () { return fsReq("GET", "/games/" + encodeURIComponent(id), null, false); })
+      .then(function (doc) { clearTimeout(AC.lobby); acBegin(dec(doc), "b"); }, function () { acMsg("Esa partida ya no está disponible."); acLobby(); });
+  }
+  function acWatch(id) {
+    fsReq("GET", "/games/" + encodeURIComponent(id), null, false).then(function (doc) { var d = dec(doc); if (d.st !== "live") { acMsg("Esa partida ya terminó."); acLobby(); return; } clearTimeout(AC.lobby); acBegin(d, "s"); }, function () { acMsg("No se pudo abrir la partida."); });
+  }
+  function acLobby() {
+    clearTimeout(AC.lobby);
+    if (!FB.on || AC.mode !== "menu" || !$("acLobby")) return;
+    var q = function (st) { return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "games" }], where: { fieldFilter: { field: { fieldPath: "st" }, op: "EQUAL", value: { stringValue: st } } }, limit: 15 } }, false).then(function (arr) { return (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); }); }); };
+    Promise.all([q("open"), q("live")]).then(function (res) {
+      var el = $("acLobby"), lv = $("acLive"); if (!el || AC.mode !== "menu") return; var mine = SES ? SES.uid : "";
+      var put = function (n, h) { if (n && n.getAttribute("data-k") !== h) { n.innerHTML = h; n.setAttribute("data-k", h); } };
+      put(el, res[0].length ? res[0].map(function (d) { return '<div class="cs-duel"><b>' + esc(AC_N[d.k] || "?") + ' · ' + esc(d.an) + '</b>' + (d.a === mine ? '<button type="button" class="chip" data-resumeg="' + esc(d.id) + '">Volver</button><button type="button" class="chip" data-delg="' + esc(d.id) + '">Cancelar</button>' : '<button type="button" class="btn primary" data-joing="' + esc(d.id) + '">Unirme</button>') + '</div>'; }).join("") : '<p class="legend">No hay partidas abiertas. ¡Crea una!</p>');
+      put(lv, res[1].length ? res[1].map(function (d) { var mi = d.a === mine || d.b === mine; return '<div class="cs-duel"><b>' + esc(AC_N[d.k] || "?") + ' · ' + esc(d.an) + ' vs ' + esc(d.bn) + '</b>' + (mi ? '<button type="button" class="chip" data-resumeg="' + esc(d.id) + '">Volver</button>' : '<button type="button" class="btn ghost" data-watchg="' + esc(d.id) + '">Ver en vivo</button>') + '</div>'; }).join("") : '<p class="legend">No hay partidas en curso.</p>');
+    }, function () { var el = $("acLobby"); if (el) el.innerHTML = '<p class="legend">No se pudo cargar el lobby.</p>'; }).then(function () { AC.lobby = setTimeout(acLobby, 5000); });
+  }
+  function acResume() {
+    var id = lsGet("arx_game");
+    if (!(FB.on && SES && !SES.admin && id && /^[a-z0-9]{6,40}$/.test(id)) || AC.mode !== "menu" || AC.resuming) return;
+    AC.resuming = true;
+    fsReq("GET", "/games/" + encodeURIComponent(id), null, false).then(function (doc) {
+      AC.resuming = false; var d = dec(doc); if (AC.mode !== "menu" || !SES) return;
+      if (d.st === "live" && (d.a === SES.uid || d.b === SES.uid)) acBegin(d, d.a === SES.uid ? "a" : "b");
+      else if (d.st === "open" && d.a === SES.uid) { AC.mode = "wait"; AC.id = id; AC.k = d.k; AC.on = true; acView(); acWait(id); }
+      else lsSet("arx_game", null);
+    }, function (e) { AC.resuming = false; if (e && (e.status === 404 || e.status === 403)) lsSet("arx_game", null); });
+  }
+  $("acBox").addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-new]"))) return acNew(b.getAttribute("data-new"));
+    if ((b = t.closest("[data-joing]"))) return acJoin(b.getAttribute("data-joing"));
+    if ((b = t.closest("[data-watchg]"))) return acWatch(b.getAttribute("data-watchg"));
+    if ((b = t.closest("[data-resumeg]"))) { lsSet("arx_game", b.getAttribute("data-resumeg")); AC.resuming = false; return acResume(); }
+    if ((b = t.closest("[data-delg]"))) { fsReq("DELETE", "/games/" + encodeURIComponent(b.getAttribute("data-delg")), null, true).then(acLobby, acLobby); lsSet("arx_game", null); return; }
+    if ((b = t.closest("[data-cell]"))) return acPlay(+b.getAttribute("data-cell"));
+    if (t.closest("#acBack")) { acReset(); return; }
+    if (t.closest("#acCancel")) { var id = AC.id; lsSet("arx_game", null); fsReq("DELETE", "/games/" + encodeURIComponent(id), null, true).catch(function () {}); acReset(); return; }
+    if (t.closest("#acClaim")) { var bd = acBoard(AC.k, AC.mv); AC.mv = AC.mv.slice(); AC.claim = false; var my = acMyIdx(); AC.fin = true; csAward(30, "w", AC.k); lsSet("arx_game", null); acPatch(AC.id, { st: sv("done"), w: sv(SES.uid) }, ["st", "w"]).catch(function () {}); clearTimeout(AC.timer); AC.on = false; $("acS").textContent = "Victoria por abandono del rival. +30 ARXP."; $("acCtl").innerHTML = '<button type="button" class="btn primary" id="acBack">Volver</button>'; }
+  });
+  (function () {
+    var host = $("arcade"), vis = true, tick = function () { if (vis && !document.hidden && AC.mode === "menu") { acView(); acLobby(); acResume(); } };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var was = vis; vis = es[0].isIntersecting; if (vis && !was) tick(); }, { rootMargin: "100px" }).observe(host);
+    acView(); setTimeout(function () { acResume(); }, 2500);
+  })();
+
+  /* --- Salas de 2 a 8 jugadores --- */
+  var ACT = "duo";
+  var RM_G = { tap: { n: "Turbo clics", d: "Pulsa el botón lo más rápido que puedas durante 10 s. Gana quien más clics haga." }, rx: { n: "Reflejos", d: "Espera a que el botón se ponga verde y púlsalo. Gana el más rápido; pulsar antes es salida en falso." }, num: { n: "Número cercano", d: "Elige un número del 1 al 100 en 15 s. Gana quien quede más cerca del número secreto." } };
+  var RM = { mode: "menu", id: "", k: "", host: false, hn: "", players: [], t0: 0, sub: false, taps: 0, paid: false, timer: 0, tick: 0, lobby: 0, started: false, scores: [], fin: false };
+  function rmDoc(path) { return "projects/" + FIREBASE.projectId + "/databases/(default)/documents/" + path; }
+  function rmParts(rows) { return rows.slice().sort(function (a, b) { return String(a.at).localeCompare(String(b.at)) || a.uid.localeCompare(b.uid); }).slice(0, 8); }
+  function rmCfg() {
+    var h = srHash("rm:" + RM.id + ":" + RM.k), c = { start: 4000 };
+    if (RM.k === "tap") c.end = c.start + 10000;
+    else if (RM.k === "rx") { c.sig = c.start + 2000 + h % 4000; c.end = c.sig + 3000; }
+    else { c.end = c.start + 15000; c.target = 1 + h % 100; }
+    return c;
+  }
+  function rmView() {
+    var box = $("rmBox"); if (!box) return;
+    if (RM.mode === "menu") {
+      box.innerHTML = '<div class="ac-menu">' + Object.keys(RM_G).map(function (k) { return '<div class="ac-card"><h3>' + RM_G[k].n + '</h3><p class="legend">' + RM_G[k].d + ' De 2 a 8 jugadores. Gana 10 ARXP por jugador.</p><button type="button" class="btn primary" data-rnew="' + k + '"' + (FB.on && csCan() && CS.ok ? "" : " disabled") + '>Crear sala</button></div>'; }).join("") + '</div>' +
+        (FB.on ? '<h4>Salas abiertas</h4><div class="cs-lobby" id="rmLobby"><p class="legend">Cargando…</p></div>' : '<p class="legend">Las salas necesitan Firebase y una cuenta.</p>');
+      return;
+    }
+    if (RM.mode === "room") {
+      var n = RM.players.length;
+      box.innerHTML = '<p class="ac-row"><b>' + RM_G[RM.k].n + '</b> · sala de ' + esc(RM.hn) + ' · <b id="rmN">' + n + '</b> de 8 jugadores</p><ul class="rm-pl" id="rmPl"></ul><div class="ac-row">' + (RM.host ? '<button type="button" class="btn primary" id="rmGo">Iniciar partida</button>' : '<span class="legend">Esperando a que ' + esc(RM.hn) + ' inicie la partida…</span>') + '<button type="button" class="chip" id="rmLeave">Salir de la sala</button></div><p class="legend">' + RM_G[RM.k].d + '</p>';
+      rmPlayers(); return;
+    }
+    if (RM.mode === "play") {
+      var ctl = RM.k === "tap" ? '<button type="button" class="btn primary rm-tap" id="rmTap" disabled>¡CLIC!</button>' : RM.k === "rx" ? '<button type="button" class="rm-rx wait" id="rmRx">Espera…</button>' : '<div class="ac-row"><input class="search" id="rmNum" type="number" min="1" max="100" inputmode="numeric" placeholder="1 a 100" style="max-width:8rem" disabled><button type="button" class="btn primary" id="rmSend" disabled>Enviar</button></div>';
+      box.innerHTML = '<p class="ac-row"><b>' + RM_G[RM.k].n + '</b></p><div class="rm-big" id="rmBig" role="status" aria-live="polite">Preparando…</div>' + ctl + '<p class="legend" id="rmSub"></p>';
+    }
+  }
+  function rmPlayers() { var ul = $("rmPl"); if (ul) ul.innerHTML = RM.players.map(function (p) { return '<li>' + esc(p.nick) + (p.uid === (SES && SES.uid) ? " (tú)" : "") + '</li>'; }).join(""); var n = $("rmN"); if (n) n.textContent = RM.players.length; }
+  function rmNew(k) {
+    if (!FB.on || !csCan() || !CS.ok) { acMsg("Entra con tu cuenta para jugar."); return; }
+    var id = rid();
+    fsCreate("rooms/" + id, { k: sv(k), host: sv(SES.uid), hn: sv(SES.nick), st: sv("open") }, "at").then(function () {
+      return fsCreate("rplayers/" + id + "_" + SES.uid, { r: sv(id), uid: sv(SES.uid), nick: sv(SES.nick) }, "at");
+    }).then(function () { rmEnter(id, k, true, SES.nick); }, function () { acMsg("No se pudo crear la sala (revisa las reglas de Firestore)."); });
+  }
+  function rmJoin(id, k, hn) {
+    if (!FB.on || !csCan() || !CS.ok) { acMsg("Entra con tu cuenta para jugar."); return; }
+    fsCreate("rplayers/" + id + "_" + SES.uid, { r: sv(id), uid: sv(SES.uid), nick: sv(SES.nick) }, "at").then(function () { rmEnter(id, k, false, hn); }, function (e) {
+      if (e && (e.status === 409 || /ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.fb || ""))) { rmEnter(id, k, false, hn); return; }
+      acMsg("No se pudo entrar: la sala ya empezó o no existe."); rmLobby();
+    });
+  }
+  function rmEnter(id, k, host, hn) {
+    clearTimeout(RM.timer); clearInterval(RM.tick); clearTimeout(RM.lobby);
+    RM = { mode: "room", id: id, k: k, host: host, hn: hn, players: [], t0: 0, sub: false, taps: 0, paid: false, timer: 0, tick: 0, lobby: 0, started: false, scores: [], fin: false };
+    rmView(); rmPoll();
+  }
+  function rmPoll() {
+    clearTimeout(RM.timer); var id = RM.id; if (RM.mode !== "room") return;
+    Promise.all([fsReq("GET", "/rooms/" + encodeURIComponent(id), null, false), mpQuery({ from: [{ collectionId: "rplayers" }], where: mpEq("r", id), limit: 20 })]).then(function (res) {
+      if (RM.id !== id || RM.mode !== "room") return;
+      var room = dec(res[0]); RM.players = rmParts(res[1]); rmPlayers();
+      var mine = SES && RM.players.some(function (p) { return p.uid === SES.uid; });
+      if (room.st === "live" && room.t0 && mine) { RM.t0 = Date.parse(room.t0); rmStart(); return; }
+      if (room.st !== "open") { acMsg("La sala ya empezó o terminó."); rmReset(); return; }
+      RM.timer = setTimeout(rmPoll, 2000);
+    }, function (e) { if (e && e.status === 404) { acMsg("La sala se cerró."); rmReset(); return; } RM.timer = setTimeout(rmPoll, 3000); });
+  }
+  function rmStart() {
+    RM.mode = "play"; RM.cfg = rmCfg(); RM.n = RM.players.length; rmView(); clearInterval(RM.tick); RM.tick = setInterval(rmTick, 100); rmTick();
+  }
+  function rmSubmit(v) {
+    if (RM.sub) return; RM.sub = true; var id = RM.id;
+    fsCreate("rscores/" + id + "_" + SES.uid, { r: sv(id), uid: sv(SES.uid), nick: sv(SES.nick), v: iv(v) }, "at").then(function () {}, function () {}).then(function () { if (RM.id === id) rmResults(); });
+  }
+  function rmTick() {
+    var t = mpNow() - RM.t0, c = RM.cfg, big = $("rmBig"); if (!big || RM.mode !== "play") return;
+    var k = RM.k, cd = Math.ceil((c.start - t) / 1000);
+    if (t < c.start) { big.textContent = t < 0 ? "Preparando…" : String(Math.max(1, cd)); if (k === "num" && $("rmNum")) { $("rmNum").disabled = true; } return; }
+    if (k === "tap") {
+      var left = Math.max(0, (c.end - t) / 1000), b = $("rmTap");
+      if (t < c.end) { big.textContent = left.toFixed(1) + " s · " + RM.taps + " clics"; b.disabled = false; }
+      else { b.disabled = true; big.textContent = RM.taps + " clics"; rmSubmit(RM.taps); }
+    } else if (k === "rx") {
+      var b2 = $("rmRx");
+      if (RM.sub) return;
+      if (t < c.sig) { big.textContent = "No pulses todavía…"; b2.className = "rm-rx wait"; b2.textContent = "Espera…"; }
+      else if (t < c.end) { big.textContent = "¡YA!"; b2.className = "rm-rx go"; b2.textContent = "¡PULSA!"; }
+      else { big.textContent = "Muy lento"; b2.className = "rm-rx wait"; rmSubmit(3000); }
+    } else {
+      var inp = $("rmNum"), sb = $("rmSend");
+      if (t < c.end && !RM.sub) { inp.disabled = false; sb.disabled = false; big.textContent = Math.ceil((c.end - t) / 1000) + " s"; }
+      else { inp.disabled = true; sb.disabled = true; if (!RM.sub) big.textContent = "Tiempo agotado"; if (t >= c.end + 500 && !RM.sub) { RM.sub = true; rmResults(); } }
+    }
+  }
+  function rmClick(kind) {
+    if (RM.mode !== "play" || RM.sub) return; var t = mpNow() - RM.t0, c = RM.cfg;
+    if (kind === "tap") { if (t >= c.start && t < c.end) { RM.taps++; $("rmBig").textContent = Math.max(0, (c.end - t) / 1000).toFixed(1) + " s · " + RM.taps + " clics"; } }
+    else if (kind === "rx") {
+      if (t < c.start) return;
+      if (t < c.sig) { $("rmBig").textContent = "¡Salida en falso!"; $("rmSub").textContent = "Pulsaste antes de tiempo."; rmSubmit(9999); }
+      else { var ms = Math.max(0, Math.round(t - c.sig)); $("rmBig").textContent = ms + " ms"; rmSubmit(Math.min(ms, 2999)); }
+    } else if (kind === "num") {
+      var v = Math.floor(+$("rmNum").value); if (!(v >= 1 && v <= 100)) { $("rmSub").textContent = "Escribe un número del 1 al 100."; return; }
+      $("rmBig").textContent = "Elegiste " + v; rmSubmit(v);
+    }
+  }
+  function rmResults() {
+    clearTimeout(RM.timer); if (RM.mode !== "play" || RM.fin) return; var id = RM.id;
+    $("rmSub").textContent = "Esperando a los demás…";
+    Promise.all([mpQuery({ from: [{ collectionId: "rscores" }], where: mpEq("r", id), limit: 20 }), mpQuery({ from: [{ collectionId: "rplayers" }], where: mpEq("r", id), limit: 20 })]).then(function (res) {
+      if (RM.id !== id || RM.fin) return;
+      var pl = rmParts(res[1]), ids = {}; pl.forEach(function (p) { ids[p.uid] = 1; });
+      var sc = res[0].filter(function (x) { return ids[x.uid]; }), t = mpNow() - RM.t0;
+      if (sc.length < pl.length && t < RM.cfg.end + 6000) { RM.timer = setTimeout(rmResults, 1500); return; }
+      rmShow(pl, sc);
+    }, function () { RM.timer = setTimeout(rmResults, 2500); });
+  }
+  function rmShow(pl, sc) {
+    RM.fin = true; clearInterval(RM.tick); var k = RM.k, c = RM.cfg, by = {}; sc.forEach(function (x) { by[x.uid] = x; });
+    var rows = pl.map(function (p) { var x = by[p.uid]; return { uid: p.uid, nick: p.nick, v: x ? x.v : null, at: x ? x.at : "" }; });
+    var key = function (r) { return r.v == null ? 1e9 : k === "tap" ? -r.v : k === "rx" ? r.v : Math.abs(r.v - c.target); };
+    rows.sort(function (a, b) { return key(a) - key(b) || String(a.at).localeCompare(String(b.at)) || a.uid.localeCompare(b.uid); });
+    var fmt = function (r) { return r.v == null ? "sin resultado" : k === "tap" ? r.v + " clics" : k === "rx" ? (r.v >= 9999 ? "salida en falso" : r.v >= 3000 ? "muy lento" : r.v + " ms") : r.v + " (a " + Math.abs(r.v - c.target) + ")"; };
+    var me = SES ? SES.uid : "", win = rows[0] && rows[0].v != null ? rows[0].uid : "", prize = 10 * rows.length;
+    $("rmBox").innerHTML = '<p class="ac-row"><b>Resultados · ' + RM_G[k].n + '</b></p>' + (k === "num" ? '<p class="legend">El número secreto era <b>' + c.target + '</b>.</p>' : '') +
+      '<ol class="rm-res">' + rows.map(function (r, i) { return '<li' + (r.uid === me ? ' class="me"' : '') + '><b>' + (i + 1) + '°</b> ' + esc(r.nick) + ' <span>' + fmt(r) + '</span></li>'; }).join("") + '</ol><p class="ac-st" id="rmWin"></p><div class="ac-row"><button type="button" class="btn primary" id="rmBack">Volver</button></div>';
+    if (!RM.paid) {
+      RM.paid = true;
+      if (win === me) { csAward(prize, "w", k); $("rmWin").textContent = "¡Ganaste! +" + prize + " ARXP"; csBurst($("rmBox")); } else { csAward(0, "l", k); $("rmWin").textContent = "No ganaste esta vez."; }
+      if (RM.host) fsReq("POST", ":commit", { writes: [{ update: { name: rmDoc("rooms/" + RM.id), fields: { st: sv("done") } }, updateMask: { fieldPaths: ["st"] }, currentDocument: { exists: true } }] }, true).catch(function () {});
+    }
+  }
+  function rmReset() { clearTimeout(RM.timer); clearInterval(RM.tick); clearTimeout(RM.lobby); RM = { mode: "menu", id: "", k: "", host: false, hn: "", players: [], t0: 0, sub: false, taps: 0, paid: false, timer: 0, tick: 0, lobby: 0, started: false, scores: [], fin: false }; rmView(); rmLobby(); }
+  function rmLobby() {
+    clearTimeout(RM.lobby); if (!FB.on || RM.mode !== "menu" || ACT !== "sala" || !$("rmLobby")) return;
+    fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "rooms" }], where: { fieldFilter: { field: { fieldPath: "st" }, op: "EQUAL", value: { stringValue: "open" } } }, limit: 15 } }, false).then(function (arr) {
+      var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); }).filter(function (r) { return Date.now() - Date.parse(r.at) < 3600000 && RM_G[r.k]; });
+      var el = $("rmLobby"); if (!el || RM.mode !== "menu") return; var mine = SES ? SES.uid : "";
+      var h = rows.length ? rows.map(function (r) { return '<div class="cs-duel"><b>' + esc(RM_G[r.k].n) + ' · sala de ' + esc(r.hn) + '</b><button type="button" class="btn primary" data-rjoin="' + esc(r.id) + '" data-k="' + esc(r.k) + '" data-hn="' + esc(r.hn) + '">' + (r.host === mine ? "Volver a mi sala" : "Unirme") + '</button></div>'; }).join("") : '<p class="legend">No hay salas abiertas. ¡Crea una!</p>';
+      if (el.getAttribute("data-k") !== h) { el.innerHTML = h; el.setAttribute("data-k", h); }
+    }, function () {}).then(function () { RM.lobby = setTimeout(rmLobby, 5000); });
+  }
+  $("rmBox").addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-rnew]"))) return rmNew(b.getAttribute("data-rnew"));
+    if ((b = t.closest("[data-rjoin]"))) return rmJoin(b.getAttribute("data-rjoin"), b.getAttribute("data-k"), b.getAttribute("data-hn"));
+    if (t.closest("#rmTap")) return rmClick("tap");
+    if (t.closest("#rmRx")) return rmClick("rx");
+    if (t.closest("#rmSend")) return rmClick("num");
+    if (t.closest("#rmBack")) return rmReset();
+    if (t.closest("#rmLeave")) { var id = RM.id; if (SES) fsReq("DELETE", "/rplayers/" + encodeURIComponent(id + "_" + SES.uid), null, true).catch(function () {}); if (RM.host) fsReq("DELETE", "/rooms/" + encodeURIComponent(id), null, true).catch(function () {}); return rmReset(); }
+    if (t.closest("#rmGo")) {
+      if (RM.players.length < 2) { acMsg("Necesitas al menos 2 jugadores."); return; }
+      var w = { update: { name: rmDoc("rooms/" + RM.id), fields: { st: sv("live") } }, updateMask: { fieldPaths: ["st"] }, updateTransforms: [{ fieldPath: "t0", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: true } };
+      fsReq("POST", ":commit", { writes: [w] }, true).then(function () { rmPoll(); }, function () { acMsg("No se pudo iniciar la partida."); });
+    }
+  });
+  $("rmBox").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "rmNum") rmClick("num"); });
+
+  /* pestañas del arcade */
+  function acStats() {
+    var el = $("acStat"); if (!el) return;
+    var names = { c4: "Conecta 4", ttt: "Tres en raya", tap: "Turbo clics", rx: "Reflejos", num: "Número cercano", ar: "Arena", wd: "Palabra" };
+    el.innerHTML = '<span class="label">Tus resultados (ganadas · perdidas)</span> ' + Object.keys(names).map(function (k) { var g = CS.gs[k] || [0, 0]; return esc(names[k]) + ' ' + g[0] + '·' + g[1]; }).join(' &nbsp;|&nbsp; ');
+    var bar = $("acBar"); if (bar) bar.innerHTML = (FB.on && SES && !SES.admin && CS.ok) ? '<div class="cs-bal"><span>ARXP</span><b>' + CS.chips + '</b></div>' : '<p class="cs-note">' + (FB.on ? '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para jugar y ganar ARXP.' : 'Modo demostración: los juegos online necesitan Firebase.') + '</p>';
+  }
+  $("acBar").addEventListener("click", function (e) { if (e.target.closest("[data-login]")) openAcct("in", ""); });
+  function acTab(t) {
+    ACT = t;
+    Array.prototype.forEach.call($("acTabs").querySelectorAll("[data-t]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    $("acP-duo").hidden = t !== "duo"; $("acP-sala").hidden = t !== "sala"; $("csP-ar").hidden = t !== "ar"; $("csP-wd").hidden = t !== "wd";
+    if (t === "ar") arEnter(); else arLeave();
+    if (t === "wd") wdRender(); else if (t === "duo") { if (AC.mode === "menu") { acView(); acLobby(); } } else if (t === "sala") { if (RM.mode === "menu") { rmView(); rmLobby(); } }
+    acStats();
+  }
+  $("acTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (b) acTab(b.getAttribute("data-t")); });
+  window.addEventListener("arx-wallet", acStats);
+
   /* --- construcción de los paneles --- */
   function mpPanel(g, inner) {
     return '<div class="mp-bar"><b id="mpT_' + g + '">Sin ronda activa</b><span class="mp-cd" id="mpC_' + g + '"></span><button type="button" class="chip" id="mpA_' + g + '" data-adm="' + g + '" hidden>Iniciar ronda</button></div>' + inner + '<h4 class="mp-h">Jugadores en la mesa</h4><ul class="mp-list" id="mpL_' + g + '"></ul>';
   }
   function csBuild() {
-    $("csP-rul").innerHTML = mpPanel("rul", '<div class="cs-rul"><div class="cs-wheelbox"><div class="cs-ptr"></div><canvas id="rulCv" width="300" height="300" aria-label="Ruleta europea"></canvas><div class="cs-ball" id="rulN">—</div></div><div class="cs-side"><p class="legend">Ruleta europea compartida: todos apuestan a la misma bola. La primera apuesta abre 30 s para que se sumen más jugadores. Apuesta actual: <span class="cs-bl">25</span> XP. Número exacto paga ×36.</p><div class="chips" id="rulOpts"></div><div class="cs-nums" id="rulNums"></div><button type="button" class="btn primary" id="rulGo">Apostar</button><div class="cs-hist" id="rulHist"></div><p class="cs-res" id="rulRes" role="status"></p></div></div>');
-    $("csP-hor").innerHTML = mpPanel("hor", '<p class="legend">Carrera compartida: elige tu caballo antes de que cierre la cuenta de 30 s. Los favoritos pagan menos. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="chips" id="horPick"></div><div class="cs-track" id="horBox"><div id="horLanes"></div></div><button type="button" class="btn primary" id="horGo">Apostar</button><p class="cs-res" id="horRes" role="status"></p>');
-    $("csP-bj").innerHTML = mpPanel("bj", '<p class="legend">Blackjack: todos juegan contra el mismo crupier, cada uno su mano. Se planta en 17. Blackjack natural paga 3:2. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-table"><div id="bjD"></div><div id="bjP"></div></div><div class="cs-arbtns"><button type="button" class="btn primary" id="bjGo">Apostar</button> <span id="bjBtns" hidden><button type="button" class="btn ghost" id="bjHit">Pedir</button> <button type="button" class="btn ghost" id="bjStand">Plantarse</button> <button type="button" class="btn ghost" id="bjDbl">Doblar</button></span></div><p class="cs-res" id="bjMsg" role="status"></p>');
-    $("csP-rk").innerHTML = '<p class="legend">Cohete en solitario: apuesta y mira subir el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, pierdes. Apuesta actual: <span class="cs-bl">25</span> XP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar y despegar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>';
-    $("csP-sl").innerHTML = '<p class="legend">Tragamonedas en solitario. Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
+    $("csP-rul").innerHTML = mpPanel("rul", '<div class="cs-rul"><div class="cs-wheelbox"><div class="cs-ptr"></div><canvas id="rulCv" width="300" height="300" aria-label="Ruleta europea"></canvas><div class="cs-ball" id="rulN">—</div></div><div class="cs-side"><p class="legend">Ruleta europea compartida: todos apuestan a la misma bola. La primera apuesta abre 30 s para que se sumen más jugadores. Apuesta actual: <span class="cs-bl">25</span> ARXP. Número exacto paga ×36.</p><div class="chips" id="rulOpts"></div><div class="cs-nums" id="rulNums"></div><button type="button" class="btn primary" id="rulGo">Apostar</button><div class="cs-hist" id="rulHist"></div><p class="cs-res" id="rulRes" role="status"></p></div></div>');
+    $("csP-hor").innerHTML = mpPanel("hor", '<p class="legend">Carrera compartida: elige tu caballo antes de que cierre la cuenta de 30 s. Los favoritos pagan menos. Apuesta actual: <span class="cs-bl">25</span> ARXP.</p><div class="chips" id="horPick"></div><div class="cs-track" id="horBox"><div id="horLanes"></div></div><button type="button" class="btn primary" id="horGo">Apostar</button><p class="cs-res" id="horRes" role="status"></p>');
+    $("csP-bj").innerHTML = mpPanel("bj", '<p class="legend">Blackjack: todos juegan contra el mismo crupier, cada uno su mano. Se planta en 17. Blackjack natural paga 3:2. Apuesta actual: <span class="cs-bl">25</span> ARXP.</p><div class="cs-table"><div id="bjD"></div><div id="bjP"></div></div><div class="cs-arbtns"><button type="button" class="btn primary" id="bjGo">Apostar</button> <span id="bjBtns" hidden><button type="button" class="btn ghost" id="bjHit">Pedir</button> <button type="button" class="btn ghost" id="bjStand">Plantarse</button> <button type="button" class="btn ghost" id="bjDbl">Doblar</button></span></div><p class="cs-res" id="bjMsg" role="status"></p>');
+    $("csP-rk").innerHTML = '<p class="legend">Cohete en solitario: apuesta y mira subir el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, pierdes. Apuesta actual: <span class="cs-bl">25</span> ARXP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar y despegar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>';
+    $("csP-sl").innerHTML = '<p class="legend">Tragamonedas en solitario. Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> ARXP.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
     $("csP-ar").innerHTML = '<div id="arBox"></div>';
-    $("csP-cr").innerHTML = '<p class="legend">Cada día tienes una caja gratis. También puedes abrir una Caja ARX por 100 XP. En promedio la paga devuelve menos de lo que cuesta, como en cualquier caja: es para divertirse.</p><div class="cr-reel" id="crReel" aria-hidden="true"><div class="cr-mark"></div><div class="cr-strip" id="crStrip"></div></div><p class="cr-res" id="crRes" role="status" aria-live="polite">Abre una caja para ver qué sale.</p><div class="cr-btns"><button type="button" class="btn" id="crFree">Caja diaria gratis</button><button type="button" class="btn ghost" id="crPaid">Caja ARX · 100 XP</button></div><ul class="cr-odds" id="crOdds"></ul>';
+    $("csP-cr").innerHTML = '<p class="legend">Cada día tienes una caja gratis. También puedes abrir una Caja ARX por 100 ARXP. En promedio la paga devuelve menos de lo que cuesta, como en cualquier caja: es para divertirse.</p><div class="cr-reel" id="crReel" aria-hidden="true"><div class="cr-mark"></div><div class="cr-strip" id="crStrip"></div></div><p class="cr-res" id="crRes" role="status" aria-live="polite">Abre una caja para ver qué sale.</p><div class="cr-btns"><button type="button" class="btn" id="crFree">Caja diaria gratis</button><button type="button" class="btn ghost" id="crPaid">Caja ARX · 100 ARXP</button></div><ul class="cr-odds" id="crOdds"></ul>';
   }
   $("csP-rul").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rk]"), n = e.target.closest("[data-rn]");
@@ -4110,6 +4673,44 @@
     });
   });
   selectTab(tabs[0]);
+})();
+
+/* Temas de temporada: Navidad del 15 al 28 de diciembre, Año Nuevo del 1 al 3 de enero (?tema=navidad o ?tema=ano para probar) */
+(function () {
+  var d = new Date(), m = d.getMonth(), day = d.getDate(), q = /[?&]tema=(\w+)/.exec(location.search), t = "";
+  if (q) t = q[1] === "navidad" ? "xmas" : q[1] === "ano" ? "ny" : "";
+  else if (m === 11 && day >= 15 && day <= 28) t = "xmas"; else if (m === 0 && day >= 1 && day <= 3) t = "ny";
+  if (!t) return;
+  var yr = d.getFullYear() + (q && t === "ny" && m === 11 ? 1 : 0);
+  document.documentElement.classList.add(t);
+  var bar = document.createElement("div"); bar.className = "season " + t; bar.setAttribute("role", "status");
+  bar.innerHTML = (t === "xmas" ? "🎄 <b>¡Feliz Navidad desde ARXteam!</b> 🎁" : "🎆 <b>¡Feliz Año Nuevo " + yr + ", ARXteam!</b> 🥂") + '<span class="lights" aria-hidden="true"></span>';
+  var hd = document.querySelector("header.top"); if (hd) hd.after(bar); else document.body.prepend(bar);
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.createElement("canvas"); cv.className = "season-cv"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+  var g = cv.getContext("2d"), W = 0, H = 0, ps = [], rk = [], last = 0;
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  var n = t === "xmas" ? 70 : 0, i;
+  for (i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: 0.4 + Math.random() * 1, w: Math.random() * 6 });
+  function burst() {
+    var x = 80 + Math.random() * (W - 160), y = 80 + Math.random() * (H * 0.4), hue = Math.floor(Math.random() * 360), k;
+    for (k = 0; k < 36; k++) { var a = k / 36 * 6.283, sp = 1.5 + Math.random() * 2.5; rk.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 70, h: hue }); }
+  }
+  function frame(ts) {
+    requestAnimationFrame(frame); if (document.hidden) return;
+    g.clearRect(0, 0, W, H);
+    if (t === "xmas") {
+      g.fillStyle = "rgba(255,255,255,0.85)";
+      ps.forEach(function (p) { p.y += p.v; p.x += Math.sin((p.y + p.w * 50) / 40) * 0.5; if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); });
+    } else {
+      if (ts - last > 1100) { last = ts; burst(); }
+      rk = rk.filter(function (p) { return p.l > 0; });
+      rk.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.l--; g.globalAlpha = Math.max(0, p.l / 70); g.fillStyle = "hsl(" + p.h + ",90%,62%)"; g.fillRect(p.x, p.y, 3, 3); });
+      g.globalAlpha = 1;
+    }
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 
