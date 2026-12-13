@@ -699,6 +699,24 @@
   .cs-bal b { animation: glowp 2.6s ease-in-out infinite alternate; }
   @keyframes glowp { from { text-shadow: 0 0 0 transparent; } to { text-shadow: 0 0 16px var(--gold); } }
   @media (prefers-reduced-motion: reduce) { #fxBg, .fx-glow, .fx-prog { display: none; } .fx-in .game, .fx-in .player, .fx-in .item, .fx-in .insc, .fx-in .soc, .fx-in .tor, .fx-in .ply, .fx-in .xp-r, .head h2::after, .cs-bal b { animation: none; } }
+
+  /* v33: mesas compartidas, cohete, plantel */
+  [hidden] { display: none !important; }
+  .roster.car-t { display: flex; }
+  .roster.car-t > .player { flex: 0 0 min(80%, 17rem); }
+  .mp-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px dashed var(--line); }
+  .mp-bar b { font-family: var(--mono); text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.06em; }
+  .mp-cd { font-family: var(--mono); font-size: 0.8125rem; color: var(--gold); margin-right: auto; }
+  .mp-cd.hot { color: #ff6b5e; animation: pls 0.6s infinite alternate; }
+  @keyframes pls { to { opacity: 0.45; } }
+  .mp-h { margin: 1.2rem 0 0.4rem; }
+  .mp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+  .mp-list li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; align-items: baseline; background: var(--surface2); border: 1px solid var(--line); padding: 0.4rem 0.7rem; font-size: 0.875rem; }
+  .mp-list li.me { border-color: var(--gold); box-shadow: 0 0 12px var(--glow); }
+  .mp-list li span { color: var(--muted); } .mp-list li em { font-style: normal; font-weight: 800; margin-left: auto; } .mp-list em.win { color: #2fbf6b; } .mp-list em.lose { color: #ff6b5e; }
+  .mp-list li small { color: var(--muted); flex-basis: 100%; }
+  .cs-rk { display: block; width: 100%; height: auto; border: 3px solid var(--gold); margin: 1rem 0; }
+  @media (prefers-reduced-motion: reduce) { .mp-cd.hot { animation: none; } }
 </style>
 </head>
 <body>
@@ -729,7 +747,6 @@
       <a href="#otros">Otros torneos</a>
       <a href="#inscripcion">Inscripción</a>
       <a href="#sorteo">Sorteo</a>
-      <a href="#xp">ARXperiencia</a>
       <a href="#casino">Casino</a>
       <a href="#redes">Redes</a>
     </nav>
@@ -785,7 +802,7 @@
       <div class="chips" id="rosterFilters" role="group" aria-label="Filtrar por juego"></div>
       
     </div>
-    <div class="roster" id="roster"></div>
+    <div class="car" id="carRoster"><button class="car-b prev" type="button" aria-label="Anterior">&#8249;</button><div class="roster car-t" id="roster"></div><button class="car-b next" type="button" aria-label="Siguiente">&#8250;</button></div>
   </section>
 
   <section class="block" id="challenge">
@@ -903,6 +920,7 @@
           <input class="search" id="admInsDate" type="text" maxlength="40" placeholder="Ej: Sáb 20 dic, 20:00" autocomplete="off">
           <label class="label" for="admInsSlots">Cupos (0 = sin límite)</label>
           <input class="search" id="admInsSlots" type="number" min="0" max="999" step="1" value="0" inputmode="numeric">
+          <label class="label" for="admInsSorteo"><input type="checkbox" id="admInsSorteo"> Es un sorteo (la inscripción se cierra sola al sortear)</label>
           <div class="cta"><button class="btn primary" type="submit" id="admInsAdd">Crear inscripción</button></div>
         </form>
         <form class="adm" id="admInsMng">
@@ -915,7 +933,7 @@
           <input class="search" id="admInsChamp" type="text" maxlength="40" autocomplete="off">
           <label class="label" for="admInsRunner">Al terminar: subcampeón (opcional)</label>
           <input class="search" id="admInsRunner" type="text" maxlength="40" autocomplete="off">
-          <p class="legend">En el ARX Challenge, si los dejas vacíos se toman de la tabla de clasificación. El torneo terminado cierra la inscripción y pasa a Otros torneos.</p>
+          <p class="legend">En el ARX Challenge, si los dejas vacíos se toman de la tabla de clasificación. El torneo terminado cierra la inscripción para siempre (hay que crear otra) y pasa a Otros torneos.</p>
           <div class="cta">
             <button class="btn primary" type="submit" id="admInsPlayer">Agregar inscrito</button>
             <button class="btn ghost" type="button" id="admInsEnd">Terminar torneo</button>
@@ -947,13 +965,13 @@
           <ul class="soclist" id="admPlyList"></ul>
         </form>
         <form class="adm" id="admXpForm">
-          <p class="legend" style="margin:0 0 0.8rem">ARXperiencia: da (o quita con número negativo) puntos a una cuenta.</p>
+          <p class="legend" style="margin:0 0 0.8rem">ARXperiencia (la moneda de la página): da, o quita con número negativo, a una cuenta. Se suma a su billetera del Casino.</p>
           <label class="label" for="admXpNick">Nick</label>
           <input class="search" id="admXpNick" type="text" maxlength="30" list="admXpNicks" autocomplete="off">
           <datalist id="admXpNicks"></datalist>
           <label class="label" for="admXpAmt">Cantidad (-5000 a 5000)</label>
           <input class="search" id="admXpAmt" type="number" step="1" min="-5000" max="5000" placeholder="Ej: 50">
-          <label class="label" for="admXpWhy">Motivo (opcional)</label>
+          <label class="label" for="admXpWhy">Nota (opcional, no se guarda)</label>
           <input class="search" id="admXpWhy" type="text" maxlength="80" placeholder="Ej: Gran partida" autocomplete="off">
           <div class="cta"><button class="btn primary" type="submit" id="admXpGive">Aplicar</button></div>
         </form>
@@ -1032,19 +1050,10 @@
     <div class="car" id="carLog"><button class="car-b prev" type="button" aria-label="Anterior">&#8249;</button><div class="car-t sr-log" id="srLog"></div><button class="car-b next" type="button" aria-label="Siguiente">&#8250;</button></div>
   </section>
 
-  <section class="block" id="xp">
-    <div class="head">
-      <div><span class="label">Sube de nivel</span><h2>ARXperiencia</h2></div>
-      <p>Cada cuenta suma ARXperiencia (XP) al ganar sorteos, ser campeón o subcampeón de un torneo, o por premios que da el administrador. Mira tu progreso en "Entrar" &gt; tu cuenta.</p>
-    </div>
-    <ol class="xp-list" id="xpTop"></ol>
-    <p class="legend">Niveles: Novato, Aprendiz (50 XP), Competidor (150), Veterano (400), Élite (900) y Leyenda (2000).</p>
-  </section>
-
   <section class="block" id="casino">
     <div class="head">
-      <div><span class="label">Fichas virtuales · sin valor real</span><h2>Casino</h2></div>
-      <p>Ruleta, carrera de caballos, blackjack, tragamonedas y la Arena de batallas. Cada cuenta recibe 500 fichas y +100 al día. Es solo diversión: las fichas no se canjean por nada.</p>
+      <div><span class="label">ARXperiencia · la moneda de la página</span><h2>Casino</h2></div>
+      <p>Mesas compartidas de ruleta, caballos, blackjack y cohete: apuesta contra otros jugadores con tu ARXperiencia, la moneda de la página. También hay tragamonedas y la Arena. Cada cuenta empieza con 500 y recibe +100 al día; los sorteos y torneos también la reparten. No vale dinero real.</p>
     </div>
     <div class="cs-bar" id="csBar"></div>
     <p class="cs-msg" id="csMsg" role="status"></p>
@@ -1052,6 +1061,7 @@
       <button type="button" class="chip" data-g="rul" aria-pressed="true">Ruleta</button>
       <button type="button" class="chip" data-g="hor" aria-pressed="false">Caballos</button>
       <button type="button" class="chip" data-g="bj" aria-pressed="false">Blackjack</button>
+      <button type="button" class="chip" data-g="rk" aria-pressed="false">Cohete</button>
       <button type="button" class="chip" data-g="sl" aria-pressed="false">Tragamonedas</button>
       <button type="button" class="chip" data-g="ar" aria-pressed="false">Arena</button>
     </div>
@@ -1059,12 +1069,13 @@
       <div class="cs-panel" id="csP-rul"></div>
       <div class="cs-panel" id="csP-hor" hidden></div>
       <div class="cs-panel" id="csP-bj" hidden></div>
+      <div class="cs-panel" id="csP-rk" hidden></div>
       <div class="cs-panel" id="csP-sl" hidden></div>
       <div class="cs-panel" id="csP-ar" hidden></div>
     </div>
-    <h3 class="sr-logh">Ranking de fichas</h3>
+    <h3 class="sr-logh">Ranking de ARXperiencia</h3>
     <ol class="xp-list" id="csTop"></ol>
-    <p class="legend">Juego responsable: son fichas de mentira. Los resultados se calculan en tu navegador, así que el casino es de confianza y para divertirse entre amigos.</p>
+    <p class="legend">Juego responsable: la ARXperiencia no vale dinero. Los resultados se calculan en el navegador de cada jugador a partir de una semilla compartida, así que es de confianza y para divertirse entre amigos.</p>
   </section>
 
   <section class="block" id="redes">
@@ -1507,7 +1518,7 @@
     return out;
   }
   function renderTor() {
-    var ended = (INS || []).filter(function (x) { return x.ended; }).map(function (x) { return { name: x.name, game: x.game, champion: x.champion, runner: x.runner }; });
+    var ended = (INS || []).filter(function (x) { return x.ended && !x.sorteo; }).map(function (x) { return { name: x.name, game: x.game, champion: x.champion, runner: x.runner }; });
     var list = TOR.concat(ended);
     $("tors").innerHTML = list.length ? list.map(function (t) {
       return '<article class="tor"><span class="trophy">' + TROPHY + '</span>' + (t.game ? '<span class="pill">' + esc(t.game) + '</span>' : '') +
@@ -1609,9 +1620,9 @@
         n = String(n).trim().slice(0, 30); if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; pl.push(n); }
       });
       var sl = Math.floor(+t.slots); if (!(sl >= 0 && sl <= 999)) sl = 0;
-      out.push({ id: t.id, name: t.name.trim().slice(0, 80), game: String(t.game || "").slice(0, 40), date: String(t.date || "").slice(0, 40), slots: sl, open: t.open !== false, players: pl, ended: !!t.ended, champion: String(t.champion || "").slice(0, 40), runner: String(t.runner || "").slice(0, 40) });
+      out.push({ id: t.id, name: t.name.trim().slice(0, 80), game: String(t.game || "").slice(0, 40), date: String(t.date || "").slice(0, 40), slots: sl, open: t.open !== false, players: pl, ended: !!t.ended, sorteo: !!t.sorteo || t.id === "sorteo", champion: String(t.champion || "").slice(0, 40), runner: String(t.runner || "").slice(0, 40) });
     });
-    if (!ids.sorteo) out.unshift({ id: "sorteo", name: "Sorteo ARX", game: "Sorteos y premios", date: "", slots: 0, open: true, players: [] });
+    if (!ids.sorteo) out.unshift({ id: "sorteo", name: "Sorteo ARX", game: "Sorteos y premios", date: "", slots: 0, open: true, players: [], sorteo: true });
     if (!ids.arx) out.unshift({ id: "arx", name: "ARX Challenge", game: "Torneo propio de ARXteam", date: "", slots: 0, open: true, players: [] });
     return out;
   }
@@ -1701,7 +1712,7 @@
     var nk = {}, nl = [];
     REGS.map(function (r) { return r.nick; }).concat(XP.map(function (x) { return x.n; }), EXTRA.map(function (x) { return x.n; })).forEach(function (n) { if (!nk[n.toLowerCase()]) { nk[n.toLowerCase()] = 1; nl.push(n); } });
     $("admXpNicks").innerHTML = nl.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
-    $("admInsEnd").textContent = it && it.ended ? "Reabrir torneo" : "Terminar torneo";
+    $("admInsEnd").textContent = it && it.ended ? "Finalizado" : "Terminar torneo"; $("admInsEnd").disabled = !!(it && it.ended); $("admInsToggle").disabled = !!(it && it.ended);
     $("admPlyList").innerHTML = PLY.map(function (x, i) {
       return '<li><span>' + esc(x.title) + '</span><button type="button" data-rmy="' + i + '" aria-label="Quitar ' + esc(x.title) + '">Quitar</button></li>';
     }).join("");
@@ -1843,9 +1854,9 @@
     if (!name) { say("Escribe el nombre del torneo."); return; }
     if (!Number.isInteger(sl) || sl < 0 || sl > 999) { say("Los cupos deben ser un número entre 0 y 999."); return; }
     if (INS.length >= 20) { say("Puedes tener hasta 20 torneos con inscripción."); return; }
-    var t = { id: "t" + Date.now().toString(36), name: name.slice(0, 80), game: $("admInsGame").value.trim().slice(0, 40), date: $("admInsDate").value.trim().slice(0, 40), slots: sl, open: true, players: [] };
+    var t = { id: "t" + Date.now().toString(36), name: name.slice(0, 80), game: $("admInsGame").value.trim().slice(0, 40), date: $("admInsDate").value.trim().slice(0, 40), slots: sl, open: true, players: [], sorteo: $("admInsSorteo").checked };
     commit(function () { INS.push(t); }, "Inscripción creada.", "ins").then(function (ok) {
-      if (ok) { $("admInsName").value = ""; $("admInsGame").value = ""; $("admInsDate").value = ""; $("admInsSlots").value = "0"; $("admInsSel").value = t.id; fillAdmin(); }
+      if (ok) { $("admInsName").value = ""; $("admInsGame").value = ""; $("admInsDate").value = ""; $("admInsSlots").value = "0"; $("admInsSorteo").checked = false; $("admInsSel").value = t.id; fillAdmin(); }
     });
   });
   $("admInsMng").addEventListener("submit", function (e) {
@@ -1871,7 +1882,7 @@
   var endArm = 0;
   $("admInsEnd").addEventListener("click", function () {
     var t = curIns(); if (!t) { say("Primero crea un torneo."); return; }
-    if (t.ended) { commit(function () { t.ended = false; }, "Torneo reabierto. La inscripción sigue cerrada hasta que la abras.", "ins"); return; }
+    if (t.ended) { say("Ya terminó. Para otro torneo, crea una inscripción nueva."); return; }
     var b = $("admInsEnd");
     if (Date.now() - endArm > 4000) { endArm = Date.now(); b.textContent = "¿Seguro? Toca otra vez"; setTimeout(function () { if (!t.ended) b.textContent = "Terminar torneo"; }, 4000); return; }
     endArm = 0;
@@ -1897,6 +1908,7 @@
   });
   $("admInsToggle").addEventListener("click", function () {
     var t = curIns(); if (!t) { say("Primero crea un torneo."); return; }
+    if (t.ended) { say("Ese torneo o sorteo ya terminó. Crea una inscripción nueva."); return; }
     commit(function () { t.open = !t.open; }, t.open ? "Inscripción cerrada." : "Inscripción abierta.", "ins");
   });
   $("admInsDel").addEventListener("click", function () {
@@ -2210,10 +2222,9 @@
       $("acctRegsBox").hidden = true; $("acctActBox").hidden = true; $("acctXpBox").hidden = true; return;
     }
     $("acctRegsBox").hidden = false; $("acctActBox").hidden = false; $("acctXpBox").hidden = false;
-    var xe = xpOf(SES.nick) || { p: 0, h: [] }, XL = xpLevel(xe.p);
-    $("acctXp").innerHTML = '<p class="xp-big"><b>' + xe.p + '</b> XP · Nivel ' + XL.lv + ' ' + esc(XL.name) + '</p><div class="bar" aria-hidden="true"><i style="width:' + xpPct(xe.p, XL) + '%"></i></div>' +
-      '<p class="legend">' + (XL.to ? (XL.to - xe.p) + " XP para el siguiente nivel." : "Nivel máximo.") + '</p>' +
-      (xe.h.length ? '<ul class="soclist">' + xe.h.slice(-6).reverse().map(function (e) { return '<li><span>' + esc(e.r) + '</span><span>' + (e.p > 0 ? "+" : "") + e.p + '</span></li>'; }).join("") + '</ul>' : '');
+    var okw = typeof CS !== "undefined" && CS && CS.ok;
+    $("acctXp").innerHTML = '<p class="xp-big"><b>' + (okw ? CS.chips : "…") + '</b> ARXperiencia</p>' +
+      '<p class="legend">Es la moneda de la página: la ganas en sorteos, torneos y jugando en el Casino, y la apuestas allí.' + (okw ? ' Casino: ' + CS.w + ' ganadas · ' + CS.l + ' perdidas.' : '') + '</p>';
     $("acctSince").textContent = SES.since ? "Miembro desde el " + fmtDay(SES.since) : "";
     var mine = REGS.filter(function (r) { return r.uid === SES.uid; });
     $("acctRegs").innerHTML = mine.length ? mine.map(function (r) {
@@ -2447,7 +2458,7 @@
     upd();
   }
 
-  /* ======== ARXperiencia (XP) ======== */
+  /* ======== ARXperiencia: la moneda de la página (billetera en Firestore, se gasta en el Casino) ======== */
   function cleanXp(raw) {
     var out = [], seen = {};
     (Array.isArray(raw) ? raw : []).slice(0, 500).forEach(function (x) {
@@ -2459,36 +2470,32 @@
     });
     return out;
   }
-  function xpOf(nick) { var k = String(nick).toLowerCase(); return XP.filter(function (x) { return x.n.toLowerCase() === k; })[0] || null; }
-  function xpAdd(nick, p, r) {
-    var e = xpOf(nick); if (!e) { e = { n: nick, p: 0, h: [] }; XP.push(e); }
-    e.p = Math.max(0, e.p + p); e.h.push({ p: p, r: String(r).slice(0, 80), d: Date.now() }); if (e.h.length > 30) e.h.shift();
-  }
-  function xpLevel(p) {
-    var L = [0, 50, 150, 400, 900, 2000], N = ["Novato", "Aprendiz", "Competidor", "Veterano", "Élite", "Leyenda"], i = 0;
-    while (i + 1 < L.length && p >= L[i + 1]) i++;
-    return { lv: i + 1, name: N[i], from: L[i], to: i + 1 < L.length ? L[i + 1] : null };
-  }
-  function xpPct(p, L) { return L.to ? Math.max(0, Math.min(100, Math.round((p - L.from) * 100 / (L.to - L.from)))) : 100; }
-  function xpAward(list, msg) {
+  /* el admin (o un sorteo/torneo) acredita ARXperiencia a la billetera de una cuenta, por nick */
+  function walletGive(list, msg) {
     list = list.filter(function (x) { return x[0] && x[1]; });
-    if (!adm.on || !list.length) return Promise.resolve(false);
-    return commit(function () { list.forEach(function (x) { xpAdd(x[0], x[1], x[2]); }); }, msg, "xp");
+    if (!list.length) return Promise.resolve(false);
+    if (!FB.on || !SES || !SES.admin) return Promise.resolve(false);
+    return Promise.all(list.map(function (x) {
+      return fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "casino" }], where: { fieldFilter: { field: { fieldPath: "nick" }, op: "EQUAL", value: { stringValue: x[0] } } }, limit: 1 } }, true).then(function (arr) {
+        var d = (Array.isArray(arr) ? arr : []).filter(function (q) { return q.document; })[0]; if (!d) return false;
+        var wr = { update: { name: d.document.name, fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: "chips", increment: { integerValue: String(Math.floor(x[1])) } }], currentDocument: { exists: true } };
+        return fsReq("POST", ":commit", { writes: [wr] }, true).then(function () { return true; });
+      }).catch(function () { return false; });
+    })).then(function (rs) {
+      var bad = list.filter(function (x, i) { return !rs[i]; }).map(function (x) { return x[0]; });
+      say(bad.length ? "No se pudo dar ARXperiencia a: " + bad.join(", ") + " (necesitan una cuenta que haya entrado al menos una vez)." : (msg || "ARXperiencia entregada."));
+      return !bad.length;
+    });
   }
-  function renderXp() {
-    var top = XP.slice().sort(function (a, b) { return b.p - a.p; }).slice(0, 10);
-    $("xpTop").innerHTML = top.length ? top.map(function (x, i) {
-      var L = xpLevel(x.p);
-      return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(x.n) + '<small>Nv ' + L.lv + ' · ' + L.name + '</small></span><b>' + x.p + ' XP</b><span class="bar" aria-hidden="true"><i style="width:' + xpPct(x.p, L) + '%"></i></span></li>';
-    }).join("") : '<li class="legend">Todavía nadie tiene ARXperiencia. Gana sorteos y torneos para sumar.</li>';
-    if (!$("acct").hidden && SES) paintAcctIn();
-  }
+  function xpAward(list, msg) { return walletGive(list, msg); }
+  function renderXp() { if (!$("acct").hidden && SES && !SES.admin) paintAcctIn(); }
   $("admXpForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var n = $("admXpNick").value.trim().slice(0, 30), p = Number($("admXpAmt").value), r = $("admXpWhy").value.trim().slice(0, 80);
+    var n = $("admXpNick").value.trim().slice(0, 30), p = Number($("admXpAmt").value);
     if (!n) { say("Escribe el nick del jugador."); return; }
     if (!Number.isInteger(p) || p === 0 || Math.abs(p) > 5000) { say("La cantidad debe ser un entero entre -5000 y 5000, distinto de 0."); return; }
-    commit(function () { xpAdd(n, p, r || "Ajuste del admin"); }, n + ": " + (p > 0 ? "+" : "") + p + " ARXperiencia.", "xp").then(function (ok) { if (ok) { $("admXpNick").value = ""; $("admXpAmt").value = ""; $("admXpWhy").value = ""; } });
+    if (!FB.on) { say("Dar ARXperiencia requiere Firebase (cuentas)."); return; }
+    walletGive([[n, p, ""]], n + ": " + (p > 0 ? "+" : "") + p + " ARXperiencia.").then(function (ok) { if (ok) { $("admXpNick").value = ""; $("admXpAmt").value = ""; $("admXpWhy").value = ""; } });
   });
 
   /* ======== Sorteo (ruleta, carrera de autos y zona 2D) ======== */
@@ -2612,6 +2619,7 @@
     var fin = function () {
       SR.busy = false; $("srWheel").classList.remove("spinning"); $("srStageBox").classList.remove("go", "danger");
       $("srRes").innerHTML = "¡Ganó!<b>" + esc(d.winner) + "</b>"; srFxWin(d.winner);
+      if (SR.endIns && adm.on) { var ei = SR.endIns, wn = d.winner; SR.endIns = null; var it3 = INS.filter(function (x) { return x.id === ei; })[0]; if (it3 && !it3.ended) commit(function () { it3.ended = true; it3.open = false; it3.champion = wn; }, "Sorteo terminado: la inscripción se cerró. Crea otra para volver a sortear.", "ins"); }
       if (SR.award && adm.on) { var a = SR.award; SR.award = null; xpAward([[a.n, a.p, a.r]], a.n + " ganó " + a.p + " ARXperiencia."); }
       srUI();
     };
@@ -2679,7 +2687,7 @@
   function renderSorteo() {
     if (SR.busy) return;
     var cur = $("srT").value;
-    $("srT").innerHTML = INS.map(function (t) { return opt(t.id, t.name + " (" + effPlayers(t).length + ")"); }).join("");
+    $("srT").innerHTML = INS.filter(function (t) { return !t.ended; }).map(function (t) { return opt(t.id, t.name + " (" + effPlayers(t).length + ")"); }).join("");
     if (cur && INS.some(function (t) { return t.id === cur; })) $("srT").value = cur;
     if (!SR.cur) {
       srStage(SR.mode);
@@ -2714,7 +2722,7 @@
       d.log = SR.log.concat([{ n: d.n, t: t.id, tn: t.name, mode: "b", w: winner }]).slice(-100);
     }
     SR.pub = true; srUI();
-    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; SR.award = { n: winner, p: 25, r: "Ganó el sorteo " + t.name }; srShow(d, true); },
+    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; SR.award = { n: winner, p: 25, r: "Ganó el sorteo " + t.name }; SR.endIns = t.sorteo ? t.id : null; srShow(d, true); },
       function () { SR.pub = false; $("srRes").textContent = "No se pudo publicar el sorteo. Revisa tu sesión de administrador."; srUI(); });
   }
   function srResetAll() {
@@ -2864,16 +2872,18 @@
     new IntersectionObserver(function (es) { SRP.inView = es[0].isIntersecting; }, { rootMargin: "200px" }).observe($("sorteo"));
   } else SRP.inView = true;
   renderSorteo(); srPoll();
-  carousel($("carMedia"), true); carousel($("carLog"), false);
+  carousel($("carMedia"), true); carousel($("carLog"), false); carousel($("carRoster"), false);
   renderXp();
 
-  /* ======== Casino (fichas virtuales, sin valor real) ======== */
-  var CS = { tab: "rul", chips: 500, w: 0, l: 0, d: "", ok: false, loading: false, err: "", uid: "", bet: 25, busy: false, q: Promise.resolve(), rot: 0, rb: null, hp: -1, bj: null, tt: 0, built: false, hist: [] };
+  /* ======== Casino y ARXperiencia (la moneda de la página) ======== */
+  var CS = { tab: "rul", chips: 500, w: 0, l: 0, d: "", dc: 0, dw: 0, dl: 0, dd: false, ok: false, loading: false, err: "", uid: "", bet: 25, q: Promise.resolve(), fl: 0, built: false, hist: [], rb: null, hp: -1, rot: 0, tt: 0 };
   var CS_BETS = [10, 25, 50, 100, 200];
   var iv = function (n) { return { integerValue: String(Math.max(0, Math.floor(+n || 0))) }; };
+  var iz = function (n) { return { integerValue: String(Math.floor(+n || 0)) }; };
   function csToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function csCan() { return !FB.on || !!(SES && !SES.admin); }
-  function csMsg(t) { var m = $("csMsg"); if (!m) return; m.textContent = t || ""; clearTimeout(CS.mt); if (t) CS.mt = setTimeout(function () { m.textContent = ""; }, 6000); }
+  function csMsg(t) { var m = $("csMsg"); if (!m) return; m.textContent = t || ""; clearTimeout(CS.mt); if (t) CS.mt = setTimeout(function () { m.textContent = ""; }, 7000); }
+  function csDocName(uid) { return "projects/" + FIREBASE.projectId + "/databases/(default)/documents/casino/" + uid; }
   function csLoad() {
     if (!FB.on || !SES || SES.admin || CS.loading || CS.ok) return;
     var uid = SES.uid, nick = SES.nick; CS.loading = true; CS.err = "";
@@ -2884,44 +2894,60 @@
       }).then(function (c) {
         if (!SES || SES.uid !== uid) return;
         CS.chips = c.chips | 0; CS.w = c.w | 0; CS.l = c.l | 0; CS.d = c.d || ""; CS.ok = true;
-      }, function () { CS.err = "No se pudo cargar tu cuenta del casino. Revisa las reglas de Firestore (guía)."; })
-      .then(function () { CS.loading = false; csUI(); csTop(); });
+      }, function () { CS.err = "No se pudo cargar tu ARXperiencia. Revisa las reglas de Firestore (guía)."; })
+      .then(function () { CS.loading = false; csUI(); csTop(); if (CS.ok) mpRecover(); if (!$("acct").hidden && SES) paintAcctIn(); });
   }
-  function csSave() {
+  /* envía solo las diferencias (incrementos), así no pisa lo que el admin o el sorteo te hayan dado */
+  function csFlush() {
     if (!FB.on || !SES || SES.admin || !CS.ok) return Promise.resolve();
     var uid = SES.uid;
     var run = function () {
-      var wr = { update: { name: "projects/" + FIREBASE.projectId + "/databases/(default)/documents/casino/" + uid, fields: { chips: iv(CS.chips), w: iv(CS.w), l: iv(CS.l), d: sv(CS.d) } },
-        updateMask: { fieldPaths: ["chips", "w", "l", "d"] }, updateTransforms: [{ fieldPath: "at", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: true } };
-      return fsReq("POST", ":commit", { writes: [wr] }, true);
+      var dc = CS.dc, dw = CS.dw, dl = CS.dl, dd = CS.dd;
+      if (!dc && !dw && !dl && !dd) return Promise.resolve();
+      CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.fl++;
+      var tr = [];
+      if (dc) tr.push({ fieldPath: "chips", increment: iz(dc) });
+      if (dw) tr.push({ fieldPath: "w", increment: iz(dw) });
+      if (dl) tr.push({ fieldPath: "l", increment: iz(dl) });
+      tr.push({ fieldPath: "at", setToServerValue: "REQUEST_TIME" });
+      var wr = { update: { name: csDocName(uid), fields: dd ? { d: sv(CS.d) } : {} }, updateMask: { fieldPaths: dd ? ["d"] : [] }, updateTransforms: tr, currentDocument: { exists: true } };
+      return fsReq("POST", ":commit", { writes: [wr] }, true).then(function () { CS.fl--; }, function (e) { CS.fl--; CS.dc += dc; CS.dw += dw; CS.dl += dl; if (dd) CS.dd = true; throw e; });
     };
     CS.q = CS.q.then(run, run);
     return CS.q;
   }
-  /* cobra la apuesta y la guarda ANTES de resolver el juego */
+  /* cobra la apuesta y la guarda ANTES de jugar */
   function csPay(amt) {
-    if (CS.busy) return Promise.resolve(false);
     if (!csCan() || !CS.ok) { csMsg("Entra con tu cuenta para jugar."); return Promise.resolve(false); }
-    if (amt > CS.chips) { csMsg("No tienes suficientes fichas."); return Promise.resolve(false); }
-    CS.busy = true; CS.chips -= amt; csUI();
-    return csSave().then(function () { return true; }, function () { CS.chips += amt; CS.busy = false; csMsg("No se pudo guardar la apuesta. Inténtalo de nuevo."); csUI(); return false; });
+    if (amt > CS.chips) { csMsg("No tienes suficiente ARXperiencia."); return Promise.resolve(false); }
+    CS.chips -= amt; CS.dc -= amt; csUI();
+    if (!FB.on) return Promise.resolve(true);
+    return csFlush().then(function () { return true; }, function () { CS.chips += amt; CS.dc += amt; csUI(); csMsg("No se pudo guardar la apuesta. Inténtalo de nuevo."); return false; });
   }
-  function csEnd(total, out) { /* out: w | l | p */
-    CS.chips += total; if (out === "w") CS.w++; else if (out === "l") CS.l++;
-    CS.busy = false; csUI(); csSave().catch(function () { csMsg("No se pudo guardar el resultado; se reintentará en la próxima jugada."); }); csTopSoon();
+  function csAward(n, out) { /* out: w | l | p */
+    CS.chips += n; CS.dc += n; if (out === "w") { CS.w++; CS.dw++; } else if (out === "l") { CS.l++; CS.dl++; }
+    csUI(); csFlush().catch(function () { csMsg("No se pudo guardar; se reintentará en la próxima jugada."); }); csTopSoon();
   }
-  function csAward(n, out) { CS.chips += n; if (out === "w") CS.w++; else if (out === "l") CS.l++; csUI(); csSave().catch(function () {}); csTopSoon(); }
   function csClaim() {
-    if (CS.busy || CS.d === csToday() || !CS.ok) return;
-    var prev = CS.d; CS.busy = true; CS.chips += 100; CS.d = csToday(); csUI();
-    csSave().then(function () { CS.busy = false; csMsg("+100 fichas diarias."); csUI(); }, function () { CS.chips -= 100; CS.d = prev; CS.busy = false; csMsg("No se pudo reclamar."); csUI(); });
+    if (CS.d === csToday() || !CS.ok) return;
+    CS.chips += 100; CS.dc += 100; CS.d = csToday(); CS.dd = true; csUI();
+    csFlush().then(function () { csMsg("+100 ARXperiencia diarios."); }, function () { csMsg("No se pudo reclamar; se reintentará."); });
   }
+  function csSync() {
+    if (!FB.on || !SES || SES.admin || !CS.ok || document.hidden || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd) return;
+    var uid = SES.uid;
+    fsReq("GET", "/casino/" + encodeURIComponent(uid), null, false).then(function (d) {
+      var c = dec(d); if (!SES || SES.uid !== uid || CS.fl || CS.dc || CS.dw || CS.dl || CS.dd) return;
+      if ((c.chips | 0) !== CS.chips) { CS.chips = c.chips | 0; CS.w = c.w | 0; CS.l = c.l | 0; csUI(); if (!$("acct").hidden) paintAcctIn(); }
+    }, function () {});
+  }
+  setInterval(csSync, 30000);
   function csTop() {
     if (!FB.on) { $("csTop").innerHTML = '<li class="legend">El ranking se activa al conectar Firebase.</li>'; return; }
     fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "casino" }], orderBy: [{ field: { fieldPath: "chips" }, direction: "DESCENDING" }], limit: 10 } }, false).then(function (arr) {
       var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); });
       $("csTop").innerHTML = rows.length ? rows.map(function (r, i) {
-        return '<li class="xp-r"><span class="xp-pos">' + (i + 1) + '</span><span class="xp-n"><b>' + esc(r.nick || "?") + '</b><small>' + (r.w | 0) + ' ganadas · ' + (r.l | 0) + ' perdidas</small></span><span class="xp-p"><b>' + (r.chips | 0) + '</b> fichas</span></li>';
+        return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(r.nick || "?") + '<small>' + (r.w | 0) + ' ganadas · ' + (r.l | 0) + ' perdidas</small></span><b>' + (r.chips | 0) + ' XP</b></li>';
       }).join("") : '<li class="legend">Aún no hay jugadores. ¡Sé el primero!</li>';
     }, function () {});
   }
@@ -2930,26 +2956,25 @@
   function csUI() {
     if (!$("csBar")) return;
     var uid = FB.on && SES ? SES.uid : "";
-    if (uid !== CS.uid) { CS.uid = uid; CS.ok = false; CS.chips = 500; CS.w = 0; CS.l = 0; CS.d = ""; CS.err = ""; CS.busy = false; CS.bj = null; arStopAll(); }
-    var bar = $("csBar"), note = "";
-    if (!FB.on) { if (!CS.ok) { CS.ok = true; } }
-    else if (!SES) note = '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para recibir 500 fichas y jugar.';
-    else if (SES.admin) note = "El administrador no juega: entra con una cuenta de jugador.";
+    if (uid !== CS.uid) { CS.uid = uid; CS.ok = false; CS.chips = 500; CS.w = 0; CS.l = 0; CS.d = ""; CS.dc = CS.dw = CS.dl = 0; CS.dd = false; CS.err = ""; mpReset(); arStopAll(); }
+    var bar = $("csBar"), note = "", adm2 = FB.on && SES && SES.admin;
+    if (!FB.on) { CS.ok = true; }
+    else if (!SES) note = '<button type="button" class="linkbtn" data-login="1">Entra o crea una cuenta</button> para recibir 500 ARXperiencia y jugar.';
+    else if (adm2) note = "Modo administrador: puedes iniciar rondas, pero no jugar. Entra con una cuenta de jugador para apostar.";
     else if (CS.err) note = esc(CS.err);
-    else if (!CS.ok) { note = "Cargando tu cuenta…"; csLoad(); }
-    $("csGames").classList.toggle("off", !!note);
-    if (note) { bar.innerHTML = '<p class="cs-note">' + note + '</p>'; return; }
+    else if (!CS.ok) { note = "Cargando tu ARXperiencia…"; csLoad(); }
+    $("csGames").classList.toggle("off", !!note && !adm2);
+    if (note) { bar.innerHTML = '<p class="cs-note">' + note + '</p>'; mpButtons(); return; }
     var can = CS.d !== csToday();
-    bar.innerHTML = '<div class="cs-bal"><span>Fichas</span><b id="csChips">' + CS.chips + '</b></div>' +
+    bar.innerHTML = '<div class="cs-bal"><span>ARXperiencia</span><b id="csChips">' + CS.chips + '</b></div>' +
       '<div class="cs-bets" role="group" aria-label="Apuesta">' + CS_BETS.map(function (b) { return '<button type="button" class="chip" data-bet="' + b + '" aria-pressed="' + (b === CS.bet) + '">' + b + '</button>'; }).join("") + '</div>' +
-      (FB.on ? '<button type="button" class="chip" data-claim="1"' + (can && !CS.busy ? "" : " disabled") + '>' + (can ? "Reclamar +100 diarias" : "Diarias reclamadas") + '</button>' : "") +
+      (FB.on ? '<button type="button" class="chip" data-claim="1"' + (can ? "" : " disabled") + '>' + (can ? "Reclamar +100 diarios" : "Diarios reclamados") + '</button>' : "") +
       '<span class="cs-wl">' + CS.w + 'G · ' + CS.l + 'P</span>';
     Array.prototype.forEach.call(document.querySelectorAll(".cs-bl"), function (e) { e.textContent = CS.bet; });
-    var dis = CS.busy;
-    ["rulGo", "horGo", "bjGo", "slGo"].forEach(function (id) { var b = $(id); if (b) b.disabled = dis; });
+    mpButtons();
   }
   $("csBar").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-bet]"); if (b) { if (!CS.busy) { CS.bet = +b.getAttribute("data-bet"); csUI(); } return; }
+    var b = e.target.closest("[data-bet]"); if (b) { CS.bet = +b.getAttribute("data-bet"); csUI(); return; }
     if (e.target.closest("[data-claim]")) csClaim();
     if (e.target.closest("[data-login]")) openAcct("in", "");
   });
@@ -2960,8 +2985,243 @@
     Array.prototype.forEach.call($("csTabs").querySelectorAll("[data-g]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-g") === CS.tab ? "true" : "false"); });
     Array.prototype.forEach.call(document.querySelectorAll(".cs-panel"), function (p) { p.hidden = p.id !== "csP-" + CS.tab; });
     if (CS.tab === "ar") arEnter(); else arLeave();
+    if (RD[CS.tab]) { mpPoll(true); mpRender(CS.tab); }
   }
 
+  /* ======== Rondas compartidas (ruleta, caballos, blackjack, cohete) ======== */
+  /* Hay una ronda por juego (doc rounds/<juego>). La primera apuesta abre la ronda y arranca la cuenta de 30 s;
+     el admin también puede abrirla. El resultado sale de una semilla (juego + nº de ronda + hora del servidor),
+     así todos los jugadores ven el mismo resultado y cada uno cobra lo suyo. */
+  var RD = { rul: { bet: 30, run: 8, cyc: 50, name: "Ruleta" }, hor: { bet: 30, run: 11, cyc: 56, name: "Caballos" }, bj: { bet: 30, run: 45, cyc: 90, name: "Blackjack" }, rk: { bet: 30, run: 0, cyc: 72, name: "Cohete" } };
+  var MP = { skew: 0, S: {}, loc: {}, on: false, pt: 0, tk: 0, ctx: {}, done: {} };
+  function mpS(g) { return MP.S[g] || (MP.S[g] = { round: null, bets: [], my: null, anim: "", last: "", co: 0, note: "" }); }
+  function mpReset() { MP.S = {}; }
+  function mpNow() { return Date.now() + MP.skew; }
+  function mpQuery(sq) {
+    return fsReq("POST", ":runQuery", { structuredQuery: sq }, false).then(function (arr) {
+      arr = Array.isArray(arr) ? arr : [];
+      if (arr[0] && arr[0].readTime) { var t = Date.parse(arr[0].readTime); if (isFinite(t)) MP.skew = t - Date.now(); }
+      return arr.filter(function (x) { return x.document; }).map(function (x) { var o = dec(x.document); o.ut = x.document.updateTime || ""; return o; });
+    });
+  }
+  var mpEq = function (f, v) { return { fieldFilter: { field: { fieldPath: f }, op: "EQUAL", value: { stringValue: v } } }; };
+  function mpRes(g, seed) {
+    var rg = srRng(seed), u;
+    if (g === "rul") return { n: Math.floor(rg() * 37) };
+    if (g === "hor") {
+      u = rg; var x = u(), acc = 0, w = HORSES.length - 1;
+      for (var i = 0; i < HORSES.length; i++) { acc += HORSES[i].p; if (x < acc) { w = i; break; } }
+      return { w: w, dur: HORSES.map(function (h, j) { return j === w ? 8 : 8.6 + rg() * 2.2; }) };
+    }
+    if (g === "rk") { u = rg(); var cr = Math.max(100, Math.min(20000, Math.floor(96 / (1 - u)))); return { crash: cr, tc: cr > 100 ? Math.log(cr / 100) / 0.18 : 0 }; }
+    return {};
+  }
+  function mpCtx(g, ns, ra) {
+    var k = g + ":" + ns + ":" + ra; if (MP.ctx[k]) return MP.ctx[k];
+    var seed = srHash(k); return (MP.ctx[k] = { seed: seed, res: mpRes(g, seed) });
+  }
+  function mpPhase(g) {
+    var S = mpS(g), r = S.round; if (!r) return { p: "none" };
+    var c = RD[g], e = (mpNow() - r.at) / 1000, ctx = mpCtx(g, r.ns, r.atIso);
+    if (e < c.bet) return { p: "bet", left: c.bet - e, e: e };
+    var re = c.bet + (g === "rk" ? ctx.res.tc : c.run);
+    if (e < re) return { p: g === "bj" ? "play" : "run", left: re - e, e: e };
+    if (e < c.cyc) return { p: "done", left: c.cyc - e, e: e };
+    return { p: "idle", e: e };
+  }
+  function mpLoad(g) {
+    var S = mpS(g); S.loaded = true;
+    if (!FB.on) {
+      var L = MP.loc[g]; S.round = L ? { n: L.n, ns: L.ns, at: L.at, atIso: new Date(L.at).toISOString(), ut: "" } : null;
+      S.bets = L ? L.bets.slice() : []; S.my = S.bets.filter(function (b) { return b.uid === "me"; })[0] || null; return Promise.resolve();
+    }
+    return mpQuery({ from: [{ collectionId: "rounds" }], where: mpEq("g", g), limit: 1 }).then(function (rows) {
+      var d = rows[0];
+      if (!d) { S.round = null; S.bets = []; S.my = null; return; }
+      var at = Date.parse(d.at); if (!isFinite(at)) return;
+      var nr = { n: d.n | 0, ns: String(d.ns), at: at, atIso: d.at, ut: d.ut };
+      if (!S.round || S.round.ns !== nr.ns) { S.my = null; S.co = 0; S.bets = []; }
+      S.round = nr;
+      if ((mpNow() - at) / 1000 > RD[g].cyc + 5) { S.bets = []; S.my = null; return; }
+      return mpQuery({ from: [{ collectionId: "bets" }], where: mpEq("rk", g + "_" + nr.ns), limit: 60 }).then(function (bs) {
+        var me = SES ? SES.uid : "";
+        S.bets = bs; S.my = bs.filter(function (b) { return b.uid === me; })[0] || S.my;
+      });
+    });
+  }
+  function mpOpen(g) {
+    var S = mpS(g);
+    if (!FB.on) { var n = (MP.loc[g] ? MP.loc[g].n : 0) + 1; MP.loc[g] = { n: n, ns: String(n), at: Date.now(), bets: [] }; return mpLoad(g); }
+    var nn = (S.round ? S.round.n : 0) + 1;
+    var wr = { update: { name: "projects/" + FIREBASE.projectId + "/databases/(default)/documents/rounds/" + g, fields: { g: sv(g), n: iz(nn), ns: sv(String(nn)) } }, updateTransforms: [{ fieldPath: "at", setToServerValue: "REQUEST_TIME" }] };
+    wr.currentDocument = S.round && S.round.ut ? { updateTime: S.round.ut } : (S.round ? { exists: true } : { exists: false });
+    return fsReq("POST", ":commit", { writes: [wr] }, true).then(function () { return mpLoad(g); }, function (e) {
+      return mpLoad(g).then(function () { if (mpPhase(g).p !== "bet") throw e; });
+    });
+  }
+  function mpPlace(g, pick) {
+    var S = mpS(g), amt = CS.bet, r = S.round;
+    return csPay(amt).then(function (ok) {
+      if (!ok) return;
+      var b = { g: g, n: r.ns, rk: g + "_" + r.ns, uid: FB.on ? SES.uid : "me", nick: FB.on ? SES.nick : "Tú", bet: amt, pick: String(pick), ra: r.atIso, paid: false, out: 0, co: 0, hand: "" };
+      var fin = function () { S.my = b; S.bets = S.bets.filter(function (x) { return x.uid !== b.uid; }).concat([b]); mpRender(g); };
+      if (!FB.on) { MP.loc[g].bets.push(b); fin(); return; }
+      return fsCreate("bets/" + g + "_" + r.ns + "_" + SES.uid, { g: sv(g), n: sv(r.ns), rk: sv(b.rk), uid: sv(b.uid), nick: sv(b.nick), bet: iv(amt), pick: sv(b.pick), ra: sv(b.ra), paid: { booleanValue: false }, out: iv(0), co: iv(0), hand: sv("") }, "at").then(fin, function () {
+        CS.chips += amt; CS.dc += amt; csUI(); csFlush().catch(function () {}); csMsg("No se pudo registrar la apuesta (la ronda pudo cerrarse). Se te devolvió.");
+      });
+    });
+  }
+  function mpBet(g, pick) {
+    if (!csCan() || !CS.ok) { csMsg(FB.on && !SES ? "Entra con tu cuenta para apostar." : "Cargando…"); return; }
+    var S = mpS(g), ph = mpPhase(g);
+    if (FB.on && !S.loaded) { mpLoad(g).then(function () { mpBet(g, pick); }, function () { csMsg("No se pudo conectar con la mesa."); }); return; }
+    if (S.my && ph.p !== "idle" && ph.p !== "none") { csMsg("Ya apostaste en esta ronda."); return; }
+    if (pick == null || pick === "") { csMsg(g === "hor" ? "Elige un caballo." : "Elige tu apuesta."); return; }
+    if (CS.bet > CS.chips) { csMsg("No tienes suficiente ARXperiencia."); return; }
+    if (ph.p === "bet") { mpPlace(g, pick); return; }
+    if (ph.p === "none" || ph.p === "idle") { mpOpen(g).then(function () { if (mpPhase(g).p === "bet") mpPlace(g, pick); }, function () { csMsg("No se pudo abrir la ronda. Revisa las reglas de Firestore."); }); return; }
+    csMsg("La ronda ya empezó. La próxima se abre en " + Math.ceil(RD[g].cyc - ph.e) + " s.");
+  }
+  function mpPatchBet(b, fields) {
+    Object.keys(fields).forEach(function (k) { b[k] = fields[k].stringValue != null ? fields[k].stringValue : fields[k].booleanValue != null ? fields[k].booleanValue : +fields[k].integerValue; });
+    if (!FB.on) return Promise.resolve();
+    var wr = { update: { name: "projects/" + FIREBASE.projectId + "/databases/(default)/documents/bets/" + b.g + "_" + b.n + "_" + b.uid, fields: fields }, updateMask: { fieldPaths: Object.keys(fields) }, currentDocument: { exists: true } };
+    return fsReq("POST", ":commit", { writes: [wr] }, true);
+  }
+  /* cuánto cobra una apuesta (se puede calcular para cualquier jugador) */
+  function bjShoe(seed, key) {
+    var d = []; BJ_S.forEach(function (s) { BJ_R.forEach(function (r) { d.push({ r: r, s: s }); }); });
+    var rg = srRng((seed ^ srHash(key)) >>> 0);
+    for (var i = d.length - 1; i > 0; i--) { var j = Math.floor(rg() * (i + 1)), x = d[i]; d[i] = d[j]; d[j] = x; }
+    return d;
+  }
+  function bjEval(seed, uid, acts, bet) {
+    var sh = bjShoe(seed, uid), ds = bjShoe(seed, "dealer"), pi = 2, di = 2, p = [sh[0], sh[1]], d = [ds[0], ds[1]], dbl = false, fin = bjVal(p) === 21;
+    for (var i = 0; i < acts.length && !fin; i++) {
+      var a = acts.charAt(i);
+      if (a === "h") { p.push(sh[pi++]); if (bjVal(p) >= 21) fin = true; } else if (a === "d") { p.push(sh[pi++]); dbl = true; fin = true; } else if (a === "s") fin = true;
+    }
+    var nat = p.length === 2 && bjVal(p) === 21 && acts.indexOf("d") < 0, full = d.slice();
+    while (bjVal(full) < 17) full.push(ds[di++]);
+    var pv = bjVal(p), dv = bjVal(full), dn = full.length === 2 && dv === 21, tot = bet * (dbl ? 2 : 1), pay, res;
+    if (nat) { pay = dn ? bet : Math.floor(bet * 2.5); res = dn ? "Empate (blackjack)" : "¡Blackjack!"; }
+    else if (pv > 21) { pay = 0; res = "Se pasa (" + pv + ")"; }
+    else if (dn) { pay = 0; res = "Crupier blackjack"; }
+    else if (dv > 21) { pay = tot * 2; res = "Crupier se pasa"; }
+    else if (pv > dv) { pay = tot * 2; res = "Gana " + pv + " a " + dv; }
+    else if (pv === dv) { pay = tot; res = "Empate " + pv; }
+    else { pay = 0; res = "Pierde " + pv + " a " + dv; }
+    return { p: p, d: d, full: full, pv: pv, dv: dv, fin: fin, dbl: dbl, tot: tot, pay: pay, res: res, nat: nat };
+  }
+  function rulPickMult(n, pick) { return pick.charAt(0) === "n" && pick.length > 1 && /^n\d+$/.test(pick) ? rulMult(n, { k: "num", n: +pick.slice(1) }) : rulMult(n, { k: pick }); }
+  function mpPay(b) {
+    var g = b.g, c = mpCtx(g, b.n, b.ra), r = c.res, tot = b.bet, pay = 0, txt = "";
+    if (g === "rul") { pay = b.bet * rulPickMult(r.n, b.pick); }
+    else if (g === "hor") { pay = +b.pick === r.w ? Math.floor(b.bet * horMult(HORSES[r.w])) : 0; }
+    else if (g === "rk") { var co = b.co | 0; pay = co >= 101 && co <= r.crash ? Math.floor(b.bet * co / 100) : 0; txt = co >= 101 ? "retiró a " + (co / 100).toFixed(2) + "×" : "no retiró"; }
+    else if (g === "bj") { var ev = bjEval(c.seed, b.uid, b.hand || "", b.bet); pay = ev.pay; tot = ev.tot; txt = ev.res; }
+    return { pay: pay, tot: tot, txt: txt };
+  }
+  function mpPickLabel(b) {
+    if (b.g === "rul") { var k = RUL_B.filter(function (x) { return x[0] === b.pick; })[0]; return k ? k[1].replace(/ ×\d$/, "") : "Nº " + b.pick.slice(1); }
+    if (b.g === "hor") { var h = HORSES[+b.pick]; return h ? h.n : "?"; }
+    if (b.g === "rk") return b.co > 100 ? "retirado " + (b.co / 100).toFixed(2) + "×" : "en vuelo";
+    return "mano";
+  }
+  /* cobro de una ronda terminada: primero se marca pagada, luego se acredita (nunca se cobra dos veces) */
+  function mpSettleBet(b, quiet) {
+    if (!b || b.paid || b._settling) return;
+    var dk = b.g + "_" + b.n + "_" + b.uid; if (MP.done[dk]) return; MP.done[dk] = 1;
+    b._settling = true;
+    var r = mpPay(b), delta = r.pay - r.tot;
+    mpPatchBet(b, { paid: { booleanValue: true }, out: iv(r.pay) }).then(function () {
+      csAward(r.pay, r.pay > r.tot ? "w" : r.pay === r.tot ? "p" : "l");
+      if (!quiet) csMsg(RD[b.g].name + ": " + (r.pay > r.tot ? "¡ganaste +" + delta + " ARXperiencia!" : r.pay === r.tot ? "empate, recuperas tu apuesta." : "perdiste " + r.tot + "."));
+      if (r.pay > r.tot) csBurst($("csP-" + b.g));
+    }, function () { b._settling = false; delete MP.done[dk]; });
+  }
+  function mpSettle(g) {
+    var S = mpS(g), p = mpPhase(g).p;
+    if (S.my && !S.my.paid && (p === "done" || p === "idle")) mpSettleBet(S.my, false);
+  }
+  /* al volver a entrar: cobra apuestas de rondas que terminaron mientras no estabas */
+  function mpRecover() {
+    if (!FB.on || !SES || SES.admin) return;
+    mpQuery({ from: [{ collectionId: "bets" }], where: { compositeFilter: { op: "AND", filters: [mpEq("uid", SES.uid), { fieldFilter: { field: { fieldPath: "paid" }, op: "EQUAL", value: { booleanValue: false } } }] } }, limit: 20 }).then(function (rows) {
+      rows.forEach(function (b) {
+        if (!RD[b.g]) return; var at = Date.parse(b.ra); if (!isFinite(at)) return;
+        if ((mpNow() - at) / 1000 > RD[b.g].cyc) mpSettleBet(b, false);
+      });
+    }, function () {});
+  }
+  /* --- pintado de cada ronda --- */
+  var MP_PH = { bet: "Apuestas abiertas", run: "En juego", play: "Se juega la mano", done: "Resultado", idle: "", none: "" };
+  function mpButtons() {
+    ["rul", "hor", "bj", "rk"].forEach(function (g) {
+      var ph = mpPhase(g), b = $(g + "Go"), a = $("mpA_" + g), can = csCan() && CS.ok;
+      if (b) {
+        var open = ph.p === "bet" || ph.p === "none" || ph.p === "idle";
+        b.disabled = !can || !open || !!mpS(g).my && ph.p === "bet";
+        b.textContent = !can ? "Entra para apostar" : mpS(g).my && ph.p === "bet" ? "Apuesta hecha" : open ? "Apostar " + CS.bet + " XP" + (ph.p === "bet" ? "" : " y abrir ronda") : "Ronda en curso…";
+      }
+      if (a) { a.hidden = !(FB.on && SES && SES.admin); a.disabled = !(ph.p === "none" || ph.p === "idle" || ph.p === "done"); }
+    });
+  }
+  function mpRows(g) {
+    var S = mpS(g), ph = mpPhase(g), done = ph.p === "done" || ph.p === "idle", me = FB.on && SES ? SES.uid : "me";
+    if (!S.round || !S.bets.length) return '<li class="legend">Nadie ha apostado en esta ronda.</li>';
+    return S.bets.slice().sort(function (a, b) { return b.bet - a.bet; }).map(function (b) {
+      var tail = "";
+      if (done) { var r = mpPay(b), d = r.pay - r.tot; tail = '<em class="' + (d > 0 ? "win" : d < 0 ? "lose" : "") + '">' + (d > 0 ? "+" : "") + d + '</em>' + (r.txt ? '<small>' + esc(r.txt) + '</small>' : ""); }
+      else if (g === "bj") { tail = "<small>" + (b.hand && /[sd]$/.test(b.hand) ? "plantado" : "jugando") + "</small>"; }
+      return '<li' + (b.uid === me ? ' class="me"' : '') + '><b>' + esc(b.nick) + '</b><span>' + esc(mpPickLabel(b)) + '</span><span>' + b.bet + ' XP</span>' + tail + '</li>';
+    }).join("");
+  }
+  function mpRender(g) {
+    if (!$("mpT_" + g)) return;
+    var S = mpS(g), ph = mpPhase(g);
+    $("mpT_" + g).textContent = S.round && ph.p !== "idle" ? "Ronda #" + S.round.ns + " · " + MP_PH[ph.p] : "Sin ronda activa";
+    $("mpL_" + g).innerHTML = mpRows(g);
+    mpButtons(); mpTick(true);
+    if (g === "bj") bjRender();
+  }
+  function mpCd(g) {
+    var ph = mpPhase(g), el = $("mpC_" + g); if (!el) return;
+    var t = ph.p === "bet" ? "Cierran apuestas en " + Math.ceil(ph.left) + " s" : ph.p === "run" ? (g === "rk" ? "¡Despegó!" : "¡En marcha!") : ph.p === "play" ? "Te quedan " + Math.ceil(ph.left) + " s para jugar tu mano" : ph.p === "done" ? "Próxima ronda en " + Math.max(0, Math.ceil(RD[g].cyc - ph.e)) + " s" : "La primera apuesta abre la ronda (30 s para que se sumen más jugadores)";
+    el.textContent = t; el.classList.toggle("hot", ph.p === "bet" && ph.left < 8);
+  }
+  function mpTick(force) {
+    var g = CS.tab; if (!RD[g] || !$("mpT_" + g)) return;
+    var S = mpS(g), ph = mpPhase(g), key = S.round ? S.round.ns + ":" + ph.p : "none";
+    mpCd(g);
+    if (key !== S.last || force) {
+      var changed = key !== S.last; S.last = key;
+      if (changed) {
+        mpButtons();
+        $("mpT_" + g).textContent = S.round && ph.p !== "idle" ? "Ronda #" + S.round.ns + " · " + MP_PH[ph.p] : "Sin ronda activa";
+        if (ph.p === "done" || ph.p === "play") mpLoad(g).then(function () { mpSettle(g); mpRender(g); });
+        else $("mpL_" + g).innerHTML = mpRows(g);
+        if (ph.p === "done") mpSettle(g);
+      }
+      mpVis(g, ph, changed);
+    } else if (g === "rk" && ph.p === "run") mpVis(g, ph, false);
+    else if (g === "bj" && ph.p === "play") bjCountdown();
+  }
+  function mpVis(g, ph, changed) {
+    var S = mpS(g);
+    if (g === "rul") rulVis(S, ph);
+    else if (g === "hor") horVis(S, ph);
+    else if (g === "rk") rkVis(S, ph);
+    else if (g === "bj") bjRender();
+  }
+  function mpPoll(now) {
+    clearTimeout(MP.pt);
+    if (!MP.on || !RD[CS.tab]) { MP.pt = setTimeout(mpPoll, 5000); return; }
+    var g = CS.tab;
+    mpLoad(g).then(function () { mpSettle(g); mpRender(g); }).catch(function () {}).then(function () {
+      var p = mpPhase(g).p; MP.pt = setTimeout(mpPoll, document.hidden ? 15000 : (p === "none" || p === "idle" ? 6000 : p === "run" && g === "rk" ? 2500 : 4000));
+    });
+  }
   /* --- Ruleta --- */
   var RUL_ORD = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
   var RUL_RED = { 1: 1, 3: 1, 5: 1, 7: 1, 9: 1, 12: 1, 14: 1, 16: 1, 18: 1, 19: 1, 21: 1, 23: 1, 25: 1, 27: 1, 30: 1, 32: 1, 34: 1, 36: 1 };
@@ -2986,119 +3246,128 @@
     c.fillStyle = "#d9b44a"; c.font = "900 15px sans-serif"; c.textAlign = "center"; c.fillText("ARX", R, R + 5);
   }
   function rulOpts() {
-    $("rulOpts").innerHTML = RUL_B.map(function (b) { return '<button type="button" class="chip" data-rk="' + b[0] + '" aria-pressed="' + (!!CS.rb && CS.rb.k === b[0]) + '">' + b[1] + '</button>'; }).join("");
-    var h = ""; for (var i = 0; i <= 36; i++) h += '<button type="button" class="cs-n ' + (i === 0 ? "z" : RUL_RED[i] ? "r" : "b") + '" data-rn="' + i + '" aria-pressed="' + (!!CS.rb && CS.rb.k === "num" && CS.rb.n === i) + '">' + i + '</button>';
+    $("rulOpts").innerHTML = RUL_B.map(function (b) { return '<button type="button" class="chip" data-rk="' + b[0] + '" aria-pressed="' + (!!CS.rb && CS.rb === b[0]) + '">' + b[1] + '</button>'; }).join("");
+    var h = ""; for (var i = 0; i <= 36; i++) h += '<button type="button" class="cs-n ' + (i === 0 ? "z" : RUL_RED[i] ? "r" : "b") + '" data-rn="' + i + '" aria-pressed="' + (CS.rb === "n" + i) + '">' + i + '</button>';
     $("rulNums").innerHTML = h;
   }
-  function rulSpin() {
-    if (!CS.rb) { csMsg("Elige primero una apuesta."); return; }
-    var b = { k: CS.rb.k, n: CS.rb.n }, amt = CS.bet;
-    csPay(amt).then(function (ok) {
-      if (!ok) return;
-      var n = rnd(37), i = RUL_ORD.indexOf(n), c = (i + 0.5) * 360 / 37, cur = CS.rot % 360;
-      CS.rot += 360 * 5 + (((360 - c) - cur) % 360 + 360) % 360;
-      var cv = $("rulCv"); cv.style.transition = "transform 4.6s cubic-bezier(0.12, 0.6, 0.1, 1)"; cv.style.transform = "rotate(" + CS.rot + "deg)";
-      $("rulRes").textContent = "Girando…"; $("rulN").textContent = "…"; $("rulN").className = "cs-ball";
-      setTimeout(function () {
-        var m = rulMult(n, b), tot = amt * m;
-        $("rulN").textContent = n; $("rulN").className = "cs-ball " + (n === 0 ? "z" : RUL_RED[n] ? "r" : "b");
-        CS.hist.unshift(n); CS.hist = CS.hist.slice(0, 12);
-        $("rulHist").innerHTML = CS.hist.map(function (x) { return '<span class="cs-n ' + (x === 0 ? "z" : RUL_RED[x] ? "r" : "b") + '">' + x + '</span>'; }).join("");
-        $("rulRes").textContent = m ? "¡Salió el " + n + "! Ganas " + tot + " fichas." : "Salió el " + n + ". Pierdes " + amt + ".";
-        if (m) csBurst($("rulCv"));
-        csEnd(tot, m ? "w" : "l");
-      }, 4800);
-    });
+  function rulVis(S, ph) {
+    var r = S.round; if (!r) { $("rulN").textContent = "—"; $("rulN").className = "cs-ball"; return; }
+    var cx = mpCtx("rul", r.ns, r.atIso), n = cx.res.n, key = r.ns, cv = $("rulCv");
+    if (ph.p === "bet") { $("rulN").textContent = "—"; $("rulN").className = "cs-ball"; S.anim = ""; $("rulRes").textContent = ""; return; }
+    if (S.anim === key) { if (ph.p === "done" || ph.p === "idle") rulShow(n); return; }
+    S.anim = key;
+    var i = RUL_ORD.indexOf(n), c = (i + 0.5) * 360 / 37, cur = CS.rot % 360;
+    var fresh = ph.p === "run" && ph.e - RD.rul.bet < 1.5;
+    CS.rot += 360 * 5 + (((360 - c) - cur) % 360 + 360) % 360;
+    cv.style.transition = fresh ? "transform " + Math.max(2, RD.rul.run - (ph.e - RD.rul.bet)).toFixed(1) + "s cubic-bezier(0.12, 0.6, 0.1, 1)" : "none";
+    cv.style.transform = "rotate(" + CS.rot + "deg)";
+    $("rulN").textContent = "…"; $("rulN").className = "cs-ball";
+    if (ph.p === "done" || ph.p === "idle" || !fresh) { if (ph.p !== "run") rulShow(n); }
+  }
+  function rulShow(n) {
+    $("rulN").textContent = n; $("rulN").className = "cs-ball " + (n === 0 ? "z" : RUL_RED[n] ? "r" : "b");
+    $("rulRes").textContent = "Salió el " + n + (n === 0 ? " (verde)" : RUL_RED[n] ? " (rojo)" : " (negro)") + ".";
+    var S = mpS("rul"), k = S.round ? S.round.ns : ""; if (CS.histK !== k) { CS.histK = k; CS.hist.unshift(n); CS.hist = CS.hist.slice(0, 12); $("rulHist").innerHTML = CS.hist.map(function (x) { return '<span class="cs-n ' + (x === 0 ? "z" : RUL_RED[x] ? "r" : "b") + '">' + x + '</span>'; }).join(""); }
   }
   /* --- Carrera de caballos --- */
   var HORSES = [{ n: "Relámpago", p: 0.30, c: "#e5484d" }, { n: "Trueno", p: 0.22, c: "#3e63dd" }, { n: "Centella", p: 0.18, c: "#30a46c" }, { n: "Sombra", p: 0.14, c: "#d9b300" }, { n: "Brisa", p: 0.10, c: "#8e4ec6" }, { n: "Fénix", p: 0.06, c: "#f76b15" }];
   function horMult(h) { return Math.floor(0.92 / h.p * 100) / 100; }
   function horBuild() {
     $("horPick").innerHTML = HORSES.map(function (h, i) { return '<button type="button" class="chip" data-hp="' + i + '" aria-pressed="' + (CS.hp === i) + '"><i class="cs-dot" style="background:' + h.c + '"></i>' + (i + 1) + ' ' + h.n + ' ×' + horMult(h).toFixed(2) + '</button>'; }).join("");
-    $("horLanes").innerHTML = HORSES.map(function (h, i) { return '<div class="cs-lane" data-i="' + i + '"><span class="sr-nm">' + (i + 1) + ' · ' + h.n + '</span><div class="cs-horse" style="--c:' + h.c + '"><span>🐎</span><b>' + (i + 1) + '</b></div></div>'; }).join("");
+    if (!$("horLanes").children.length) $("horLanes").innerHTML = HORSES.map(function (h, i) { return '<div class="cs-lane" data-i="' + i + '"><span class="sr-nm">' + (i + 1) + ' · ' + h.n + '</span><div class="cs-horse" style="--c:' + h.c + '"><span>🐎</span><b>' + (i + 1) + '</b></div></div>'; }).join("");
   }
-  function horGo() {
-    if (CS.hp < 0) { csMsg("Elige un caballo."); return; }
-    var pick = CS.hp, amt = CS.bet;
-    csPay(amt).then(function (ok) {
-      if (!ok) return;
-      var r = rnd(10000) / 10000, acc = 0, win = 0;
-      for (var i = 0; i < HORSES.length; i++) { acc += HORSES[i].p; if (r < acc) { win = i; break; } win = i; }
-      var lanes = $("horLanes").querySelectorAll(".cs-lane"), box = $("horBox");
-      $("horRes").textContent = "¡Y arrancan!"; box.classList.add("go");
-      var maxT = 0;
+  function horVis(S, ph) {
+    var r = S.round, lanes = $("horLanes").querySelectorAll(".cs-lane"), box = $("horBox");
+    var reset = function () { Array.prototype.forEach.call(lanes, function (ln) { var h = ln.querySelector(".cs-horse"); ln.classList.remove("win"); h.style.transition = "none"; h.style.left = "0"; }); box.classList.remove("go"); };
+    if (!r || ph.p === "bet" || ph.p === "none") { if (S.anim !== "") { S.anim = ""; reset(); } if (r && ph.p === "bet") $("horRes").textContent = ""; return; }
+    var cx = mpCtx("hor", r.ns, r.atIso), w = cx.res.w, el = ph.e - RD.hor.bet;
+    if (S.anim !== r.ns) {
+      S.anim = r.ns; reset(); void $("horBox").offsetWidth;
+      var fresh = ph.p === "run" && el < 1.5;
       Array.prototype.forEach.call(lanes, function (ln, i) {
-        var h = ln.querySelector(".cs-horse"); h.style.transition = "none"; h.style.left = "0"; ln.classList.remove("win"); void h.offsetWidth;
-        var t = i === win ? 5.5 : 6 + rnd(2200) / 1000; maxT = Math.max(maxT, t);
-        h.style.transition = "left " + t + "s cubic-bezier(0.45, 0.05, 0.55, 0.95)"; h.style.left = "calc(100% - " + (h.offsetWidth + 10) + "px)";
+        var h = ln.querySelector(".cs-horse"); h.style.transition = fresh ? "left " + cx.res.dur[i] + "s cubic-bezier(0.45, 0.05, 0.55, 0.95)" : "none";
+        h.style.left = "calc(100% - " + (h.offsetWidth + 10) + "px)";
       });
-      setTimeout(function () {
-        box.classList.remove("go"); lanes[win].classList.add("win");
-        var win$ = pick === win, tot = win$ ? Math.floor(amt * horMult(HORSES[win])) : 0;
-        $("horRes").textContent = "Ganó " + HORSES[win].n + (win$ ? ". ¡Cobras " + tot + " fichas!" : ". Pierdes " + amt + ".");
-        if (win$) csBurst($("horLanes"));
-        csEnd(tot, win$ ? "w" : "l");
-      }, maxT * 1000 + 300);
-    });
+      if (fresh) { box.classList.add("go"); $("horRes").textContent = "¡Y arrancan!"; }
+    }
+    if (ph.p === "done" || ph.p === "idle") { box.classList.remove("go"); lanes[w].classList.add("win"); $("horRes").textContent = "Ganó " + HORSES[w].n + " (×" + horMult(HORSES[w]).toFixed(2) + ")."; }
   }
-  /* --- Blackjack --- */
+  /* --- Blackjack (cada jugador su mano contra el mismo crupier) --- */
   var BJ_S = ["♠", "♥", "♦", "♣"], BJ_R = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
   function bjVal(h) { var t = 0, a = 0; h.forEach(function (c) { var r = c.r; t += r === "A" ? 11 : r === "J" || r === "Q" || r === "K" ? 10 : +r; if (r === "A") a++; }); while (t > 21 && a > 0) { t -= 10; a--; } return t; }
   function bjCard(c, hide) { return hide ? '<span class="cs-card back"></span>' : '<span class="cs-card' + (c.s === "♥" || c.s === "♦" ? " red" : "") + '">' + c.r + c.s + '</span>'; }
-  function bjDraw() {
-    var b = CS.bj; if (!b) { $("bjD").innerHTML = ""; $("bjP").innerHTML = ""; $("bjBtns").hidden = true; return; }
-    var hide = b.st === "play";
-    $("bjD").innerHTML = '<h4>Crupier <small>' + (hide ? "?" : bjVal(b.d)) + '</small></h4><div class="cs-hand">' + b.d.map(function (c, i) { return bjCard(c, hide && i === 1); }).join("") + '</div>';
-    $("bjP").innerHTML = '<h4>Tú <small>' + bjVal(b.p) + '</small></h4><div class="cs-hand">' + b.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
-    $("bjBtns").hidden = b.st !== "play";
-    $("bjDbl").disabled = !(b.p.length === 2 && CS.chips >= b.bet);
+  function bjCountdown() { var el = $("bjMsg"); var ph = mpPhase("bj"); if (el && ph.p === "play") el.textContent = "Te quedan " + Math.ceil(ph.left) + " s. Si no te plantas, se planta solo."; }
+  function bjRender() {
+    var S = mpS("bj"), ph = mpPhase("bj"), r = S.round;
+    if (!r || ph.p === "bet" || ph.p === "none" || ph.p === "idle") {
+      $("bjD").innerHTML = ""; $("bjP").innerHTML = ""; $("bjBtns").hidden = true;
+      $("bjMsg").textContent = ph.p === "bet" ? (S.my ? "Apuesta hecha. Cuando cierre la cuenta recibirás tus cartas." : "Haz tu apuesta antes de que cierre la cuenta.") : "";
+      return;
+    }
+    var cx = mpCtx("bj", r.ns, r.atIso), me = S.my, done = ph.p === "done";
+    var dev = bjEval(cx.seed, "x", "", 0), dealer = dev.d, dfull = dev.full;
+    $("bjD").innerHTML = '<h4>Crupier <small>' + (done ? bjVal(dfull) : "?") + '</small></h4><div class="cs-hand">' + (done ? dfull : dealer).map(function (c, i) { return bjCard(c, !done && i === 1); }).join("") + '</div>';
+    if (!me) { $("bjP").innerHTML = '<p class="legend">No apostaste en esta ronda. Mira cómo les va a los demás.</p>'; $("bjBtns").hidden = true; $("bjMsg").textContent = ""; return; }
+    var ev = bjEval(cx.seed, me.uid, me.hand || "", me.bet);
+    $("bjP").innerHTML = '<h4>Tu mano <small>' + ev.pv + '</small></h4><div class="cs-hand">' + ev.p.map(function (c) { return bjCard(c); }).join("") + '</div>';
+    var act = ph.p === "play" && !ev.fin;
+    $("bjBtns").hidden = !act; $("bjDbl").disabled = !(act && ev.p.length === 2 && !(me.hand || "") && CS.chips >= me.bet);
+    if (act) bjCountdown(); else if (ph.p === "play") $("bjMsg").textContent = ev.nat ? "¡Blackjack! Esperando al crupier…" : "Plantado con " + ev.pv + ". Esperando a los demás…"; else $("bjMsg").textContent = ev.res + (ev.pay ? ": cobras " + ev.pay + " XP" : "");
   }
-  function bjFinish(msg, mult, out) {
-    var b = CS.bj; b.st = "done"; var tot = Math.floor(b.bet * mult);
-    bjDraw(); $("bjRes").textContent = msg + (tot ? " Recibes " + tot + "." : ""); if (out === "w") csBurst($("bjP"));
-    csEnd(tot, out);
+  function bjAct(a) {
+    var S = mpS("bj"), me = S.my, ph = mpPhase("bj"), cx = S.round && mpCtx("bj", S.round.ns, S.round.atIso);
+    if (!me || ph.p !== "play" || !cx) return;
+    var ev = bjEval(cx.seed, me.uid, me.hand || "", me.bet); if (ev.fin) return;
+    var go = function () { mpPatchBet(me, { hand: sv((me.hand || "") + a) }).catch(function () {}); bjRender(); mpRender("bj"); };
+    if (a === "d") {
+      if (ev.p.length !== 2 || (me.hand || "") || CS.chips < me.bet) return;
+      csPay(me.bet).then(function (ok) { if (ok) go(); });
+    } else go();
   }
-  function bjGo() {
-    if (CS.bj && CS.bj.st === "play") return;
-    var amt = CS.bet;
-    csPay(amt).then(function (ok) {
-      if (!ok) return;
-      var deck = []; BJ_S.forEach(function (s) { BJ_R.forEach(function (r) { deck.push({ r: r, s: s }); }); });
-      deck = srShuffle(deck);
-      CS.bj = { deck: deck, p: [deck.pop(), deck.pop()], d: [deck.pop(), deck.pop()], bet: amt, st: "play" };
-      $("bjRes").textContent = ""; var b = CS.bj, pv = bjVal(b.p), dv = bjVal(b.d);
-      if (pv === 21 || dv === 21) { b.st = "done"; if (pv === 21 && dv === 21) bjFinish("Empate de blackjack.", 1, "p"); else if (pv === 21) bjFinish("¡Blackjack!", 2.5, "w"); else bjFinish("El crupier tiene blackjack.", 0, "l"); return; }
-      bjDraw();
-    });
+  /* --- Cohete (se retira antes de que explote) --- */
+  function rkMult(t) { return Math.exp(0.18 * Math.max(0, t)); }
+  function rkDraw(mult, mode, crash) {
+    var cv = $("rkCv"), c = cv.getContext("2d"), W = cv.width, H = cv.height, P = 34;
+    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#050b18"); g.addColorStop(1, "#14305a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,255,255,0.5)"; for (var i = 0; i < 40; i++) c.fillRect((i * 97) % W, (i * 53) % H, 1.5, 1.5);
+    var mmax = Math.max(2.5, mult * 1.2), tmax = Math.log(mmax) / 0.18, tcur = Math.log(Math.max(1, mult)) / 0.18;
+    c.strokeStyle = mode === "crash" ? "#ff5a4d" : "#2aa8d8"; c.lineWidth = 4; c.beginPath();
+    var ex = P, ey = H - P;
+    for (var k = 0; k <= 60; k++) { var t = tcur * k / 60, m = rkMult(t), x = P + t / tmax * (W - 2 * P), y = H - P - (m - 1) / (mmax - 1) * (H - 2 * P); if (k === 0) c.moveTo(x, y); else c.lineTo(x, y); ex = x; ey = y; }
+    c.stroke();
+    c.font = "30px sans-serif"; c.textAlign = "center"; c.fillText(mode === "crash" ? "💥" : "🚀", ex, ey);
+    c.fillStyle = mode === "crash" ? "#ff5a4d" : "#fff"; c.font = "900 52px sans-serif"; c.fillText((mult).toFixed(2) + "×", W / 2, H / 2 + 10);
+    if (mode === "crash") { c.font = "800 18px sans-serif"; c.fillText("¡EXPLOTÓ!", W / 2, H / 2 + 40); }
   }
-  function bjStand() {
-    var b = CS.bj; if (!b || b.st !== "play") return;
-    b.st = "dealer"; while (bjVal(b.d) < 17) b.d.push(b.deck.pop());
-    var pv = bjVal(b.p), dv = bjVal(b.d);
-    if (dv > 21) bjFinish("El crupier se pasa (" + dv + ").", 2, "w");
-    else if (pv > dv) bjFinish("Ganas " + pv + " a " + dv + ".", 2, "w");
-    else if (pv === dv) bjFinish("Empate a " + pv + ".", 1, "p");
-    else bjFinish("Pierdes " + pv + " a " + dv + ".", 0, "l");
+  function rkVis(S, ph) {
+    var r = S.round; if (!r || ph.p === "none") { rkDraw(1, "idle"); return; }
+    var cx = mpCtx("rk", r.ns, r.atIso), crash = cx.res.crash / 100, btn = $("rkCash");
+    if (ph.p === "bet") { rkDraw(1, "idle"); btn.hidden = true; $("rkRes").textContent = ""; S.co = 0; return; }
+    if (ph.p === "run") {
+      var m = rkMult(ph.e - RD.rk.bet); rkDraw(m, "fly");
+      if (!MP.raf) MP.raf = requestAnimationFrame(function f() { MP.raf = 0; if (!MP.on || CS.tab !== "rk") return; var p = mpPhase("rk"); if (p.p === "run") { rkVis(mpS("rk"), p); MP.raf = requestAnimationFrame(f); } else mpTick(true); });
+      var can = !!S.my && !(S.my.co > 100) && !S.co; btn.hidden = !can; return;
+    }
+    btn.hidden = true; rkDraw(crash, "crash"); var me = S.my;
+    $("rkRes").textContent = "Explotó en " + crash.toFixed(2) + "×." + (me ? (mpPay(me).pay > 0 ? " Retiraste a tiempo." : " No retiraste a tiempo.") : "");
   }
-  function bjHit() {
-    var b = CS.bj; if (!b || b.st !== "play") return;
-    b.p.push(b.deck.pop()); if (bjVal(b.p) > 21) { bjFinish("Te pasas (" + bjVal(b.p) + ").", 0, "l"); } else if (bjVal(b.p) === 21) bjStand(); else bjDraw();
+  function rkCash() {
+    var S = mpS("rk"), me = S.my, ph = mpPhase("rk"); if (!me || ph.p !== "run" || me.co > 100) return;
+    var co = Math.floor(rkMult(ph.e - RD.rk.bet) * 100); if (co < 101) return;
+    S.co = co; $("rkCash").hidden = true; $("rkRes").textContent = "Retiraste a " + (co / 100).toFixed(2) + "×. Cobras al cerrar la ronda.";
+    mpPatchBet(me, { co: iv(co) }).catch(function () { me.co = co; });
+    me.co = co; $("mpL_rk").innerHTML = mpRows("rk");
   }
-  function bjDouble() {
-    var b = CS.bj; if (!b || b.st !== "play" || b.p.length !== 2 || CS.chips < b.bet) return;
-    b.st = "wait"; CS.chips -= b.bet; csUI();
-    csSave().then(function () {
-      b.bet *= 2; b.p.push(b.deck.pop());
-      if (bjVal(b.p) > 21) bjFinish("Doblas y te pasas.", 0, "l"); else bjStand();
-    }, function () { CS.chips += b.bet; b.st = "play"; csUI(); csMsg("No se pudo guardar el doblar."); });
-  }
+
   /* --- Tragamonedas --- */
   var SL = [{ s: "🍒", w: 30, m: 6 }, { s: "🍋", w: 25, m: 10 }, { s: "🔔", w: 20, m: 16 }, { s: "⭐", w: 15, m: 40 }, { s: "7", w: 10, m: 100 }];
+  SL.busy = false;
   function slPick() { var r = rnd(100), a = 0; for (var i = 0; i < SL.length; i++) { a += SL[i].w; if (r < a) return i; } return 0; }
   function slGo() {
-    var amt = CS.bet;
+    var amt = CS.bet; if (SL.busy) return;
+    SL.busy = true;
     csPay(amt).then(function (ok) {
-      if (!ok) return;
+      if (!ok) { SL.busy = false; return; }
       var res = [slPick(), slPick(), slPick()], reels = $("slR").children, left = 3;
       $("slRes").textContent = "Girando…"; $("slBox").classList.add("go");
       Array.prototype.forEach.call(reels, function (rl, i) {
@@ -3112,7 +3381,7 @@
             else if (res.filter(function (x) { return x === 0; }).length === 2) tot = Math.floor(amt * 1.5);
             $("slRes").textContent = tot ? (tot >= amt * 10 ? "¡PREMIO GORDO! " : "") + "Ganas " + tot + " fichas." : "Sin premio. Pierdes " + amt + ".";
             if (tot >= amt * 6) csBurst($("slBox"));
-            csEnd(tot, tot > amt ? "w" : "l");
+            SL.busy = false; csAward(tot, tot > amt ? "w" : tot === amt ? "p" : "l");
           }
         }, 900 + i * 550);
       });
@@ -3204,7 +3473,7 @@
   }
   function arStartBot() {
     if (!csCan() || !CS.ok) { csMsg("Entra con tu cuenta para jugar."); return; }
-    var nick = FB.on && SES ? SES.nick : "Jugador";
+    var nick = FB.on && SES ? SES.nick : "Tú";
     AR = { mode: "play", id: "", me: "a", st: { hp: [100, 100], heal: [2, 2], t: 1 }, t: 1, my: null, opp: null, an: nick, bn: "Bot ARX", log: ["¡Comienza el combate!"], end: -1, timer: 0, lobby: 0, since: 0, claim: false, bot: true, seed: rid(), on: true };
     arView();
   }
@@ -3307,31 +3576,49 @@
     }
   });
 
+
   /* --- construcción de los paneles --- */
+  function mpPanel(g, inner) {
+    return '<div class="mp-bar"><b id="mpT_' + g + '">Sin ronda activa</b><span class="mp-cd" id="mpC_' + g + '"></span><button type="button" class="chip" id="mpA_' + g + '" data-adm="' + g + '" hidden>Iniciar ronda</button></div>' + inner + '<h4 class="mp-h">Jugadores en la mesa</h4><ul class="mp-list" id="mpL_' + g + '"></ul>';
+  }
   function csBuild() {
-    $("csP-rul").innerHTML = '<div class="cs-rul"><div class="cs-wheelbox"><div class="cs-ptr"></div><canvas id="rulCv" width="300" height="300" aria-label="Ruleta europea"></canvas><div class="cs-ball" id="rulN">—</div></div><div class="cs-side"><p class="legend">Ruleta europea (0–36). Elige una apuesta: cada giro cuesta tu apuesta actual (<span class="cs-bl">25</span> fichas). Número exacto paga ×36.</p><div class="chips" id="rulOpts"></div><div class="cs-nums" id="rulNums"></div><button type="button" class="btn primary" id="rulGo">Girar la ruleta</button><div class="cs-hist" id="rulHist"></div><p class="cs-res" id="rulRes" role="status"></p></div></div>';
-    $("csP-hor").innerHTML = '<p class="legend">Elige tu caballo. Los favoritos pagan menos. Apuesta actual: <span class="cs-bl">25</span> fichas.</p><div class="chips" id="horPick"></div><div class="cs-track" id="horBox"><div id="horLanes"></div></div><button type="button" class="btn primary" id="horGo">¡Largada!</button><p class="cs-res" id="horRes" role="status"></p>';
-    $("csP-bj").innerHTML = '<p class="legend">Blackjack: el crupier se planta en 17. Blackjack natural paga 3:2. Apuesta actual: <span class="cs-bl">25</span> fichas.</p><div class="cs-table"><div id="bjD"></div><div id="bjP"></div></div><div class="cs-arbtns"><button type="button" class="btn primary" id="bjGo">Repartir</button> <span id="bjBtns" hidden><button type="button" class="btn ghost" id="bjHit">Pedir</button> <button type="button" class="btn ghost" id="bjStand">Plantarse</button> <button type="button" class="btn ghost" id="bjDbl">Doblar</button></span></div><p class="cs-res" id="bjRes" role="status"></p>';
-    $("csP-sl").innerHTML = '<p class="legend">Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> fichas.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
+    $("csP-rul").innerHTML = mpPanel("rul", '<div class="cs-rul"><div class="cs-wheelbox"><div class="cs-ptr"></div><canvas id="rulCv" width="300" height="300" aria-label="Ruleta europea"></canvas><div class="cs-ball" id="rulN">—</div></div><div class="cs-side"><p class="legend">Ruleta europea compartida: todos apuestan a la misma bola. La primera apuesta abre 30 s para que se sumen más jugadores. Apuesta actual: <span class="cs-bl">25</span> XP. Número exacto paga ×36.</p><div class="chips" id="rulOpts"></div><div class="cs-nums" id="rulNums"></div><button type="button" class="btn primary" id="rulGo">Apostar</button><div class="cs-hist" id="rulHist"></div><p class="cs-res" id="rulRes" role="status"></p></div></div>');
+    $("csP-hor").innerHTML = mpPanel("hor", '<p class="legend">Carrera compartida: elige tu caballo antes de que cierre la cuenta de 30 s. Los favoritos pagan menos. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="chips" id="horPick"></div><div class="cs-track" id="horBox"><div id="horLanes"></div></div><button type="button" class="btn primary" id="horGo">Apostar</button><p class="cs-res" id="horRes" role="status"></p>');
+    $("csP-bj").innerHTML = mpPanel("bj", '<p class="legend">Blackjack: todos juegan contra el mismo crupier, cada uno su mano. Se planta en 17. Blackjack natural paga 3:2. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-table"><div id="bjD"></div><div id="bjP"></div></div><div class="cs-arbtns"><button type="button" class="btn primary" id="bjGo">Apostar</button> <span id="bjBtns" hidden><button type="button" class="btn ghost" id="bjHit">Pedir</button> <button type="button" class="btn ghost" id="bjStand">Plantarse</button> <button type="button" class="btn ghost" id="bjDbl">Doblar</button></span></div><p class="cs-res" id="bjMsg" role="status"></p>');
+    $("csP-rk").innerHTML = mpPanel("rk", '<p class="legend">Cohete: apuesta y mira cómo sube el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, lo pierdes. Apuesta actual: <span class="cs-bl">25</span> XP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>');
+    $("csP-sl").innerHTML = '<p class="legend">Tragamonedas en solitario. Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
     $("csP-ar").innerHTML = '<div id="arBox"></div>';
   }
-
   $("csP-rul").addEventListener("click", function (e) {
     var b = e.target.closest("[data-rk]"), n = e.target.closest("[data-rn]");
-    if (b) { CS.rb = { k: b.getAttribute("data-rk") }; rulOpts(); } else if (n) { CS.rb = { k: "num", n: +n.getAttribute("data-rn") }; rulOpts(); } else if (e.target.closest("#rulGo")) rulSpin();
+    if (b) { CS.rb = b.getAttribute("data-rk"); rulOpts(); } else if (n) { CS.rb = "n" + n.getAttribute("data-rn"); rulOpts(); } else if (e.target.closest("#rulGo")) mpBet("rul", CS.rb || "");
+    else if (e.target.closest("[data-adm]")) mpOpen("rul").then(function () { mpRender("rul"); }, function () { csMsg("No se pudo iniciar la ronda."); });
   });
   $("csP-hor").addEventListener("click", function (e) {
     var b = e.target.closest("[data-hp]");
-    if (b) { CS.hp = +b.getAttribute("data-hp"); horBuild(); } else if (e.target.closest("#horGo")) horGo();
+    if (b) { CS.hp = +b.getAttribute("data-hp"); horBuild(); } else if (e.target.closest("#horGo")) mpBet("hor", CS.hp < 0 ? "" : CS.hp);
+    else if (e.target.closest("[data-adm]")) mpOpen("hor").then(function () { mpRender("hor"); }, function () { csMsg("No se pudo iniciar la ronda."); });
   });
   $("csP-bj").addEventListener("click", function (e) {
     var id = (e.target.closest("button") || {}).id;
-    if (id === "bjGo") bjGo(); else if (id === "bjHit") bjHit(); else if (id === "bjStand") bjStand(); else if (id === "bjDbl") bjDouble();
+    if (id === "bjGo") mpBet("bj", "x"); else if (id === "bjHit") bjAct("h"); else if (id === "bjStand") bjAct("s"); else if (id === "bjDbl") bjAct("d");
+    else if (e.target.closest("[data-adm]")) mpOpen("bj").then(function () { mpRender("bj"); }, function () { csMsg("No se pudo iniciar la ronda."); });
+  });
+  $("csP-rk").addEventListener("click", function (e) {
+    var id = (e.target.closest("button") || {}).id;
+    if (id === "rkGo") mpBet("rk", "x"); else if (id === "rkCash") rkCash();
+    else if (e.target.closest("[data-adm]")) mpOpen("rk").then(function () { mpRender("rk"); }, function () { csMsg("No se pudo iniciar la ronda."); });
   });
   $("csP-sl").addEventListener("click", function (e) { if (e.target.closest("#slGo")) slGo(); });
-  csBuild(); rulDraw(); rulOpts(); horBuild(); arView(); csTabs(); CS.built = true; csUI(); csTop();
-  setInterval(function () { if (!document.hidden && FB.on && CS.tab) csTop(); }, 90000);
-
+  csBuild(); rulDraw(); rulOpts(); horBuild(); arView(); csTabs(); rkDraw(1, "idle"); CS.built = true; csUI(); csTop();
+  (function () {
+    var host = $("casino"), upd = function () { var was = MP.on; MP.on = MP.vis !== false && !document.hidden; if (MP.on && !was) mpPoll(); };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { MP.vis = es[0].isIntersecting; upd(); }, { rootMargin: "150px" }).observe(host); else { MP.vis = true; upd(); }
+    document.addEventListener("visibilitychange", upd);
+    setInterval(function () { if (MP.on) mpTick(); }, 250);
+    setInterval(function () { if (!document.hidden && CS.ok) mpRecover(); }, 45000);
+    setInterval(function () { if (!document.hidden && FB.on) csTop(); }, 90000);
+  })();
 
   /* ======== Efectos dinamicos ======== */
   (function () {
