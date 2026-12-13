@@ -575,6 +575,20 @@
   .lead-c { animation: floaty 5s ease-in-out infinite; } .lead-c.r2 { animation-delay: -1.5s; } .lead-c.r3 { animation-delay: -3s; }
   @keyframes floaty { 50% { translate: 0 -4px; } }
   @media (prefers-reduced-motion: reduce) { .btn.primary::after, .lead-c { animation: none; } }
+  .cs-slot.tense { animation: sltense 0.5s ease-in-out infinite alternate; }
+  @keyframes sltense { from { box-shadow: 0 0 0 0 var(--gold); } to { box-shadow: 0 0 40px 6px var(--gold); } }
+  .cs-slot.win { animation: slwin 0.4s ease-in-out 6; }
+  @keyframes slwin { 50% { box-shadow: 0 0 50px 10px #ffd34d; filter: brightness(1.25); } }
+  .cs-slot.shake { animation: arsh 0.45s; }
+  .cs-slot { position: relative; overflow: hidden; }
+  .cs-slot.go .cs-reel:not(.stop) { animation: slspin 0.12s linear infinite; }
+  @keyframes slspin { 0% { translate: 0 -5px; } 100% { translate: 0 5px; } }
+  .sl-coin { position: absolute; top: -2rem; font-style: normal; font-size: 1.6rem; animation: slfall 1.6s ease-in forwards; pointer-events: none; z-index: 5; }
+  @keyframes slfall { to { translate: 0 22rem; rotate: 540deg; } }
+  .cs-track.shake { animation: arsh 0.45s; }
+  .cs-lane.lead .cs-horse { box-shadow: 0 0 14px var(--c), 0 0 0 2px #fff; z-index: 2; }
+  .cs-track.go .cs-lane::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, 0.05) 40px 42px); animation: lns 0.35s linear infinite; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .cs-slot.tense, .cs-slot.win, .cs-slot.shake, .cs-slot.go .cs-reel:not(.stop), .sl-coin, .cs-track.shake { animation: none; } }
   .sr-lane.lead { box-shadow: 0 0 0 1px var(--gold), 0 0 16px -4px var(--gold); }
   .sr-lane.win .sr-car { background: linear-gradient(90deg, #a97f12, var(--gold)); }
   .sr-res { font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem; overflow-wrap: anywhere; }
@@ -2856,7 +2870,7 @@
       d.log = SR.log.concat([{ n: d.n, t: t.id, tn: t.name, mode: "b", w: winner }]).slice(-100);
     }
     SR.pub = true; srUI();
-    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; SR.award = { n: winner, p: 25, r: "Ganó el sorteo " + t.name }; SR.endIns = t.sorteo ? t.id : null; srShow(d, true); },
+    srPublish(d).then(function () { SR.pub = false; SR.lastN = d.n; SR.award = { n: winner, p: 25, r: "Ganó el sorteo " + t.name }; SR.endIns = null; srShow(d, true); },
       function () { SR.pub = false; $("srRes").textContent = "No se pudo publicar el sorteo. Revisa tu sesión de administrador."; srUI(); });
   }
   function srResetAll() {
@@ -3087,7 +3101,7 @@
     fsReq("POST", ":runQuery", { structuredQuery: { from: [{ collectionId: "casino" }], orderBy: [{ field: { fieldPath: "chips" }, direction: "DESCENDING" }], limit: 10 } }, false).then(function (arr) {
       var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return dec(x.document); });
       $("csTop").innerHTML = rows.length ? rows.map(function (r, i) {
-        return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(r.nick || "?") + '<small>' + (r.w | 0) + ' ganadas · ' + (r.l | 0) + ' perdidas</small></span><b>' + (r.chips | 0) + ' XP</b></li>';
+        return '<li class="xp-r r' + (i < 3 ? i + 1 : 0) + '"><span class="rk">' + (i + 1) + '°</span><span class="nm">' + esc(r.nick || "?") + '</span><b>' + (r.chips | 0) + ' XP</b></li>';
       }).join("") : '<li class="legend">Aún no hay jugadores. ¡Sé el primero!</li>';
     }, function () {});
   }
@@ -3111,7 +3125,7 @@
       (FB.on ? '<button type="button" class="chip" data-claim="1"' + (can ? "" : " disabled") + '>' + (can ? "Reclamar +100 diarios" : "Diarios reclamados") + '</button>' : "") +
       '<span class="cs-wl" title="Victorias y derrotas en este juego">' + (GN[CS.tab] || "Total") + ': ' + ((CS.gs[CS.tab] || [0, 0])[0]) + 'G · ' + ((CS.gs[CS.tab] || [0, 0])[1]) + 'P</span>';
     Array.prototype.forEach.call(document.querySelectorAll(".cs-bl"), function (e) { e.textContent = CS.bet; });
-    mpButtons(); if (CS.built) crUI();
+    mpButtons(); if (CS.built) { crUI(); rkUI(); }
   }
   $("csBar").addEventListener("click", function (e) {
     var b = e.target.closest("[data-bet]"); if (b) { CS.bet = +b.getAttribute("data-bet"); csUI(); return; }
@@ -3133,7 +3147,7 @@
   /* Hay una ronda por juego (doc rounds/<juego>). La primera apuesta abre la ronda y arranca la cuenta de 30 s;
      el admin también puede abrirla. El resultado sale de una semilla (juego + nº de ronda + hora del servidor),
      así todos los jugadores ven el mismo resultado y cada uno cobra lo suyo. */
-  var RD = { rul: { bet: 30, run: 8, cyc: 50, name: "Ruleta" }, hor: { bet: 30, run: 11, cyc: 56, name: "Caballos" }, bj: { bet: 30, run: 45, cyc: 90, name: "Blackjack" }, rk: { bet: 30, run: 0, cyc: 72, name: "Cohete" } };
+  var RD = { rul: { bet: 30, run: 8, cyc: 50, name: "Ruleta" }, hor: { bet: 30, run: 11, cyc: 56, name: "Caballos" }, bj: { bet: 30, run: 45, cyc: 90, name: "Blackjack" } };
   var MP = { skew: 0, S: {}, loc: {}, on: false, pt: 0, tk: 0, ctx: {}, done: {} };
   function mpS(g) { return MP.S[g] || (MP.S[g] = { round: null, bets: [], my: null, anim: "", last: "", co: 0, note: "" }); }
   function mpReset() { MP.S = {}; }
@@ -3298,7 +3312,7 @@
   /* --- pintado de cada ronda --- */
   var MP_PH = { bet: "Apuestas abiertas", run: "En juego", play: "Se juega la mano", done: "Resultado", idle: "", none: "" };
   function mpButtons() {
-    ["rul", "hor", "bj", "rk"].forEach(function (g) {
+    ["rul", "hor", "bj"].forEach(function (g) {
       var ph = mpPhase(g), b = $(g + "Go"), a = $("mpA_" + g), can = csCan() && CS.ok;
       if (b) {
         var open = ph.p === "bet" || ph.p === "none" || ph.p === "idle";
@@ -3423,15 +3437,33 @@
     if (!r || ph.p === "bet" || ph.p === "none") { if (S.anim !== "") { S.anim = ""; reset(); } if (r && ph.p === "bet") $("horRes").textContent = ""; return; }
     var cx = mpCtx("hor", r.ns, r.atIso), w = cx.res.w, el = ph.e - RD.hor.bet;
     if (S.anim !== r.ns) {
-      S.anim = r.ns; reset(); void $("horBox").offsetWidth;
-      var fresh = ph.p === "run" && el < 1.5;
+      S.anim = r.ns; S.won = 0; reset(); void $("horBox").offsetWidth; clearInterval(S.hiv);
+      var fresh = ph.p === "run", endL = function (h) { return "calc(100% - " + (h.offsetWidth + 10) + "px)"; };
+      var wr = srRng(srHash("hw:" + r.ns + ":" + w)), comeback = wr() < 0.7, fake = (w + 1 + Math.floor(wr() * (HORSES.length - 1))) % HORSES.length;
       Array.prototype.forEach.call(lanes, function (ln, i) {
-        var h = ln.querySelector(".cs-horse"); h.style.transition = fresh ? "left " + cx.res.dur[i] + "s cubic-bezier(0.45, 0.05, 0.55, 0.95)" : "none";
-        h.style.left = "calc(100% - " + (h.offsetWidth + 10) + "px)";
+        var h = ln.querySelector(".cs-horse");
+        if (!fresh || !h.animate) { h.style.transition = "none"; h.style.left = endL(h); return; }
+        var K = 10, rg = srRng(srHash("h:" + r.ns + ":" + i)), ws = [], tot = 0, k, acc = 0, kf = [{ left: "0px", offset: 0 }];
+        for (k = 0; k < K; k++) {
+          var wt = 0.6 + rg() * 0.9, t = k / (K - 1);
+          if (i === w && comeback) wt *= 0.5 + t * 1.4; else if (i === fake) wt *= 1.6 - t * 1.1;
+          ws.push(wt); tot += wt;
+        }
+        for (k = 0; k < K; k++) { acc += ws[k] / tot; kf.push({ left: "calc((100% - " + (h.offsetWidth + 10) + "px) * " + acc.toFixed(4) + ")", offset: (k + 1) / K }); }
+        h.style.transition = "none";
+        var an = h.animate(kf, { duration: cx.res.dur[i] * 1000, easing: "linear", fill: "forwards" });
+        try { an.currentTime = Math.max(0, el) * 1000; } catch (e) {}
       });
-      if (fresh) { box.classList.add("go"); $("horRes").textContent = "¡Y arrancan!"; }
+      if (fresh) {
+        box.classList.add("go"); $("horRes").textContent = "¡Y arrancan!"; var lead = -1;
+        S.hiv = setInterval(function () {
+          var best = -1, bl = -1;
+          Array.prototype.forEach.call(lanes, function (ln, i) { var l = ln.querySelector(".cs-horse").getBoundingClientRect().left; if (l > bl + 5) { bl = l; best = i; } });
+          if (best !== lead) { if (lead >= 0) $("horRes").textContent = "¡" + HORSES[best].n + " toma la punta!"; lead = best; Array.prototype.forEach.call(lanes, function (ln, i) { ln.classList.toggle("lead", i === best); }); }
+        }, 300);
+      }
     }
-    if (ph.p === "done" || ph.p === "idle") { box.classList.remove("go"); lanes[w].classList.add("win"); $("horRes").textContent = "Ganó " + HORSES[w].n + " (×" + horMult(HORSES[w]).toFixed(2) + ")."; }
+    if (ph.p === "done" || ph.p === "idle") { if (S.hiv) { clearInterval(S.hiv); S.hiv = 0; if (!S.won) { S.won = 1; box.classList.add("shake"); setTimeout(function () { box.classList.remove("shake"); }, 500); csBurst(box); } } Array.prototype.forEach.call(lanes, function (ln) { ln.classList.remove("lead"); }); box.classList.remove("go"); lanes[w].classList.add("win"); $("horRes").textContent = "Ganó " + HORSES[w].n + " (×" + horMult(HORSES[w]).toFixed(2) + ")."; }
   }
   /* --- Blackjack (cada jugador su mano contra el mismo crupier) --- */
   var BJ_S = ["♠", "♥", "♦", "♣"], BJ_R = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
@@ -3481,30 +3513,53 @@
     c.fillStyle = mode === "crash" ? "#ff5a4d" : "#fff"; c.font = "900 52px sans-serif"; c.fillText((mult).toFixed(2) + "×", W / 2, H / 2 + 10);
     if (mode === "crash") { c.font = "800 18px sans-serif"; c.fillText("¡EXPLOTÓ!", W / 2, H / 2 + 40); }
   }
-  function rkVis(S, ph) {
-    var r = S.round; if (!r || ph.p === "none") { rkDraw(1, "idle"); return; }
-    var cx = mpCtx("rk", r.ns, r.atIso), crash = cx.res.crash / 100, btn = $("rkCash");
-    if (ph.p === "bet") { rkDraw(1, "idle"); btn.hidden = true; $("rkRes").textContent = ""; S.co = 0; return; }
-    if (ph.p === "run") {
-      var m = rkMult(ph.e - RD.rk.bet); rkDraw(m, "fly");
-      if (!MP.raf) MP.raf = requestAnimationFrame(function f() { MP.raf = 0; if (!MP.on || CS.tab !== "rk") return; var p = mpPhase("rk"); if (p.p === "run") { rkVis(mpS("rk"), p); MP.raf = requestAnimationFrame(f); } else mpTick(true); });
-      var can = !!S.my && !(S.my.co > 100) && !S.co; btn.hidden = !can; return;
-    }
-    btn.hidden = true; rkDraw(crash, "crash"); var me = S.my;
-    $("rkRes").textContent = "Explotó en " + crash.toFixed(2) + "×." + (me ? (mpPay(me).pay > 0 ? " Retiraste a tiempo." : " No retiraste a tiempo.") : "");
+  /* Cohete en solitario: todo se calcula en tu navegador, sin conexión durante el vuelo */
+  var RK = { on: false, bet: 0, crash: 100, t0: 0, co: 0, raf: 0 };
+  function rkUI() { var b = $("rkGo"); if (b) b.disabled = RK.on || !(csCan() && CS.ok); }
+  function rkGo() {
+    if (RK.on) return; RK.on = true; rkUI();
+    var amt = CS.bet;
+    csPay(amt).then(function (ok) {
+      if (!ok) { RK.on = false; rkUI(); return; }
+      var u = rnd(1000000) / 1000000;
+      RK.bet = amt; RK.crash = Math.max(100, Math.min(20000, Math.floor(96 / (1 - u)))); RK.co = 0; RK.t0 = performance.now();
+      $("rkRes").textContent = "¡Despegó! Retira antes de que explote."; $("rkCash").hidden = false; $("rkGo").hidden = true;
+      cancelAnimationFrame(RK.raf);
+      (function f() {
+        var t = (performance.now() - RK.t0) / 1000, m = rkMult(t), tc = Math.log(RK.crash / 100) / 0.18;
+        if (t >= tc) { rkEnd(); return; }
+        rkDraw(m, "fly"); RK.raf = requestAnimationFrame(f);
+      })();
+    });
+  }
+  function rkEnd() {
+    var crash = RK.crash / 100; rkDraw(crash, "crash"); $("rkCash").hidden = true; $("rkGo").hidden = false; RK.on = false;
+    if (RK.co) { $("rkRes").textContent = "Retiraste a " + (RK.co / 100).toFixed(2) + "×. Explotó en " + crash.toFixed(2) + "×."; }
+    else { $("rkRes").textContent = "Explotó en " + crash.toFixed(2) + "×. Perdiste " + RK.bet + " XP."; csAward(0, "l", "rk"); }
+    rkUI();
   }
   function rkCash() {
-    var S = mpS("rk"), me = S.my, ph = mpPhase("rk"); if (!me || ph.p !== "run" || me.co > 100) return;
-    var co = Math.floor(rkMult(ph.e - RD.rk.bet) * 100); if (co < 101) return;
-    S.co = co; $("rkCash").hidden = true; $("rkRes").textContent = "Retiraste a " + (co / 100).toFixed(2) + "×. Cobras al cerrar la ronda.";
-    mpPatchBet(me, { co: iv(co) }).catch(function () { me.co = co; });
-    me.co = co; $("mpL_rk").innerHTML = mpRows("rk");
+    if (!RK.on || RK.co) return;
+    var co = Math.floor(rkMult((performance.now() - RK.t0) / 1000) * 100); if (co < 101 || co >= RK.crash) return;
+    RK.co = co; $("rkCash").hidden = true;
+    var pay = Math.floor(RK.bet * co / 100);
+    $("rkRes").textContent = "¡Retiraste a " + (co / 100).toFixed(2) + "×! Ganas " + pay + " XP. Sigue el vuelo…";
+    if (pay > RK.bet) csBurst($("csP-rk"));
+    csAward(pay, pay > RK.bet ? "w" : "p", "rk");
   }
 
   /* --- Tragamonedas --- */
   var SL = [{ s: "🍒", w: 30, m: 6 }, { s: "🍋", w: 25, m: 10 }, { s: "🔔", w: 20, m: 16 }, { s: "⭐", w: 15, m: 40 }, { s: "7", w: 10, m: 100 }];
   SL.busy = false;
   function slPick() { var r = rnd(100), a = 0; for (var i = 0; i < SL.length; i++) { a += SL[i].w; if (r < a) return i; } return 0; }
+  function slRain(n) {
+    var box = $("slBox"); if (!box || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("i"); c.className = "sl-coin"; c.textContent = ["🪙", "⭐", "💰"][i % 3];
+      c.style.left = (rnd(100)) + "%"; c.style.animationDelay = (rnd(900) / 1000) + "s"; c.style.animationDuration = (1.2 + rnd(900) / 1000) + "s";
+      box.appendChild(c); (function (x) { setTimeout(function () { x.remove(); }, 2600); })(c);
+    }
+  }
   function slGo() {
     var amt = CS.bet; if (SL.busy) return;
     SL.busy = true;
@@ -3513,19 +3568,22 @@
       var res = [slPick(), slPick(), slPick()], reels = $("slR").children, left = 3;
       $("slRes").textContent = "Girando…"; $("slBox").classList.add("go");
       Array.prototype.forEach.call(reels, function (rl, i) {
-        var iv2 = setInterval(function () { rl.textContent = SL[rnd(5)].s; }, 70);
+        var iv2 = setInterval(function () { rl.textContent = SL[rnd(5)].s; }, 60);
+        var tense = res[0] === res[1] && i === 2, delay = 900 + i * 600 + (tense ? 1500 : 0);
+        if (tense) setTimeout(function () { $("slBox").classList.add("tense"); $("slRes").textContent = "¡Dos iguales… la tercera decide!"; }, 900 + 600 + 300);
         setTimeout(function () {
           clearInterval(iv2); rl.textContent = SL[res[i]].s; rl.classList.add("stop"); setTimeout(function () { rl.classList.remove("stop"); }, 300);
           if (--left === 0) {
-            $("slBox").classList.remove("go");
+            $("slBox").classList.remove("go", "tense");
             var tot = 0;
             if (res[0] === res[1] && res[1] === res[2]) tot = amt * SL[res[0]].m;
             else if (res.filter(function (x) { return x === 0; }).length === 2) tot = Math.floor(amt * 1.5);
             $("slRes").textContent = tot ? (tot >= amt * 10 ? "¡PREMIO GORDO! " : "") + "Ganas " + tot + " fichas." : "Sin premio. Pierdes " + amt + ".";
-            if (tot >= amt * 6) csBurst($("slBox"));
+            if (tot) { $("slBox").classList.add("win"); setTimeout(function () { $("slBox").classList.remove("win"); }, 2600); }
+            if (tot >= amt * 6) { csBurst($("slBox")); slRain(tot >= amt * 40 ? 60 : 28); $("slBox").classList.add("shake"); setTimeout(function () { $("slBox").classList.remove("shake"); }, 600); }
             SL.busy = false; csAward(tot, tot > amt ? "w" : tot === amt ? "p" : "l", "sl");
           }
-        }, 900 + i * 550);
+        }, delay);
       });
     });
   }
@@ -3854,7 +3912,7 @@
     $("csP-rul").innerHTML = mpPanel("rul", '<div class="cs-rul"><div class="cs-wheelbox"><div class="cs-ptr"></div><canvas id="rulCv" width="300" height="300" aria-label="Ruleta europea"></canvas><div class="cs-ball" id="rulN">—</div></div><div class="cs-side"><p class="legend">Ruleta europea compartida: todos apuestan a la misma bola. La primera apuesta abre 30 s para que se sumen más jugadores. Apuesta actual: <span class="cs-bl">25</span> XP. Número exacto paga ×36.</p><div class="chips" id="rulOpts"></div><div class="cs-nums" id="rulNums"></div><button type="button" class="btn primary" id="rulGo">Apostar</button><div class="cs-hist" id="rulHist"></div><p class="cs-res" id="rulRes" role="status"></p></div></div>');
     $("csP-hor").innerHTML = mpPanel("hor", '<p class="legend">Carrera compartida: elige tu caballo antes de que cierre la cuenta de 30 s. Los favoritos pagan menos. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="chips" id="horPick"></div><div class="cs-track" id="horBox"><div id="horLanes"></div></div><button type="button" class="btn primary" id="horGo">Apostar</button><p class="cs-res" id="horRes" role="status"></p>');
     $("csP-bj").innerHTML = mpPanel("bj", '<p class="legend">Blackjack: todos juegan contra el mismo crupier, cada uno su mano. Se planta en 17. Blackjack natural paga 3:2. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-table"><div id="bjD"></div><div id="bjP"></div></div><div class="cs-arbtns"><button type="button" class="btn primary" id="bjGo">Apostar</button> <span id="bjBtns" hidden><button type="button" class="btn ghost" id="bjHit">Pedir</button> <button type="button" class="btn ghost" id="bjStand">Plantarse</button> <button type="button" class="btn ghost" id="bjDbl">Doblar</button></span></div><p class="cs-res" id="bjMsg" role="status"></p>');
-    $("csP-rk").innerHTML = mpPanel("rk", '<p class="legend">Cohete: apuesta y mira cómo sube el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, lo pierdes. Apuesta actual: <span class="cs-bl">25</span> XP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>');
+    $("csP-rk").innerHTML = '<p class="legend">Cohete en solitario: apuesta y mira subir el multiplicador. Pulsa Retirar antes de que explote: cobras apuesta × multiplicador. Si explota antes, pierdes. Apuesta actual: <span class="cs-bl">25</span> XP.</p><canvas id="rkCv" class="cs-rk" width="640" height="300" aria-label="Cohete"></canvas><div class="cs-arbtns"><button type="button" class="btn primary" id="rkGo">Apostar y despegar</button> <button type="button" class="btn primary" id="rkCash" hidden>¡Retirar ahora!</button></div><p class="cs-res" id="rkRes" role="status"></p>';
     $("csP-sl").innerHTML = '<p class="legend">Tragamonedas en solitario. Tres iguales: 🍒×6 · 🍋×10 · 🔔×16 · ⭐×40 · 7×100. Dos 🍒 exactas: ×1,5. Apuesta actual: <span class="cs-bl">25</span> XP.</p><div class="cs-slot" id="slBox"><div class="cs-reels" id="slR"><span class="cs-reel">🍒</span><span class="cs-reel">🔔</span><span class="cs-reel">7</span></div></div><button type="button" class="btn primary" id="slGo">Tirar de la palanca</button><p class="cs-res" id="slRes" role="status"></p>';
     $("csP-ar").innerHTML = '<div id="arBox"></div>';
     $("csP-cr").innerHTML = '<p class="legend">Cada día tienes una caja gratis. También puedes abrir una Caja ARX por 100 XP. En promedio la paga devuelve menos de lo que cuesta, como en cualquier caja: es para divertirse.</p><div class="cr-reel" id="crReel" aria-hidden="true"><div class="cr-mark"></div><div class="cr-strip" id="crStrip"></div></div><p class="cr-res" id="crRes" role="status" aria-live="polite">Abre una caja para ver qué sale.</p><div class="cr-btns"><button type="button" class="btn" id="crFree">Caja diaria gratis</button><button type="button" class="btn ghost" id="crPaid">Caja ARX · 100 XP</button></div><ul class="cr-odds" id="crOdds"></ul>';
@@ -3876,8 +3934,7 @@
   });
   $("csP-rk").addEventListener("click", function (e) {
     var id = (e.target.closest("button") || {}).id;
-    if (id === "rkGo") mpBet("rk", "x"); else if (id === "rkCash") rkCash();
-    else if (e.target.closest("[data-adm]")) mpOpen("rk").then(function () { mpRender("rk"); }, function () { csMsg("No se pudo iniciar la ronda."); });
+    if (id === "rkGo") rkGo(); else if (id === "rkCash") rkCash();
   });
   $("csP-sl").addEventListener("click", function (e) { if (e.target.closest("#slGo")) slGo(); });
   csBuild(); rulDraw(); rulOpts(); horBuild(); arView(); csTabs(); rkDraw(1, "idle"); CS.built = true; csUI(); csTop();
